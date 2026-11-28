@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LoadFolders>
+  <v1.7>
+    <li>/</li>
+    <li>1.7</li>
+    <li IfModActive="ferny.BetterArchitect">1.7/Compat/BetterArchitect</li>
+    <li IfModActive="Ludeon.RimWorld.Ideology">1.7/Compat/Ideology</li>
+    <li IfModActive="TSA.WorldDominationExperimental">1.7/Compat/WD2</li>
+  </v1.7>
+</LoadFolders>

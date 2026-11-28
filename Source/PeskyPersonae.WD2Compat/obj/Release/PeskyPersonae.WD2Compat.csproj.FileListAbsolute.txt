@@ -1,0 +1,9 @@
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\PeskyPersonae.WD2Compat.csproj.AssemblyReference.cache
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\PeskyPersonae.WD2Compat.GeneratedMSBuildEditorConfig.editorconfig
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\PeskyPersonae.WD2Compat.csproj.CoreCompileInputs.cache
+F:\Coding\Mods\pesky_personae_source\1.7\Compat\WD2\Assemblies\PeskyPersonae.WD2Compat.dll
+F:\Coding\Mods\pesky_personae_source\1.7\Compat\WD2\Assemblies\PeskyPersonae.WD2Compat.pdb
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\PeskyPersonae.WD2Compat.dll
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\refint\PeskyPersonae.WD2Compat.dll
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\PeskyPersonae.WD2Compat.pdb
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.WD2Compat\obj\Release\ref\PeskyPersonae.WD2Compat.dll
