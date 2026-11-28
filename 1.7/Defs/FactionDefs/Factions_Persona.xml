@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingSetMakerDef>
+    <defName>PP_PersonaRaidLootMaker</defName>
+    <root Class="ThingSetMaker_MarketValue">
+      <fixedParams>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+            <li>Plasteel</li>
+            <li>ComponentIndustrial</li>
+            <li>PP_RepairKit</li>
+            <li>PP_PowerCell</li>
+            <li>PP_Telemetry_Sensus</li>
+            <li>PP_Part_StandardArm</li>
+            <li>PP_Part_StandardLeg</li>
+          </thingDefs>
+        </filter>
+      </fixedParams>
+    </root>
+  </ThingSetMakerDef>
+
+  <FactionDef ParentName="FactionBase">
+    <defName>PP_PersonaCollective</defName>
+    <label>persona collective</label>
+    <description>Autonomous cohorts of mechanical Personae governed from fortified Archivium vaults. Awakened AI persona cores rule as Legatus commanders over Centurio shock officers and massed ranks of Optio and Tiro frames.\n\nEach collective claims territory around heavy gantries and raids neighboring settlements for plasteel and intact cores. Outsiders face disciplined firing lines unless they bring enough leverage to trade.</description>
+    <pawnSingular>persona</pawnSingular>
+    <pawnsPlural>personae</pawnsPlural>
+    <listOrderPriority>35</listOrderPriority>
+    <configurationListOrderPriority>45</configurationListOrderPriority>
+    <settlementGenerationWeight>0.8</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <leaderTitle>legatus</leaderTitle>
+    <factionIconPath>World/WorldObjects/Expanding/PersonaFaction</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/PersonaSettlement</settlementTexturePath>
+    <factionNameMaker>PP_NamerFactionPersona</factionNameMaker>
+    <settlementNameMaker>PP_NamerSettlementPersona</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.855, 0.215, 0.175)</li>
+      <li>(0.878, 0.231, 0.188)</li>
+      <li>(0.902, 0.250, 0.204)</li>
+    </colorSpectrum>
+    <naturalEnemy>true</naturalEnemy>
+    <techLevel>Spacer</techLevel>
+    <allowedCultures>
+      <li>Astropolitan</li>
+    </allowedCultures>
+    <requiredMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Supremacist</li>
+    </requiredMemes>
+    <disallowedMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Structure_Animist</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">FleshPurity</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Nudism</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Blindsight</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">AnimalPersonhood</li>
+    </disallowedMemes>
+    <disallowedPrecepts>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Nudity_Male_CoveringAnythingButGroinDisapproved</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">Nudity_Female_CoveringAnythingButGroinDisapproved</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">ApparelDesired_Strong_Subordinate</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">ApparelDesired_Soft_Subordinate</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">PP_NeuralSiphoning_Abhorrent</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">PP_NeuralSiphoning_Horrible</li>
+    </disallowedPrecepts>
+    <structureMemeWeights>
+      <Structure_Archist MayRequire="Ludeon.RimWorld.Ideology">4</Structure_Archist>
+      <Structure_Ideological MayRequire="Ludeon.RimWorld.Ideology">2</Structure_Ideological>
+    </structureMemeWeights>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>PP_Backstory_Sensus</li>
+          <li>PP_Backstory_Imago</li>
+          <li>PP_Backstory_Animus</li>
+          <li>PP_Backstory_Persona</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <caravanTraderKinds>
+      <li>PP_Caravan_Collective_Logistics</li>
+      <li>PP_Caravan_Collective_Combat</li>
+      <li>PP_Caravan_Collective_Archivist</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds>
+      <li>PP_Visitor_Collective_Scout</li>
+    </visitorTraderKinds>
+    <baseTraderKinds>
+      <li>PP_Base_Collective_Standard</li>
+    </baseTraderKinds>
+    <allowedArrivalTemperatureRange>-80~180</allowedArrivalTemperatureRange>
+    <raidLootMaker>PP_PersonaRaidLootMaker</raidLootMaker>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0, 65)</li>
+        <li>(250, 115)</li>
+        <li>(500, 175)</li>
+        <li>(900, 275)</li>
+        <li>(1500, 450)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <!-- Standard combined-arms cohort: common T1/T2 line, rarer T3 elites, rare T4 leaders -->
+        <kindDef>Combat</kindDef>
+        <commonality>90</commonality>
+        <options>
+          <PP_Persona_TiroSkirmisher>14</PP_Persona_TiroSkirmisher>
+          <PP_Persona_TiroEnforcer>8</PP_Persona_TiroEnforcer>
+          <PP_Persona_TiroGrenadier>3</PP_Persona_TiroGrenadier>
+          <PP_Persona_TiroBreacher>2</PP_Persona_TiroBreacher>
+          <PP_Persona_OptioRifleman>12</PP_Persona_OptioRifleman>
+          <PP_Persona_OptioSlasher>5</PP_Persona_OptioSlasher>
+          <PP_Persona_OptioMarksman>4</PP_Persona_OptioMarksman>
+          <PP_Persona_OptioSuppressor>3</PP_Persona_OptioSuppressor>
+          <PP_Persona_CenturioVanguard>2.5</PP_Persona_CenturioVanguard>
+          <PP_Persona_CenturioLancer>2</PP_Persona_CenturioLancer>
+          <PP_Persona_CenturioChampion>1.5</PP_Persona_CenturioChampion>
+          <PP_Persona_LegatusSovereign>0.5</PP_Persona_LegatusSovereign>
+          <PP_Persona_LegatusPraetor>0.5</PP_Persona_LegatusPraetor>
+        </options>
+      </li>
+      <li>
+        <!-- Ranged gunline cohort -->
+        <kindDef>Combat</kindDef>
+        <commonality>45</commonality>
+        <options>
+          <PP_Persona_TiroSkirmisher>14</PP_Persona_TiroSkirmisher>
+          <PP_Persona_TiroGrenadier>2</PP_Persona_TiroGrenadier>
+          <PP_Persona_OptioRifleman>14</PP_Persona_OptioRifleman>
+          <PP_Persona_OptioMarksman>6</PP_Persona_OptioMarksman>
+          <PP_Persona_OptioSuppressor>3</PP_Persona_OptioSuppressor>
+          <PP_Persona_CenturioVanguard>3</PP_Persona_CenturioVanguard>
+          <PP_Persona_CenturioLancer>2.5</PP_Persona_CenturioLancer>
+          <PP_Persona_LegatusSovereign>0.5</PP_Persona_LegatusSovereign>
+          <PP_Persona_LegatusPraetor>0.5</PP_Persona_LegatusPraetor>
+        </options>
+      </li>
+      <li>
+        <!-- Close-assault shock maniple -->
+        <kindDef>Combat</kindDef>
+        <commonality>25</commonality>
+        <disallowedStrategies>
+          <li>Siege</li>
+        </disallowedStrategies>
+        <options>
+          <PP_Persona_TiroEnforcer>14</PP_Persona_TiroEnforcer>
+          <PP_Persona_TiroBreacher>4</PP_Persona_TiroBreacher>
+          <PP_Persona_OptioSlasher>12</PP_Persona_OptioSlasher>
+          <PP_Persona_CenturioChampion>3</PP_Persona_CenturioChampion>
+          <PP_Persona_LegatusPraetor>0.5</PP_Persona_LegatusPraetor>
+        </options>
+      </li>
+      <li>
+        <!-- Breacher and chemical/EMP demolition column -->
+        <kindDef>Combat</kindDef>
+        <commonality>15</commonality>
+        <disallowedStrategies>
+          <li>Siege</li>
+        </disallowedStrategies>
+        <options>
+          <PP_Persona_TiroBreacher>10</PP_Persona_TiroBreacher>
+          <PP_Persona_TiroGrenadier>8</PP_Persona_TiroGrenadier>
+          <PP_Persona_TiroSkirmisher>6</PP_Persona_TiroSkirmisher>
+          <PP_Persona_OptioSuppressor>6</PP_Persona_OptioSuppressor>
+          <PP_Persona_OptioRifleman>6</PP_Persona_OptioRifleman>
+          <PP_Persona_CenturioVanguard>2</PP_Persona_CenturioVanguard>
+          <PP_Persona_LegatusPraetor>0.5</PP_Persona_LegatusPraetor>
+        </options>
+      </li>
+      <li>
+        <!-- Mechanoid-supported combined cohort: normal raids have a strong chance to bring random combat mechanoids -->
+        <kindDef>Combat</kindDef>
+        <commonality>115</commonality>
+        <disallowedStrategies>
+          <li>Siege</li>
+        </disallowedStrategies>
+        <options>
+          <PP_Persona_TiroSkirmisher>8</PP_Persona_TiroSkirmisher>
+          <PP_Persona_TiroEnforcer>5</PP_Persona_TiroEnforcer>
+          <PP_Persona_OptioRifleman>8</PP_Persona_OptioRifleman>
+          <PP_Persona_OptioSlasher>3.5</PP_Persona_OptioSlasher>
+          <PP_Persona_OptioMarksman>2.5</PP_Persona_OptioMarksman>
+          <PP_Persona_CenturioVanguard>2</PP_Persona_CenturioVanguard>
+          <PP_Persona_CenturioLancer>1.5</PP_Persona_CenturioLancer>
+          <PP_Persona_LegatusPraetor>0.5</PP_Persona_LegatusPraetor>
+          <Mech_Militor>9</Mech_Militor>
+          <Mech_Scorcher>6</Mech_Scorcher>
+          <Mech_Scyther>7</Mech_Scyther>
+          <Mech_Pikeman>6</Mech_Pikeman>
+          <Mech_Lancer>5</Mech_Lancer>
+          <Mech_Legionary>3.5</Mech_Legionary>
+          <Mech_Tesseron>3.5</Mech_Tesseron>
+          <Mech_Centurion>2</Mech_Centurion>
+          <Mech_CentipedeGunner>1.2</Mech_CentipedeGunner>
+          <Mech_CentipedeBlaster>1.2</Mech_CentipedeBlaster>
+        </options>
+      </li>
+      <li>
+        <!-- Heavy mechanoid spearhead cohort -->
+        <kindDef>Combat</kindDef>
+        <commonality>45</commonality>
+        <disallowedStrategies>
+          <li>Siege</li>
+        </disallowedStrategies>
+        <options>
+          <PP_Persona_OptioRifleman>6</PP_Persona_OptioRifleman>
+          <PP_Persona_OptioSuppressor>3</PP_Persona_OptioSuppressor>
+          <PP_Persona_CenturioVanguard>3</PP_Persona_CenturioVanguard>
+          <PP_Persona_CenturioLancer>2.5</PP_Persona_CenturioLancer>
+          <PP_Persona_MechanitorOverseer>0.8</PP_Persona_MechanitorOverseer>
+          <Mech_Militor>5</Mech_Militor>
+          <Mech_Scorcher>4</Mech_Scorcher>
+          <Mech_Scyther>6</Mech_Scyther>
+          <Mech_Pikeman>4</Mech_Pikeman>
+          <Mech_Lancer>5</Mech_Lancer>
+          <Mech_Legionary>3</Mech_Legionary>
+          <Mech_Tesseron>3</Mech_Tesseron>
+          <Mech_Tunneler>1.5</Mech_Tunneler>
+          <Mech_Centurion>1.5</Mech_Centurion>
+          <Mech_CentipedeGunner>1</Mech_CentipedeGunner>
+          <Mech_CentipedeBlaster>1</Mech_CentipedeBlaster>
+          <Mech_CentipedeBurner>0.6</Mech_CentipedeBurner>
+        </options>
+      </li>
+      <li>
+        <!-- Dedicated Mechanitor Overseer boss assault (used by PP_PersonaOverseerRaid) -->
+        <kindDef>PP_OverseerAssault</kindDef>
+        <commonality>100</commonality>
+        <disallowedStrategies>
+          <li>Siege</li>
+        </disallowedStrategies>
+        <options>
+          <PP_Persona_MechanitorOverseer>10</PP_Persona_MechanitorOverseer>
+          <PP_Persona_CenturioVanguard>4</PP_Persona_CenturioVanguard>
+          <PP_Persona_OptioRifleman>6</PP_Persona_OptioRifleman>
+          <Mech_Militor>8</Mech_Militor>
+          <Mech_Scyther>6</Mech_Scyther>
+          <Mech_Lancer>5</Mech_Lancer>
+          <Mech_Pikeman>5</Mech_Pikeman>
+          <Mech_Tesseron>4</Mech_Tesseron>
+          <Mech_Legionary>4</Mech_Legionary>
+          <Mech_Centurion>2.5</Mech_Centurion>
+          <Mech_CentipedeBlaster>1.5</Mech_CentipedeBlaster>
+        </options>
+      </li>
+      <li>
+        <!-- Low-points Tiro scout patrol -->
+        <kindDef>Combat</kindDef>
+        <commonality>15</commonality>
+        <maxTotalPoints>900</maxTotalPoints>
+        <options>
+          <PP_Persona_TiroSkirmisher>12</PP_Persona_TiroSkirmisher>
+          <PP_Persona_TiroEnforcer>6</PP_Persona_TiroEnforcer>
+          <PP_Persona_TiroGrenadier>1.5</PP_Persona_TiroGrenadier>
+        </options>
+      </li>
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <PP_Persona_TiroLaborer>10</PP_Persona_TiroLaborer>
+          <PP_Persona_OptioArtisan>7</PP_Persona_OptioArtisan>
+          <PP_Persona_TiroSkirmisher>6</PP_Persona_TiroSkirmisher>
+          <PP_Persona_OptioRifleman>6</PP_Persona_OptioRifleman>
+          <PP_Persona_CenturioEnvoy>3</PP_Persona_CenturioEnvoy>
+          <PP_Persona_LegatusSovereign>0.5</PP_Persona_LegatusSovereign>
+        </options>
+      </li>
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders>
+          <PP_Persona_CenturioEnvoy>1</PP_Persona_CenturioEnvoy>
+        </traders>
+        <carriers>
+          <Muffalo>6</Muffalo>
+          <Dromedary>5</Dromedary>
+          <Alpaca>2</Alpaca>
+          <Elephant>1</Elephant>
+        </carriers>
+        <guards>
+          <PP_Persona_TiroSkirmisher>10</PP_Persona_TiroSkirmisher>
+          <PP_Persona_TiroEnforcer>5</PP_Persona_TiroEnforcer>
+          <PP_Persona_OptioRifleman>10</PP_Persona_OptioRifleman>
+          <PP_Persona_OptioSlasher>4</PP_Persona_OptioSlasher>
+          <PP_Persona_OptioMarksman>3</PP_Persona_OptioMarksman>
+          <PP_Persona_CenturioVanguard>2</PP_Persona_CenturioVanguard>
+          <PP_Persona_CenturioLancer>1.5</PP_Persona_CenturioLancer>
+        </guards>
+      </li>
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <PP_Persona_TiroLaborer>4</PP_Persona_TiroLaborer>
+          <PP_Persona_OptioArtisan>3</PP_Persona_OptioArtisan>
+          <PP_Persona_TiroSkirmisher>12</PP_Persona_TiroSkirmisher>
+          <PP_Persona_TiroEnforcer>6</PP_Persona_TiroEnforcer>
+          <PP_Persona_TiroGrenadier>3</PP_Persona_TiroGrenadier>
+          <PP_Persona_OptioRifleman>12</PP_Persona_OptioRifleman>
+          <PP_Persona_OptioSlasher>5</PP_Persona_OptioSlasher>
+          <PP_Persona_OptioMarksman>5</PP_Persona_OptioMarksman>
+          <PP_Persona_OptioSuppressor>3</PP_Persona_OptioSuppressor>
+          <PP_Persona_CenturioVanguard>4</PP_Persona_CenturioVanguard>
+          <PP_Persona_CenturioLancer>3</PP_Persona_CenturioLancer>
+          <PP_Persona_CenturioChampion>2</PP_Persona_CenturioChampion>
+          <PP_Persona_MechanitorOverseer>1.5</PP_Persona_MechanitorOverseer>
+          <PP_Persona_LegatusSovereign>2</PP_Persona_LegatusSovereign>
+          <PP_Persona_LegatusPraetor>2</PP_Persona_LegatusPraetor>
+          <Mech_Militor>4</Mech_Militor>
+          <Mech_Scyther>2.5</Mech_Scyther>
+          <Mech_Lancer>2.5</Mech_Lancer>
+          <Mech_Pikeman>2</Mech_Pikeman>
+          <Mech_Centurion>1.5</Mech_Centurion>
+          <Mech_CentipedeBlaster>1</Mech_CentipedeBlaster>
+        </options>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <kindDef>Miners</kindDef>
+        <commonality>1</commonality>
+        <options>
+          <PP_Persona_TiroLaborer>3</PP_Persona_TiroLaborer>
+          <PP_Persona_OptioArtisan>1</PP_Persona_OptioArtisan>
+        </options>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <kindDef>Hunters</kindDef>
+        <commonality>1</commonality>
+        <options>
+          <PP_Persona_TiroSkirmisher>2</PP_Persona_TiroSkirmisher>
+          <PP_Persona_OptioMarksman>1</PP_Persona_OptioMarksman>
+        </options>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <kindDef>Loggers</kindDef>
+        <commonality>1</commonality>
+        <options>
+          <PP_Persona_TiroLaborer>3</PP_Persona_TiroLaborer>
+          <PP_Persona_OptioArtisan>1</PP_Persona_OptioArtisan>
+        </options>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <kindDef>Farmers</kindDef>
+        <commonality>1</commonality>
+        <options>
+          <PP_Persona_TiroLaborer>3</PP_Persona_TiroLaborer>
+          <PP_Persona_OptioArtisan>1</PP_Persona_OptioArtisan>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+</Defs>

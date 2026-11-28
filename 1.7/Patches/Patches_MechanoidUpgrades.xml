@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Mechanoid Upgrades</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[@Name="PP_FrameBase"]/comps</xpath>
+          <value>
+            <li Class="MU.CompProperties_UpgradableMechanoid" />
+          </value>
+        </li>
+
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/StatDef[defName="MU_Upgradability"]/showOnHumanlikes</xpath>
+          <value>
+            <showOnHumanlikes>true</showOnHumanlikes>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="PP_Frame_T1_Sensus"]/statBases</xpath>
+          <value>
+            <MU_Upgradability>6</MU_Upgradability>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="PP_Frame_T2_Imago"]/statBases</xpath>
+          <value>
+            <MU_Upgradability>8</MU_Upgradability>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="PP_Frame_T3_Animus"]/statBases</xpath>
+          <value>
+            <MU_Upgradability>10</MU_Upgradability>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="PP_Frame_T4_Persona"]/statBases</xpath>
+          <value>
+            <MU_Upgradability>12</MU_Upgradability>
+          </value>
+        </li>
+
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="PP_ChassisGantry" or defName="PP_AssemblyBay"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
+          <value>
+            <li>MU_AssemblyCentrifuge</li>
+          </value>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

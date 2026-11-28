@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Abstract Persona Faction Unit Bases -->
+
+  <PawnKindDef Abstract="True" Name="PP_PersonaFactionBase">
+    <defaultFactionDef>PP_PersonaCollective</defaultFactionDef>
+    <isFighter>true</isFighter>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <combatEnhancingDrugsChance>0</combatEnhancingDrugsChance>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
+    <invNutrition>0</invNutrition>
+    <techHediffsChance>0</techHediffsChance>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <apparelIgnorePollution MayRequire="Ludeon.RimWorld.Biotech">true</apparelIgnorePollution>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <apparelDisallowTags>
+      <li>Western</li>
+    </apparelDisallowTags>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>60</maxGenerationAge>
+  </PawnKindDef>
+
+  <PawnKindDef Abstract="True" Name="PP_PersonaFaction_T1Base" ParentName="PP_PersonaFactionBase">
+    <race>PP_Frame_T1_Sensus</race>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.75~1.8</gearHealthRange>
+    <initialWillRange>0~1</initialWillRange>
+    <initialResistanceRange>6~12</initialResistanceRange>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Sensus</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T1>999</PP_Xenotype_T1>
+      </xenotypeChances>
+    </xenotypeSet>
+    <inventoryOptions>
+      <skipChance>0.90</skipChance>
+      <subOptionsChooseOne>
+        <li>
+          <thingDef>PP_PowerCell</thingDef>
+          <countRange>1</countRange>
+        </li>
+        <li>
+          <thingDef>PP_RepairKit</thingDef>
+          <countRange>1</countRange>
+        </li>
+      </subOptionsChooseOne>
+    </inventoryOptions>
+  </PawnKindDef>
+
+  <PawnKindDef Abstract="True" Name="PP_PersonaFaction_T2Base" ParentName="PP_PersonaFactionBase">
+    <race>PP_Frame_T2_Imago</race>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.85~2.4</gearHealthRange>
+    <biocodeWeaponChance>0.12</biocodeWeaponChance>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>11~18</initialResistanceRange>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Imago</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T2>999</PP_Xenotype_T2>
+      </xenotypeChances>
+    </xenotypeSet>
+    <inventoryOptions>
+      <skipChance>0.85</skipChance>
+      <subOptionsChooseOne>
+        <li>
+          <thingDef>PP_PowerCell</thingDef>
+          <countRange>1</countRange>
+        </li>
+        <li>
+          <thingDef>PP_RepairKit</thingDef>
+          <countRange>1</countRange>
+        </li>
+      </subOptionsChooseOne>
+    </inventoryOptions>
+  </PawnKindDef>
+
+  <PawnKindDef Abstract="True" Name="PP_PersonaFaction_T3Base" ParentName="PP_PersonaFactionBase">
+    <race>PP_Frame_T3_Animus</race>
+    <itemQuality>Good</itemQuality>
+    <gearHealthRange>1~1</gearHealthRange>
+    <biocodeWeaponChance>0.25</biocodeWeaponChance>
+    <initialWillRange>2~4</initialWillRange>
+    <initialResistanceRange>16~25</initialResistanceRange>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Animus</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T3>999</PP_Xenotype_T3>
+      </xenotypeChances>
+    </xenotypeSet>
+    <inventoryOptions>
+      <skipChance>0.75</skipChance>
+      <subOptionsChooseOne>
+        <li>
+          <thingDef>PP_PowerCell</thingDef>
+          <countRange>1~2</countRange>
+        </li>
+        <li>
+          <thingDef>PP_RepairKit</thingDef>
+          <countRange>1</countRange>
+        </li>
+      </subOptionsChooseOne>
+    </inventoryOptions>
+  </PawnKindDef>
+
+  <PawnKindDef Abstract="True" Name="PP_PersonaFaction_T4Base" ParentName="PP_PersonaFactionBase">
+    <race>PP_Frame_T4_Persona</race>
+    <itemQuality>Excellent</itemQuality>
+    <gearHealthRange>1~1</gearHealthRange>
+    <biocodeWeaponChance>0.55</biocodeWeaponChance>
+    <initialWillRange>4~6</initialWillRange>
+    <initialResistanceRange>22~34</initialResistanceRange>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Persona</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T4>999</PP_Xenotype_T4>
+      </xenotypeChances>
+    </xenotypeSet>
+    <inventoryOptions>
+      <skipChance>0.60</skipChance>
+      <subOptionsChooseOne>
+        <li>
+          <thingDef>PP_PowerCell</thingDef>
+          <countRange>1~2</countRange>
+        </li>
+        <li>
+          <thingDef>PP_RepairKit</thingDef>
+          <countRange>1~2</countRange>
+        </li>
+      </subOptionsChooseOne>
+    </inventoryOptions>
+  </PawnKindDef>
+
+  <!-- ========================================================= -->
+  <!-- Tier 1: Tiro Drudge Civilians & Light Auxilia (Sensus)    -->
+  <!-- ========================================================= -->
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T1Base">
+    <defName>PP_Persona_TiroLaborer</defName>
+    <label>tiro drudge</label>
+    <combatPower>45</combatPower>
+    <isFighter>false</isFighter>
+    <itemQuality>Normal</itemQuality>
+    <apparelMoney>900~1400</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelColor>(54, 56, 60)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_Jacket</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(54, 56, 60)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(115, 108, 102)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>130~260</weaponMoney>
+    <weaponTags>
+      <li>SimpleGun</li>
+      <li>MedievalMeleeBasic</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Mining</skill>
+        <range>3~7</range>
+      </li>
+      <li>
+        <skill>Plants</skill>
+        <range>3~7</range>
+      </li>
+      <li>
+        <skill>Construction</skill>
+        <range>3~7</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T1Base">
+    <defName>PP_Persona_TiroSkirmisher</defName>
+    <label>tiro skirmisher</label>
+    <combatPower>55</combatPower>
+    <apparelMoney>1350~1900</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(62, 64, 70)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>IndustrialMilitaryBasic</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_FlakPants</li>
+      <li>Apparel_Bandolier</li>
+      <li>Apparel_SimpleHelmet</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <stuff>Plainleather</stuff>
+        <color>(62, 64, 70)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(62, 64, 70)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>140~290</weaponMoney>
+    <weaponTags>
+      <li>SimpleGun</li>
+      <li>ShortShots</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>3~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T1Base">
+    <defName>PP_Persona_TiroEnforcer</defName>
+    <label>tiro enforcer</label>
+    <combatPower>55</combatPower>
+    <apparelMoney>1400~2000</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(62, 64, 70)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>IndustrialMilitaryBasic</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_FlakPants</li>
+      <li>Apparel_FlakVest</li>
+      <li>Apparel_SimpleHelmet</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(62, 64, 70)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>160~360</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeDecent</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>4~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T1Base">
+    <defName>PP_Persona_TiroBreacher</defName>
+    <label>tiro breacher</label>
+    <combatPower>65</combatPower>
+    <canBeSapper>true</canBeSapper>
+    <isGoodBreacher>true</isGoodBreacher>
+    <apparelMoney>1450~2100</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(62, 64, 70)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>IndustrialMilitaryBasic</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_FlakPants</li>
+      <li>Apparel_FlakVest</li>
+      <li>Apparel_SimpleHelmet</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>180~400</weaponMoney>
+    <weaponTags>
+      <li>NeolithicMeleeDestructive</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>4~8</range>
+      </li>
+      <li>
+        <skill>Mining</skill>
+        <range>5~9</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T1Base">
+    <defName>PP_Persona_TiroGrenadier</defName>
+    <label>tiro grenadier</label>
+    <combatPower>65</combatPower>
+    <canBeSapper>true</canBeSapper>
+    <isGoodBreacher>true</isGoodBreacher>
+    <apparelMoney>1450~2100</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(62, 64, 70)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>IndustrialMilitaryBasic</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_FlakPants</li>
+      <li>Apparel_FlakVest</li>
+      <li>Apparel_GasMask</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>250~550</weaponMoney>
+    <weaponTags>
+      <li>GrenadeDestructive</li>
+      <li>GrenadeEMP</li>
+      <li>GrenadeTox</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>3~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ========================================================= -->
+  <!-- Tier 2: Optio Technicians & Power-Armored Line Troops     -->
+  <!-- ========================================================= -->
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T2Base">
+    <defName>PP_Persona_OptioArtisan</defName>
+    <label>optio technician</label>
+    <combatPower>70</combatPower>
+    <isFighter>false</isFighter>
+    <techHediffsRequired>
+      <li>PP_Governor_Artisan</li>
+    </techHediffsRequired>
+    <apparelMoney>1600~2400</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelColor>(52, 54, 58)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>IndustrialAdvanced</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_FlakVest</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(168, 164, 160)</color>
+      </li>
+      <li>
+        <bodyPartGroup>Legs</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(52, 54, 58)</color>
+      </li>
+      <li>
+        <apparelLayer>Middle</apparelLayer>
+        <color>(72, 74, 80)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>260~480</weaponMoney>
+    <weaponTags>
+      <li>SimpleGun</li>
+      <li>IndustrialGunAdvanced</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Crafting</skill>
+        <range>7~13</range>
+      </li>
+      <li>
+        <skill>Construction</skill>
+        <range>6~12</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>6~11</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T2Base">
+    <defName>PP_Persona_OptioRifleman</defName>
+    <label>optio rifleman</label>
+    <labelPlural>optio riflemen</labelPlural>
+    <combatPower>95</combatPower>
+    <apparelMoney>4200~6200</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(72, 76, 82)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_ArmorRecon</li>
+      <li>Apparel_ArmorHelmetRecon</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(46, 48, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(72, 76, 82)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>390~700</weaponMoney>
+    <weaponTags>
+      <li>IndustrialGunAdvanced</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>6~12</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T2Base">
+    <defName>PP_Persona_OptioSlasher</defName>
+    <label>optio slasher</label>
+    <combatPower>110</combatPower>
+    <canBeSapper>true</canBeSapper>
+    <apparelMoney>4600~6600</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(72, 76, 82)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_ArmorRecon</li>
+      <li>Apparel_ArmorHelmetRecon</li>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(46, 48, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(72, 76, 82)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>280~600</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>7~13</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T2Base">
+    <defName>PP_Persona_OptioMarksman</defName>
+    <label>optio marksman</label>
+    <labelPlural>optio marksmen</labelPlural>
+    <combatPower>110</combatPower>
+    <apparelMoney>4200~6200</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(72, 76, 82)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_ArmorRecon</li>
+      <li>Apparel_ArmorHelmetRecon</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(46, 48, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(72, 76, 82)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>500~800</weaponMoney>
+    <weaponTags>
+      <li>SniperRifle</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>8~14</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T2Base">
+    <defName>PP_Persona_OptioSuppressor</defName>
+    <label>optio suppressor</label>
+    <combatPower>110</combatPower>
+    <apparelMoney>4200~6200</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(72, 76, 82)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_ArmorRecon</li>
+      <li>Apparel_GasMask</li>
+      <li>Apparel_PackTox</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Cloth</stuff>
+        <color>(46, 48, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(72, 76, 82)</color>
+      </li>
+      <li>
+        <apparelLayer>Belt</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>480~800</weaponMoney>
+    <weaponTags>
+      <li>HeavyTox</li>
+      <li>GrenadeEMP</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>6~12</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ========================================================= -->
+  <!-- Tier 3: Centurio Elites & Diplomatic Envoy (Animus)       -->
+  <!-- ========================================================= -->
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T3Base">
+    <defName>PP_Persona_CenturioVanguard</defName>
+    <label>centurio vanguard</label>
+    <combatPower>155</combatPower>
+    <apparelMoney>7000~10000</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(224, 59, 48)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_PowerArmor</li>
+      <li>Apparel_PowerArmorHelmet</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(44, 46, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(48, 50, 56)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>980~1600</weaponMoney>
+    <weaponTags>
+      <li>SpacerGun</li>
+      <li>GunHeavy</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~16</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T3Base">
+    <defName>PP_Persona_CenturioLancer</defName>
+    <label>centurio lancer</label>
+    <combatPower>150</combatPower>
+    <apparelMoney>6200~9000</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(224, 59, 48)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_ArmorRecon</li>
+      <li>Apparel_PowerArmorHelmet</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(44, 46, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(48, 50, 56)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>1150~1650</weaponMoney>
+    <weaponTags>
+      <li>SpacerGun</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>11~17</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T3Base">
+    <defName>PP_Persona_CenturioChampion</defName>
+    <label>centurio champion</label>
+    <combatPower>165</combatPower>
+    <canBeSapper>true</canBeSapper>
+    <techHediffsRequired>
+      <li>PP_Governor_Bastion</li>
+    </techHediffsRequired>
+    <apparelMoney>7500~10500</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(224, 59, 48)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_BasicShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_PowerArmor</li>
+      <li>Apparel_PowerArmorHelmet</li>
+      <li>Apparel_ShieldBelt</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(44, 46, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(48, 50, 56)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>350~850</weaponMoney>
+    <weaponTags>
+      <li>LongSword</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Melee</skill>
+        <range>11~17</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T3Base">
+    <defName>PP_Persona_CenturioEnvoy</defName>
+    <label>centurio envoy</label>
+    <trader>true</trader>
+    <isFighter>false</isFighter>
+    <combatPower>115</combatPower>
+    <techHediffsRequired>
+      <li>PP_Governor_Logistical</li>
+    </techHediffsRequired>
+    <apparelMoney>3800~5600</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelColor>(224, 59, 48)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>BeltDefensePop</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_FlakVest</li>
+      <li>Apparel_Duster</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(44, 46, 50)</color>
+      </li>
+      <li>
+        <apparelLayer>Middle</apparelLayer>
+        <color>(58, 60, 66)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <stuff>Synthread</stuff>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>450~1100</weaponMoney>
+    <weaponTags>
+      <li>IndustrialGunAdvanced</li>
+      <li>SpacerGun</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Social</skill>
+        <range>9~16</range>
+      </li>
+      <li>
+        <skill>Shooting</skill>
+        <range>7~12</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ========================================================= -->
+  <!-- Tier 4: Mechanitor Overseer Boss & Legatus Leaders        -->
+  <!-- ========================================================= -->
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T4Base">
+    <defName>PP_Persona_MechanitorOverseer</defName>
+    <label>mechanitor overseer</label>
+    <combatPower>260</combatPower>
+    <itemQuality>Excellent</itemQuality>
+    <biocodeWeaponChance>0.80</biocodeWeaponChance>
+    <techHediffsRequired>
+      <li>Mechlink</li>
+      <li>PP_Implant_BandwidthArray</li>
+      <li>PP_Implant_MechOverclock</li>
+      <li>PP_Implant_InductionConduit</li>
+      <li>PP_Implant_OverclockedCapacitor</li>
+      <li>PP_Implant_OpticalSensor</li>
+      <li>PP_Governor_Vanguard</li>
+    </techHediffsRequired>
+    <apparelMoney>18000~26000</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(44, 46, 52)</apparelColor>
+    <apparelTags>
+      <li>Mechlord</li>
+      <li>SpacerMilitary</li>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_MechlordSuit</li>
+      <li>Apparel_ArmorHelmetMechlordHelmet</li>
+      <li>Apparel_PackBandwidth</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Hyperweave</stuff>
+        <color>(38, 40, 44)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(44, 46, 52)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Belt</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>1100~1800</weaponMoney>
+    <weaponTags>
+      <li>SpacerGun</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>14~19</range>
+      </li>
+      <li>
+        <skill>Crafting</skill>
+        <range>12~18</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>12~18</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T4Base">
+    <defName>PP_Persona_LegatusSovereign</defName>
+    <label>legatus sovereign</label>
+    <factionLeader>true</factionLeader>
+    <combatPower>220</combatPower>
+    <apparelMoney>12000~18000</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(224, 59, 48)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_PowerArmor</li>
+      <li>Apparel_PowerArmorHelmet</li>
+      <li>Apparel_FirefoampopPack</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Hyperweave</stuff>
+        <color>(40, 42, 46)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(218, 178, 86)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>1050~1800</weaponMoney>
+    <weaponTags>
+      <li>SpacerGun</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>13~18</range>
+      </li>
+      <li>
+        <skill>Social</skill>
+        <range>10~16</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>10~16</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PersonaFaction_T4Base">
+    <defName>PP_Persona_LegatusPraetor</defName>
+    <label>legatus praetor</label>
+    <factionLeader>true</factionLeader>
+    <combatPower>210</combatPower>
+    <techHediffsRequired>
+      <li>Mechlink</li>
+    </techHediffsRequired>
+    <apparelMoney>12000~18000</apparelMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelColor>(224, 59, 48)</apparelColor>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+      <li>SpacerMilitary</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_PowerArmor</li>
+      <li>Apparel_ArmorHelmetMechCommander</li>
+      <li>Apparel_PackControl</li>
+    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <apparelLayer>OnSkin</apparelLayer>
+        <stuff>Hyperweave</stuff>
+        <color>(40, 42, 46)</color>
+      </li>
+      <li>
+        <apparelLayer>Shell</apparelLayer>
+        <color>(224, 59, 48)</color>
+      </li>
+      <li>
+        <apparelLayer>Overhead</apparelLayer>
+        <color>(218, 178, 86)</color>
+      </li>
+      <li>
+        <apparelLayer>Belt</apparelLayer>
+        <color>(218, 178, 86)</color>
+      </li>
+    </specificApparelRequirements>
+    <weaponMoney>1000~1800</weaponMoney>
+    <weaponTags>
+      <li>SpacerGun</li>
+      <li>GunHeavy</li>
+    </weaponTags>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>13~18</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>10~15</range>
+      </li>
+      <li>
+        <skill>Social</skill>
+        <range>10~16</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+</Defs>

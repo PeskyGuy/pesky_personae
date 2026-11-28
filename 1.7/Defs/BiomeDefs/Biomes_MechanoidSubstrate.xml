@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <BiomeDef>
+    <defName>PP_Biome_MechanoidSubstrate</defName>
+    <label>mechanoid substrate</label>
+    <description>An expanse of ground and rock completely fused into lifeless mechanoid substrate by outpost amalgamators. No wild plants or animals survive on the metallic crust, and every ridge has turned to fused alloy cliff.</description>
+    <workerClass>PeskyPersonae.Production.BiomeWorker_MechanoidSubstrate</workerClass>
+    <generatesNaturally>false</generatesNaturally>
+    <canBuildBase>true</canBuildBase>
+    <canAutoChoose>false</canAutoChoose>
+    <implemented>true</implemented>
+    <allowFarmingCamps>false</allowFarmingCamps>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <hasVirtualPlants>false</hasVirtualPlants>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <settlementSelectionWeight>0</settlementSelectionWeight>
+    <movementDifficulty>1.1</movementDifficulty>
+    <texture>World/Biomes/PP_MechanoidSubstrate</texture>
+    <forageability>0</forageability>
+    <maxFishPopulation>0</maxFishPopulation>
+    <gravelTerrain>PP_MechanoidSubstrate</gravelTerrain>
+    <lakeBeachTerrain>PP_MechanoidSubstrate</lakeBeachTerrain>
+    <coastalBeachTerrain>PP_MechanoidSubstrate</coastalBeachTerrain>
+    <riverbankTerrain>PP_MechanoidSubstrate</riverbankTerrain>
+    <mudTerrain>PP_MechanoidSubstrate</mudTerrain>
+    <forceRockTypes>
+      <li>PP_MechanoidSubstrateRock</li>
+    </forceRockTypes>
+    <diseaseMtbDays>90</diseaseMtbDays>
+    <diseases>
+      <li>
+        <diseaseInc>Disease_Flu</diseaseInc>
+        <commonality>60</commonality>
+      </li>
+      <li>
+        <diseaseInc>Disease_FibrousMechanites</diseaseInc>
+        <commonality>50</commonality>
+      </li>
+      <li>
+        <diseaseInc>Disease_SensoryMechanites</diseaseInc>
+        <commonality>50</commonality>
+      </li>
+    </diseases>
+    <terrainsByFertility>
+      <li>
+        <terrain>PP_MechanoidSubstrate</terrain>
+        <min>-999</min>
+        <max>999</max>
+      </li>
+    </terrainsByFertility>
+    <baseWeatherCommonalities>
+      <Clear>16</Clear>
+      <Fog>3</Fog>
+      <Rain>2</Rain>
+      <DryThunderstorm>2</DryThunderstorm>
+      <SnowGentle>2</SnowGentle>
+      <GrayPall MayRequire="Ludeon.RimWorld.Anomaly">1</GrayPall>
+      <Overcast MayRequire="Ludeon.RimWorld.Odyssey">4</Overcast>
+    </baseWeatherCommonalities>
+    <wildPlants />
+    <wildAnimals />
+  </BiomeDef>
+
+</Defs>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <PP_WD2_AmalgamatorSpreadInspect>Amalgamator biome spread: {0} / {1} tiles converted (radius {2}, next in {3}d)</PP_WD2_AmalgamatorSpreadInspect>
+  <PP_WD2_AmalgamatorSpreadComplete>Amalgamator biome spread: {0} / {1} tiles converted (radius {2} complete)</PP_WD2_AmalgamatorSpreadComplete>
+  <PP_WD2_AmalgamatorShipmentInspect>Amalgamator shipment: {0} (in {1}d)</PP_WD2_AmalgamatorShipmentInspect>
+
+  <PP_WD2_PersonaFactoryProductLine>{0}x {1}</PP_WD2_PersonaFactoryProductLine>
+  <PP_WD2_PersonaFactoryHalted>Halted</PP_WD2_PersonaFactoryHalted>
+  <PP_WD2_PersonaFactoryPaused>Paused</PP_WD2_PersonaFactoryPaused>
+  <PP_WD2_PersonaFactoryDaysLeft>{0} days</PP_WD2_PersonaFactoryDaysLeft>
+  <PP_WD2_PersonaFactoryInspect>Assembling: {0} ({1})</PP_WD2_PersonaFactoryInspect>
+
+  <PP_WD2_PersonaFactoryGizmo>Assembling: {0}</PP_WD2_PersonaFactoryGizmo>
+  <PP_WD2_PersonaFactoryGizmoDesc>Choose which Persona tier this factory produces (unlocked up to Tier {0}). Output scales with total occupant Crafting skill.</PP_WD2_PersonaFactoryGizmoDesc>
+  <PP_WD2_PersonaFactoryTierEntry>{0} ({1} per cycle)</PP_WD2_PersonaFactoryTierEntry>
+  <PP_WD2_PersonaFactoryTierLocked>{0} (requires {1})</PP_WD2_PersonaFactoryTierLocked>
+  <PP_WD2_PersonaFactoryHaltOption>Halt Persona production</PP_WD2_PersonaFactoryHaltOption>
+
+  <PP_WD2_PersonaFactorySetRedirect>Set Personae redirect</PP_WD2_PersonaFactorySetRedirect>
+  <PP_WD2_PersonaFactorySetRedirectDesc>Choose a destination tile to automatically dispatch newly assembled Personae via caravan or drop pods.</PP_WD2_PersonaFactorySetRedirectDesc>
+  <PP_WD2_PersonaFactoryClearRedirect>Clear Personae redirect</PP_WD2_PersonaFactoryClearRedirect>
+  <PP_WD2_PersonaFactoryClearRedirectDesc>Stop redirecting assembled Personae so new units stay stationed at this factory outpost.</PP_WD2_PersonaFactoryClearRedirectDesc>
+  <PP_WD2_PersonaFactoryRedirectSet>{0} will now dispatch assembled Personae to tile {1}.</PP_WD2_PersonaFactoryRedirectSet>
+  <PP_WD2_PersonaFactoryRedirectCleared>{0} will now keep assembled Personae at the outpost.</PP_WD2_PersonaFactoryRedirectCleared>
+
+  <PP_WD2_PersonaFactoryCompletedAtOutpost>{2} assembled {0}x {1} units and stationed them at the outpost.</PP_WD2_PersonaFactoryCompletedAtOutpost>
+  <PP_WD2_PersonaFactoryDispatched>{2} assembled {0}x {1} units and dispatched them toward their destination.</PP_WD2_PersonaFactoryDispatched>
+
+  <PP_WD2_UpgradeBenefit_UnlockPersonaTier>Unlocks {0} colonist production</PP_WD2_UpgradeBenefit_UnlockPersonaTier>
+  <PP_WD2_UpgradeBenefit_AmalgamatorHaul>Bonus amalgamator haul: {0}</PP_WD2_UpgradeBenefit_AmalgamatorHaul>
+  <PP_WD2_UpgradeBenefit_AmalgamatorSelfPower>Self-powered: reduces outpost power demand by {0}</PP_WD2_UpgradeBenefit_AmalgamatorSelfPower>
+  <PP_WD2_UpgradeBenefit_AmalgamatorSpread>Converts land biomes (incl. mountains) to Mechanoid Substrate within {0} tiles (1 tile / {1}d)</PP_WD2_UpgradeBenefit_AmalgamatorSpread>
+  <PP_WD2_UpgradeBenefit_AmalgamatorSpreadShort>Spreads Mechanoid Substrate (radius {0})</PP_WD2_UpgradeBenefit_AmalgamatorSpreadShort>
+</LanguageData>

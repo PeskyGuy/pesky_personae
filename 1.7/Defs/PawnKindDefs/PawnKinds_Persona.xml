@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <PawnKindDef Abstract="True" Name="PP_PawnKindBase">
+    <defaultFactionDef>PlayerColony</defaultFactionDef>
+    <isFighter>false</isFighter>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <humanPregnancyChance>0</humanPregnancyChance>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
+    <invNutrition>0</invNutrition>
+    <apparelMoney>0~0</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <apparelIgnorePollution MayRequire="Ludeon.RimWorld.Biotech">true</apparelIgnorePollution>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <minGenerationAge>20</minGenerationAge>
+    <maxGenerationAge>45</maxGenerationAge>
+    <initialWillRange>0~0</initialWillRange>
+    <initialResistanceRange>0~0</initialResistanceRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PawnKindBase">
+    <defName>PP_PawnKind_T1</defName>
+    <label>sensus</label>
+    <race>PP_Frame_T1_Sensus</race>
+    <combatPower>55</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Sensus</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T1>999</PP_Xenotype_T1>
+      </xenotypeChances>
+    </xenotypeSet>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PawnKindBase">
+    <defName>PP_PawnKind_T2</defName>
+    <label>imago</label>
+    <race>PP_Frame_T2_Imago</race>
+    <combatPower>80</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Imago</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T2>999</PP_Xenotype_T2>
+      </xenotypeChances>
+    </xenotypeSet>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PawnKindBase">
+    <defName>PP_PawnKind_T3</defName>
+    <label>animus</label>
+    <race>PP_Frame_T3_Animus</race>
+    <combatPower>115</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Animus</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T3>999</PP_Xenotype_T3>
+      </xenotypeChances>
+    </xenotypeSet>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="PP_PawnKindBase">
+    <defName>PP_PawnKind_T4</defName>
+    <label>persona</label>
+    <race>PP_Frame_T4_Persona</race>
+    <combatPower>160</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>PP_Backstory_Persona</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <xenotypeSet>
+      <xenotypeChances>
+        <PP_Xenotype_T4>999</PP_Xenotype_T4>
+      </xenotypeChances>
+    </xenotypeSet>
+  </PawnKindDef>
+
+</Defs>

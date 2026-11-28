@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ResearchTabDef>
+    <defName>PP_ResearchTab</defName>
+    <label>Personae</label>
+  </ResearchTabDef>
+
+  <ResearchProjectDef Abstract="True" Name="PP_ResearchBase">
+    <tab>PP_ResearchTab</tab>
+    <techLevel>Industrial</techLevel>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Sensus</defName>
+    <label>tiro frames &amp; sensus disks</label>
+    <description>Construct stamped Tiro frames, Sensus logic disks, standard replacement parts, and charging pads for early mechanical colonists.</description>
+    <baseCost>1500</baseCost>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>1.50</researchViewY>
+    <prerequisites>
+      <li>Electricity</li>
+      <li>Machining</li>
+    </prerequisites>
+    <discoveredLetterTitle>About: Building Personae</discoveredLetterTitle>
+    <discoveredLetterText>Tier 1 mechanical colonists are now available: Sensus units in Tiro frames.\n\n  -Place a chassis gantry and persona assembly bay from the Biotech tab. Craft a Tiro chassis kit and Sensus disk at the gantry, then put them together at the assembly bay.\n  -Your home map supports 4 local uplink slots on its own. Research proto-archivium uplink next to build a network hub, conduit spires, and upload pods.\n  -Personae run on battery charge instead of food and sleep. Build an induction charging pad, and keep portable power cells on hand for caravans or blackouts.\n  -Frame repair kits patch hull wounds using Crafting. Destroyed limbs or internal parts need replacement prostheses made at a gantry or machining table.\n  -Working or fighting Sensus units record field telemetry over time, with extra bursts from combat and skill gains. Export a Sensus field log and have a researcher study it to unlock Tier 2 research.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_ProtoArchivium</defName>
+    <label>proto-archivium uplink</label>
+    <description>Build a Sensus-driven proto-archivium hub, map-wide conduit spires, and early upload pods to expand Persona uplink capacity, broadcast directives, and decrypt captured raider cores.</description>
+    <baseCost>1800</baseCost>
+    <researchViewX>1.50</researchViewX>
+    <researchViewY>3.70</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Sensus</li>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <discoveredLetterTitle>About: Proto-Archivium uplink</discoveredLetterTitle>
+    <discoveredLetterText>Your colony can now build the proto-archivium, conduit spires, and upload pods in the Biotech tab.\n\n  -A powered proto-archivium runs on two Sensus disks, raises your base uplink limit to 8 slots, and stores up to 40 Engrams. Up to 4 conduit spires anywhere on the map add +4 uplink slots and +5 Engram storage each.\n  -Feed recorded telemetry logs into the hub for extra Engrams, then spend Engrams on colony-wide directives, counter-EMP pulses, or upload pod skill training.\n  -Captured Collective Personae suffering from residual encryption can rest inside an upload pod to clear their encryption for free, keeping their skills and adding bonus Engrams to the pool.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_AutoGestation</defName>
+    <label>persona auto-gestation</label>
+    <description>Unlock automated gestation vats that form mechanical colonists in batches from loaded cores and raw materials.</description>
+    <techLevel>Spacer</techLevel>
+    <baseCost>4000</baseCost>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>0.50</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Imago</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Imago</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: Persona auto-gestation</discoveredLetterTitle>
+    <discoveredLetterText>The personae auto-gestator is now available in the Production tab.\n\n  -Load finished cores and raw frame materials to form 1 or 3 Personae across four automated 12-hour cycles.\n  -Every cycle leaves toxic wastepacks that need hauling.\n  -Any saved identity on an Imago, Animus, or AI persona core carries over to the new body.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Imago</defName>
+    <label>optio frames &amp; imago cores</label>
+    <description>Fabricate scale-plated Optio frames, recoverable Imago protocores, and rapid recharge docks. Requires studying a Sensus field log from an active Tier 1 unit.</description>
+    <baseCost>2600</baseCost>
+    <researchViewX>1.50</researchViewX>
+    <researchViewY>2.50</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Sensus</li>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Sensus</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: Optio frames &amp; Imago cores</discoveredLetterTitle>
+    <discoveredLetterText>Tier 2 Optio frames, Imago protocores, and rapid recharge docks are now unlocked.\n\n  -Imago protocores and higher cores preserve a colonist's identity if pulled from a wreck or removed in surgery. Install the core in a fresh chassis to bring them back.\n  -Through the Operations tab, you can move a living Persona into a better chassis or upgrade its core in place without losing skills or installed hardware.\n  -Fresh Imago units start at skill 6 (capped at 15) with passions. As they work, they record synaptic traces; export and analyze one to open Spacer-tier Personae projects.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Augments</defName>
+    <label>personae augments</label>
+    <description>Craft upgraded mechanical limbs, external armor plates, and mechanitor modules for Persona frames. Requires studying an Imago synaptic trace.</description>
+    <techLevel>Spacer</techLevel>
+    <baseCost>3200</baseCost>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>1.50</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Imago</li>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Imago</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: Personae augments</discoveredLetterTitle>
+    <discoveredLetterText>Upgraded modules for Persona frames can now be made at a chassis gantry or fabrication bench and installed via Operations.\n\n  -Internal upgrades replace factory sensors, limbs, spines, capacitors, and cooling loops. Two back mounts hold extra manipulator arms, blades, or auto-turrets.\n  -External armor bolts over clothing: reactor chestplates take the middle torso layer, thruster hip plates take the belt slot, and reinforced pauldrons leave every clothing layer free.\n  -Mechanitor Personae can also mount an induction transfer coil, internal bandwidth array, or mech overclock transmitter.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Animus</defName>
+    <label>centurio frames &amp; animus cores</label>
+    <description>Assemble banded plasteel Centurio frames and Animus subcores with uncapped skills and full social life. Requires studying an Imago synaptic trace.</description>
+    <techLevel>Spacer</techLevel>
+    <baseCost>4000</baseCost>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>2.50</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Imago</li>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Imago</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: Centurio frames &amp; Animus cores</discoveredLetterTitle>
+    <discoveredLetterText>Tier 3 Centurio frames and Animus subcores are ready for production.\n\n  -Fresh Animus units start at skill 8 with no skill caps, no work restrictions, and normal social relationships.\n  -Existing Personae can be re-shelled into a Centurio body or upgraded to an Animus core in place through Operations while keeping their gear and implants.\n  -Animus units record cognitive logs during work and combat. Study one to unlock the Archivium, and study an AI persona core alongside it to unlock Legatus frames.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Amalgamation</defName>
+    <label>mechanoid amalgamation</label>
+    <description>Erect permanent amalgamator spires that output 1800 W of power and convert natural terrain in a 32.9-tile radius into mechanoid substrate and raw metals. Requires studying an Animus cognitive log.</description>
+    <techLevel>Ultra</techLevel>
+    <baseCost>5000</baseCost>
+    <researchViewX>4.50</researchViewX>
+    <researchViewY>1.50</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Animus</li>
+      <li>DeepDrilling</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Animus</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: The Amalgamator</discoveredLetterTitle>
+    <discoveredLetterText>The 5x5 amalgamator spire is now available in the Biotech tab.\n\n  -Each spire supplies 1800 W of power and spreads a 32.9-tile conversion ring over 26 days, turning soil and stone into sterile mechanoid substrate.\n  -Tune the spire to synthesize steel, plasteel, uranium, gold, or silver as it spreads. It creates no toxic wastepacks, but nothing will grow on converted ground.\n  -Sinter substrate chunks at an electric smelter, fabrication bench, or chassis gantry into fireproof blocks for conduit walls, barricades, fast causeways, and repair kits.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Persona</defName>
+    <label>legatus frames &amp; persona cores</label>
+    <description>Forge plasteel-and-gold Legatus commander frames built to house an AI persona core and a mechlink. Requires studying both an Animus cognitive log and an AI persona core.</description>
+    <techLevel>Ultra</techLevel>
+    <baseCost>6000</baseCost>
+    <researchViewX>4.50</researchViewX>
+    <researchViewY>2.50</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Animus</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Animus</li>
+      <li>AIPersonaCore</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: Legatus frames &amp; mechlinks</discoveredLetterTitle>
+    <discoveredLetterText>Tier 4 Legatus chassis kits can now be built for AI persona cores.\n\n  -Studying an AI persona core at a research bench leaves the core unharmed, so you can still mount it in a Legatus body, merge it into an Animus colonist, or use it in an Archivium hub.\n  -Fresh Tier 4 Personae start at skill 10 with uncapped skills, fast learning, and inspirations.\n  -A Legatus frame running an AI persona core can take a mechlink and command Biotech mechanoids.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_Archivium</defName>
+    <label>the Archivium</label>
+    <description>Construct a 9x9 Archivium core powered by an AI persona core and link cogitator racks for high-bandwidth Engram generation, directives, and Aegis surges. Requires studying an Animus cognitive log.</description>
+    <techLevel>Ultra</techLevel>
+    <baseCost>4500</baseCost>
+    <researchViewX>4.50</researchViewX>
+    <researchViewY>3.70</researchViewY>
+    <prerequisites>
+      <li>PP_Research_ProtoArchivium</li>
+      <li>PP_Research_Animus</li>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <requiredAnalyzed>
+      <li>PP_Telemetry_Animus</li>
+    </requiredAnalyzed>
+    <discoveredLetterTitle>About: The Archivium</discoveredLetterTitle>
+    <discoveredLetterText>Your colony can now build the 9x9 Archivium core and cogitator racks.\n\n  -Deconstruct any old proto-archivium for a full material refund, then erect an Archivium core around an AI persona core. Up to 12 conduit spires anywhere on the map add uplink slots, Engram storage, and defensive pulse range.\n  -Connect up to 6 cogitator racks within range (through walls) for passive Engram generation. Racks run hot, lose half their output above 45 C, and take a telemetry log (for bonus Engrams) or an industrial component when serviced.\n  -An active Archivium core doubles upload pod training speed and unlocks high-bandwidth directives and Aegis barrier surges.</discoveredLetterText>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="PP_ResearchBase">
+    <defName>PP_Research_NeuralSiphon</defName>
+    <label>neural siphoning</label>
+    <description>Construct neural siphons, synaptic amplifiers, and cryo-stabilizers to strip skills from living humans as Engrams.</description>
+    <techLevel>Ultra</techLevel>
+    <baseCost>5000</baseCost>
+    <researchViewX>6.00</researchViewX>
+    <researchViewY>3.70</researchViewY>
+    <prerequisites>
+      <li>PP_Research_Archivium</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <discoveredLetterTitle>About: Neural siphoning</discoveredLetterTitle>
+    <discoveredLetterText>The neural siphon and its support coils are now available in the Biotech tab.\n\n  -A siphon burns out a living human's brain to convert their skills into Archivium Engrams. Every run kills the subject, vents heavy heat, leaves toxic wastepacks, and angers most colonists.\n  -A bare siphon captures 25% of skill value. Pair it with up to 4 synaptic amplifiers, 2 cryo-stabilizers (which also cut the heat burst), and a multi-analyzer to reach 85%.</discoveredLetterText>
+  </ResearchProjectDef>
+
+</Defs>

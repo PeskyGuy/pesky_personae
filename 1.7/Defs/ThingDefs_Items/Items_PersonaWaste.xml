@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="ChunkBase">
+    <defName>PP_Chunk_MechanoidSubstrate</defName>
+    <label>mechanoid substrate chunk</label>
+    <description>A twisted lump of fused waste amalgam pushed up from the ground by an amalgamator. Its contaminated alloy cannot be smelted into pure metal or sold, though an electric smelter, fabrication bench, or chassis gantry can sinter it into heavy building blocks.</description>
+    <graphicData>
+      <texPath>Things/Item/Chunk/MechanoidSubstrateChunk</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <flipExtraRotation>80</flipExtraRotation>
+    </graphicData>
+    <statBases>
+      <Mass>22</Mass>
+      <Beauty>-10</Beauty>
+      <BeautyOutdoors>-4</BeautyOutdoors>
+    </statBases>
+    <thingCategories>
+      <li>Chunks</li>
+    </thingCategories>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+  </ThingDef>
+
+  <ThingDef ParentName="StoneBlocksBase">
+    <defName>PP_Blocks_MechanoidSubstrate</defName>
+    <label>sintered substrate</label>
+    <description>Heavy interlocking blocks pressed from mechanoid substrate chunks under high heat. The fused slag matrix never burns and takes heavy punishment. Colonists use it to build shielded conduit walls, blast barricades, and clean workshop tiles.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/SubstrateBlocks</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <tradeability>None</tradeability>
+    <statBases>
+      <Mass>1.15</Mass>
+      <MarketValue>1.1</MarketValue>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <stuffProps>
+      <color>(112, 98, 95)</color>
+      <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
+      <stuffAdjective>sintered substrate</stuffAdjective>
+      <commonality>0</commonality>
+      <canSuggestUseDefaultStuff>false</canSuggestUseDefaultStuff>
+      <statOffsets>
+        <WorkToBuild>110</WorkToBuild>
+        <Beauty>0</Beauty>
+      </statOffsets>
+      <statFactors>
+        <MaxHitPoints>1.60</MaxHitPoints>
+        <Flammability>0</Flammability>
+        <WorkToBuild>3.2</WorkToBuild>
+        <DoorOpenSpeed>0.65</DoorOpenSpeed>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <RecipeDef Abstract="True" Name="PP_SinterSubstrateBlocksBase">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0.25</workSkillLearnFactor>
+    <researchPrerequisite>PP_Research_Amalgamation</researchPrerequisite>
+    <recipeUsers>
+      <li>PP_ChassisGantry</li>
+      <li>FabricationBench</li>
+      <li>ElectricSmelter</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SinterSubstrateBlocksBase">
+    <defName>PP_Sinter_SubstrateBlocks</defName>
+    <label>sinter substrate blocks</label>
+    <description>Crush and heat-press a mechanoid substrate chunk into usable sintered substrate blocks.</description>
+    <jobString>Sintering substrate blocks from chunk.</jobString>
+    <workAmount>1400</workAmount>
+    <targetCountAdjustment>20</targetCountAdjustment>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PP_Chunk_MechanoidSubstrate</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chunk_MechanoidSubstrate</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Blocks_MechanoidSubstrate>20</PP_Blocks_MechanoidSubstrate>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SinterSubstrateBlocksBase">
+    <defName>PP_Sinter_SubstrateBlocks_Bulk</defName>
+    <label>sinter substrate blocks x4</label>
+    <description>Crush and heat-press four mechanoid substrate chunks into sintered substrate blocks in one batch.</description>
+    <jobString>Batch-sintering substrate blocks.</jobString>
+    <workAmount>4800</workAmount>
+    <targetCountAdjustment>80</targetCountAdjustment>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PP_Chunk_MechanoidSubstrate</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chunk_MechanoidSubstrate</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Blocks_MechanoidSubstrate>80</PP_Blocks_MechanoidSubstrate>
+    </products>
+  </RecipeDef>
+
+</Defs>

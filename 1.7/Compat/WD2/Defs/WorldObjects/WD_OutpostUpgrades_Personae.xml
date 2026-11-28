@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================= Outpost Amalgamator Upgrade Line ================= -->
+  <TSA_WorldDomination.OutpostUpgradeDef>
+    <defName>PP_WD_Upgrade_AmalgamatorSpire</defName>
+    <label>Amalgamator Spire</label>
+    <description>Erects a self-powered amalgamator tower at this outpost that boosts production and extracts extra steel and plasteel every cycle. Over time it converts the outpost tile and nearby land biomes, including mountains, into lifeless mechanoid substrate.</description>
+    <imagePath>UI/OutpostUpgrades/PP_Upgrade_AmalgamatorSpire</imagePath>
+    <category>Production</category>
+    <upgradeLineId>Line_PP_Amalgamator</upgradeLineId>
+    <lineTier>1</lineTier>
+    <outpostApplicability>All</outpostApplicability>
+    <productionEfficiencyBonus>0.60</productionEfficiencyBonus>
+    <tileMiningBonus>0.40</tileMiningBonus>
+    <defensiveStrengthBonus>60</defensiveStrengthBonus>
+    <powerDemandWatts>0</powerDemandWatts>
+    <requiredResearch>PP_Research_Amalgamation</requiredResearch>
+    <cost>
+      <li><thingDef>Steel</thingDef><count>500</count></li>
+      <li><thingDef>Plasteel</thingDef><count>120</count></li>
+      <li><thingDef>ComponentIndustrial</thingDef><count>12</count></li>
+      <li><thingDef>ComponentSpacer</thingDef><count>4</count></li>
+    </cost>
+    <modExtensions>
+      <li Class="PeskyPersonae.WD2Compat.OutpostAmalgamatorExtension, PeskyPersonae.WD2Compat">
+        <amalgamatorTier>1</amalgamatorTier>
+        <spreadRadiusTiles>4</spreadRadiusTiles>
+        <daysPerTileConversion>4.0</daysPerTileConversion>
+        <localPowerOffsetWatts>1800</localPowerOffsetWatts>
+        <standaloneDeliveryDays>15</standaloneDeliveryDays>
+        <bonusResources>
+          <Steel>180</Steel>
+          <Plasteel>25</Plasteel>
+        </bonusResources>
+      </li>
+    </modExtensions>
+  </TSA_WorldDomination.OutpostUpgradeDef>
+
+  <TSA_WorldDomination.OutpostUpgradeDef>
+    <defName>PP_WD_Upgrade_AmalgamatorArray</defName>
+    <label>Amalgamator Array</label>
+    <description>Expands the outpost into a multi-spire amalgamator battery that dramatically raises output and ships large hauls of steel, plasteel, uranium, and components. Mechanoid substrate spreads faster across surrounding land tiles and mountains, wiping out all flora and fauna.</description>
+    <imagePath>UI/OutpostUpgrades/PP_Upgrade_AmalgamatorArray</imagePath>
+    <category>Production</category>
+    <upgradeLineId>Line_PP_Amalgamator</upgradeLineId>
+    <lineTier>2</lineTier>
+    <requiresPreviousLineTier>true</requiresPreviousLineTier>
+    <outpostApplicability>All</outpostApplicability>
+    <productionEfficiencyBonus>1.25</productionEfficiencyBonus>
+    <tileMiningBonus>0.75</tileMiningBonus>
+    <defensiveStrengthBonus>120</defensiveStrengthBonus>
+    <powerDemandWatts>0</powerDemandWatts>
+    <requiredResearch>PP_Research_Amalgamation</requiredResearch>
+    <cost>
+      <li><thingDef>Steel</thingDef><count>800</count></li>
+      <li><thingDef>Plasteel</thingDef><count>220</count></li>
+      <li><thingDef>Uranium</thingDef><count>40</count></li>
+      <li><thingDef>ComponentIndustrial</thingDef><count>18</count></li>
+      <li><thingDef>ComponentSpacer</thingDef><count>8</count></li>
+    </cost>
+    <modExtensions>
+      <li Class="PeskyPersonae.WD2Compat.OutpostAmalgamatorExtension, PeskyPersonae.WD2Compat">
+        <amalgamatorTier>2</amalgamatorTier>
+        <spreadRadiusTiles>8</spreadRadiusTiles>
+        <daysPerTileConversion>2.8</daysPerTileConversion>
+        <localPowerOffsetWatts>3600</localPowerOffsetWatts>
+        <standaloneDeliveryDays>15</standaloneDeliveryDays>
+        <bonusResources>
+          <Steel>340</Steel>
+          <Plasteel>55</Plasteel>
+          <Uranium>25</Uranium>
+        </bonusResources>
+      </li>
+    </modExtensions>
+  </TSA_WorldDomination.OutpostUpgradeDef>
+
+  <TSA_WorldDomination.OutpostUpgradeDef>
+    <defName>PP_WD_Upgrade_AmalgamatorNexus</defName>
+    <label>Amalgamator Nexus</label>
+    <description>Builds an ultratech nexus of linked amalgamator spires that floods your supply lines with metals and components. The surrounding region up to 10 tiles away gradually turns into a sterile mechanoid substrate wasteland devoid of plants and wildlife.</description>
+    <imagePath>UI/OutpostUpgrades/PP_Upgrade_AmalgamatorNexus</imagePath>
+    <category>Production</category>
+    <upgradeLineId>Line_PP_Amalgamator</upgradeLineId>
+    <lineTier>3</lineTier>
+    <requiresPreviousLineTier>true</requiresPreviousLineTier>
+    <outpostApplicability>All</outpostApplicability>
+    <productionEfficiencyBonus>2.00</productionEfficiencyBonus>
+    <tileMiningBonus>1.15</tileMiningBonus>
+    <defensiveStrengthBonus>200</defensiveStrengthBonus>
+    <powerDemandWatts>0</powerDemandWatts>
+    <requiredResearch>PP_Research_Amalgamation</requiredResearch>
+    <requiredResearches>
+      <li>PP_Research_Amalgamation</li>
+      <li>AdvancedFabrication</li>
+    </requiredResearches>
+    <cost>
+      <li><thingDef>Steel</thingDef><count>1200</count></li>
+      <li><thingDef>Plasteel</thingDef><count>350</count></li>
+      <li><thingDef>Uranium</thingDef><count>80</count></li>
+      <li><thingDef>Gold</thingDef><count>40</count></li>
+      <li><thingDef>ComponentIndustrial</thingDef><count>24</count></li>
+      <li><thingDef>ComponentSpacer</thingDef><count>14</count></li>
+    </cost>
+    <modExtensions>
+      <li Class="PeskyPersonae.WD2Compat.OutpostAmalgamatorExtension, PeskyPersonae.WD2Compat">
+        <amalgamatorTier>3</amalgamatorTier>
+        <spreadRadiusTiles>13</spreadRadiusTiles>
+        <daysPerTileConversion>1.8</daysPerTileConversion>
+        <localPowerOffsetWatts>5400</localPowerOffsetWatts>
+        <standaloneDeliveryDays>15</standaloneDeliveryDays>
+        <bonusResources>
+          <Steel>550</Steel>
+          <Plasteel>100</Plasteel>
+          <Uranium>45</Uranium>
+          <Gold>25</Gold>
+          <Silver>240</Silver>
+        </bonusResources>
+      </li>
+    </modExtensions>
+  </TSA_WorldDomination.OutpostUpgradeDef>
+
+  <!-- ================= Personae Factory Tier Upgrade Line ================= -->
+  <TSA_WorldDomination.OutpostUpgradeDef>
+    <defName>PP_WD_Upgrade_PersonaFactory_T2</defName>
+    <label>Optio Assembly Line (T2)</label>
+    <description>Retools this Personae Factory to stamp scale-plated Optio frames and Imago protocores, unlocking periodic Tier 2 Imago colonist production.</description>
+    <imagePath>UI/OutpostUpgrades/PP_Upgrade_PersonaFactory_T2</imagePath>
+    <category>Production</category>
+    <upgradeLineId>Line_PP_PersonaFactoryTier</upgradeLineId>
+    <lineTier>1</lineTier>
+    <outpostApplicability>Whitelist</outpostApplicability>
+    <allowedOutpostDefNames>
+      <li>PP_WD_Outpost_PersonaFactory</li>
+    </allowedOutpostDefNames>
+    <defensiveStrengthBonus>30</defensiveStrengthBonus>
+    <powerDemandWatts>150</powerDemandWatts>
+    <requiredResearch>PP_Research_Imago</requiredResearch>
+    <cost>
+      <li><thingDef>Steel</thingDef><count>300</count></li>
+      <li><thingDef>Plasteel</thingDef><count>100</count></li>
+      <li><thingDef>ComponentIndustrial</thingDef><count>14</count></li>
+    </cost>
+    <modExtensions>
+      <li Class="PeskyPersonae.WD2Compat.PersonaFactoryTierUpgradeExtension, PeskyPersonae.WD2Compat">
+        <unlockedPersonaTier>2</unlockedPersonaTier>
+      </li>
+    </modExtensions>
+  </TSA_WorldDomination.OutpostUpgradeDef>
+
+  <TSA_WorldDomination.OutpostUpgradeDef>
+    <defName>PP_WD_Upgrade_PersonaFactory_T3</defName>
+    <label>Centurio Fabrication Line (T3)</label>
+    <description>Installs precision plasteel forging bays and Animus subcore fabrication racks, unlocking periodic Tier 3 Animus colonist production.</description>
+    <imagePath>UI/OutpostUpgrades/PP_Upgrade_PersonaFactory_T3</imagePath>
+    <category>Production</category>
+    <upgradeLineId>Line_PP_PersonaFactoryTier</upgradeLineId>
+    <lineTier>2</lineTier>
+    <requiresPreviousLineTier>true</requiresPreviousLineTier>
+    <outpostApplicability>Whitelist</outpostApplicability>
+    <allowedOutpostDefNames>
+      <li>PP_WD_Outpost_PersonaFactory</li>
+    </allowedOutpostDefNames>
+    <defensiveStrengthBonus>60</defensiveStrengthBonus>
+    <powerDemandWatts>250</powerDemandWatts>
+    <requiredResearch>PP_Research_Animus</requiredResearch>
+    <cost>
+      <li><thingDef>Plasteel</thingDef><count>250</count></li>
+      <li><thingDef>Gold</thingDef><count>40</count></li>
+      <li><thingDef>ComponentIndustrial</thingDef><count>16</count></li>
+      <li><thingDef>ComponentSpacer</thingDef><count>8</count></li>
+    </cost>
+    <modExtensions>
+      <li Class="PeskyPersonae.WD2Compat.PersonaFactoryTierUpgradeExtension, PeskyPersonae.WD2Compat">
+        <unlockedPersonaTier>3</unlockedPersonaTier>
+      </li>
+    </modExtensions>
+  </TSA_WorldDomination.OutpostUpgradeDef>
+
+</Defs>

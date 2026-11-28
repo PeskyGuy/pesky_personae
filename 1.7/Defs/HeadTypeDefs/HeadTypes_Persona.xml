@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <HeadTypeDef Abstract="True" Name="PP_HeadBase">
+    <hairMeshSize>(1.5, 1.5)</hairMeshSize>
+    <beardMeshSize>(1.5, 1.5)</beardMeshSize>
+    <eyeOffsetEastWest>(0.16, 0, 0.17)</eyeOffsetEastWest>
+    <selectionWeight>1</selectionWeight>
+    <randomChosen>false</randomChosen>
+    <gender>None</gender>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Agri</defName>
+    <label>agri dome</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/AgriHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Centi</defName>
+    <label>centi crest</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/CentiHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Clean</defName>
+    <label>clean visor</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/CleanHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Construct</defName>
+    <label>construct helm</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/ConstructHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Fabri</defName>
+    <label>fabri mask</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/FabriHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Hauler</defName>
+    <label>hauler pod</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/HaulerHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Lancer</defName>
+    <label>lancer optic</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/LancerHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Mili</defName>
+    <label>mili optics</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/MiliHead</graphicPath>
+  </HeadTypeDef>
+
+  <HeadTypeDef ParentName="PP_HeadBase">
+    <defName>PP_Head_Sentry</defName>
+    <label>sentry sensor</label>
+    <graphicPath>Things/Pawn/Humanlike/Heads/SentryHead</graphicPath>
+  </HeadTypeDef>
+
+</Defs>

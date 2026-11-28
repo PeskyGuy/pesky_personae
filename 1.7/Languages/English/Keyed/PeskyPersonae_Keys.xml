@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <PP_ModTitle>Pesky's Personae</PP_ModTitle>
+  <PP_MechlinkRestricted>Requires a Legatus chassis with an AI persona core, or an organic brain.</PP_MechlinkRestricted>
+  <PP_InstalledCoreInspect>Installed core: {0}</PP_InstalledCoreInspect>
+  <PP_StandbyActive>Low-power standby</PP_StandbyActive>
+  <PP_PowerDormancyDesc>Battery depleted. Frame is locked in low-power dormancy until recharged.</PP_PowerDormancyDesc>
+  <PP_ChargerSlotsInspect>Charging bays occupied: {0} / {1}</PP_ChargerSlotsInspect>
+  <PP_ChargerWasteInspect>Next wastepack progress: {0}</PP_ChargerWasteInspect>
+  <PP_CarryToChargerOrdered>Carry {PAWN_nameDef} to recharger</PP_CarryToChargerOrdered>
+  <PP_CarryToSpecificCharger>Carry {0} to {1}</PP_CarryToSpecificCharger>
+  <PP_CannotCarryToCharger>Cannot carry {PAWN_nameDef} to recharger</PP_CannotCarryToCharger>
+  <PP_CannotCarryToChargerNoneAvailable>No powered or available charger</PP_CannotCarryToChargerNoneAvailable>
+  <PP_RechargeAtCharger>Recharge at {0}</PP_RechargeAtCharger>
+  <PP_CannotRechargeAtCharger>Cannot recharge at {0}: {1}</PP_CannotRechargeAtCharger>
+  <PP_ChargerTierRestricted>Requires Optio chassis or higher</PP_ChargerTierRestricted>
+  <PP_ChargerFull>All charging bays occupied</PP_ChargerFull>
+  <PP_ChargerAlreadyFull>Battery already full</PP_ChargerAlreadyFull>
+  <PP_PowerCellOnlyPersona>Only Persona frames can discharge a portable power cell.</PP_PowerCellOnlyPersona>
+  <PP_PowerCellAlreadyFull>Internal battery is already fully charged.</PP_PowerCellAlreadyFull>
+  <PP_IdentityStoredHeader>Stored identity: {0} ({1})</PP_IdentityStoredHeader>
+  <PP_IdentityTopSkills>Top skills: {0}</PP_IdentityTopSkills>
+  <PP_AssemblyCompletedSingle>{0} has been assembled and brought online.</PP_AssemblyCompletedSingle>
+  <PP_AssemblyRestoredCore>{0} has been restored from a preserved core and brought online.</PP_AssemblyRestoredCore>
+  <PP_AssemblyCompletedBatch>Batch assembly complete: {0}x {1} units brought online.</PP_AssemblyCompletedBatch>
+  <PP_GestatorActive>Gestating: {0}</PP_GestatorActive>
+  <PP_GestatorCycleProgress>Cycle {0} / {1}</PP_GestatorCycleProgress>
+  <PP_GestatorCycleTime>Cycle finishes in: {0}</PP_GestatorCycleTime>
+  <PP_GestatorTotalTime>Total remaining: {0}</PP_GestatorTotalTime>
+  <PP_GestatorUnpowered>Gestation paused: unpowered</PP_GestatorUnpowered>
+  <PP_GestationCompleted>Gestation complete: {0} has emerged from the auto-gestator.</PP_GestationCompleted>
+  <PP_GestationCompletedBatch>Batch gestation complete: {0}x {1} units have emerged from the auto-gestator.</PP_GestationCompletedBatch>
+  <PP_GestationRestoredCore>Gestation complete: {0} has been restored from a preserved core.</PP_GestationRestoredCore>
+  <PP_CoreRecoveredOnDeath>{0}'s neural core survived hull failure and dropped as {1}.</PP_CoreRecoveredOnDeath>
+  <PP_CoreExtractedSurgery>Extracted {0}'s neural core intact as {1}.</PP_CoreExtractedSurgery>
+  <PP_NpcCoreSalvagedIntact>{0} bypassed the anti-tamper fuse inside {1}'s wreck and recovered an intact {2}.</PP_NpcCoreSalvagedIntact>
+  <PP_NpcCoreExtractedIntact>{0} bypassed {1}'s anti-tamper lock and extracted an intact {2}.</PP_NpcCoreExtractedIntact>
+  <PP_NpcCoreExtractedSlagged>{0}'s anti-tamper fuse slagged the neural core during extraction, leaving burned core components.</PP_NpcCoreExtractedSlagged>
+  <PP_OverseerRaidLetterLabel>Overseer assault</PP_OverseerRaidLetterLabel>
+  <PP_OverseerRaidLetterIntro>A mechanitor overseer from {0} has arrived with a bound mechanoid retinue. Downing or killing {1} severs the command link and stuns surviving mechanoids with EMP feedback.</PP_OverseerRaidLetterIntro>
+  <PP_OverseerCommandLinkSevered>Mechanitor overseer {0} went down! Command feedback stunned {1} linked mechanoids.</PP_OverseerCommandLinkSevered>
+  <PP_SettingNpcCoreSalvage>Foreign raider intact core salvage rate: {0}</PP_SettingNpcCoreSalvage>
+  <PP_Genes_HardwareModules>Hardware architecture</PP_Genes_HardwareModules>
+  <PP_Genes_InstalledUpgrades>Installed modules</PP_Genes_InstalledUpgrades>
+  <PP_Genes_HardwareModulesDesc>Core chassis hardware, cognitive substrate, EMP shielding, and mechanical frame form built into this Persona.</PP_Genes_HardwareModulesDesc>
+  <PP_Genes_InstalledUpgradesDesc>Optional modular hardware upgrades and behavioral governors installed onto this Persona frame.</PP_Genes_InstalledUpgradesDesc>
+  <PP_Genes_NoModulesInstalled>No modular upgrades installed</PP_Genes_NoModulesInstalled>
+  <PP_GeneExtractorRejectPersona>Mechanical Persona frames contain no organic DNA to extract.</PP_GeneExtractorRejectPersona>
+  <PP_OrganicImplantRestricted>Cannot install organic human implants in a mechanical Persona frame.</PP_OrganicImplantRestricted>
+  <PP_BioMachineRejectPersona>Mechanical Persona frames have no organic biology.</PP_BioMachineRejectPersona>
+  <PP_FrameColorGizmo>Frame color</PP_FrameColorGizmo>
+  <PP_FrameColorGizmoDesc>Change the painted accent color on this Persona's chassis and head.</PP_FrameColorGizmoDesc>
+  <PP_ChooseFrameColor>Choose frame color</PP_ChooseFrameColor>
+  <PP_UseIdeologyColor>Ideology</PP_UseIdeologyColor>
+  <PP_UseFavoriteColor>Favorite</PP_UseFavoriteColor>
+  <PP_ResetFrameColor>Default</PP_ResetFrameColor>
+  <PP_SelfRepairReport>repairing self.</PP_SelfRepairReport>
+  <PP_StandbyGizmo>Standby</PP_StandbyGizmo>
+  <PP_StandbyGizmoDesc>Put this Persona in low-power standby (0.25x battery drain). It skips normal work until turned off, but still responds when drafted or low on power.</PP_StandbyGizmoDesc>
+  <PP_AlertDormant>Persona dormant</PP_AlertDormant>
+  <PP_AlertDormantDesc>These mechanical colonists ran out of power and locked into dormancy:\n\n{0}\n\nCarry them to a powered charger or discharge a portable power cell on them.</PP_AlertDormantDesc>
+  <PP_AlertLowPower>Persona low power</PP_AlertLowPower>
+  <PP_AlertLowPowerDesc>These mechanical colonists have critically low battery reserves and are not currently charging:\n\n{0}\n\nCheck that your charging pads or recharge docks are powered, reachable, and have free bays, or supply portable power cells.</PP_AlertLowPowerDesc>
+  <PP_AlertNeedsRepair>Persona needs repair</PP_AlertNeedsRepair>
+  <PP_AlertNeedsRepairDesc>These mechanical colonists have hull or actuator wounds:\n\n{0}\n\nKeep frame repair kits in stock, enable self-tend, or assign a crafter to repair them. Destroyed limbs or organs require replacement parts from a gantry or machining table.</PP_AlertNeedsRepairDesc>
+  <PP_RefitFloatMenu>Refit frame appearance</PP_RefitFloatMenu>
+  <PP_RefitFloatMenuDisabled>Cannot refit frame: {0}</PP_RefitFloatMenuDisabled>
+  <PP_RefitDialogTitle>Refit frame: {0}</PP_RefitDialogTitle>
+  <PP_RefitHeadSection>Mechanical head</PP_RefitHeadSection>
+  <PP_RefitBodySection>Body form</PP_RefitBodySection>
+  <PP_ReshellCompleted>{0} has been transferred into a new {1}.</PP_ReshellCompleted>
+  <PP_CoreUpgradeCompleted>{0}'s core has been upgraded to {1}.</PP_CoreUpgradeCompleted>
+  <PP_ArchiviumUplinkInspect>Archivium uplink: {0} / {1} ({2} spires)</PP_ArchiviumUplinkInspect>
+  <PP_ConduitSpireActiveInspect>Conduit uplink: +4 capacity ({0} / {1} spires active)</PP_ConduitSpireActiveInspect>
+  <PP_ConduitSpireCapReachedInspect>Standby: spire limit reached ({0} / {1} active)</PP_ConduitSpireCapReachedInspect>
+  <PP_ConduitSpireNoHubInspect>Requires a powered proto-archivium or Archivium core on map</PP_ConduitSpireNoHubInspect>
+  <PP_OnlyOneArchiviumHubPerMap>Only one proto-archivium or Archivium core allowed per map.</PP_OnlyOneArchiviumHubPerMap>
+  <PP_UpgradeProtoToCoreGizmo>Upgrade to Archivium core</PP_UpgradeProtoToCoreGizmo>
+  <PP_UpgradeProtoToCoreGizmoDesc>Place a 9x9 Archivium core blueprint over this proto-archivium. Its AI persona core transfers into the upgrade, uplink stays online during construction, and frame materials are refunded when finished.</PP_UpgradeProtoToCoreGizmoDesc>
+  <PP_UpgradeProtoBlocked>Cannot place 9x9 Archivium core upgrade: {0}</PP_UpgradeProtoBlocked>
+  <PP_ArchiviumPoolInspect>Archivium pool: {0} / {1} Engrams</PP_ArchiviumPoolInspect>
+  <PP_ArchiviumRateInspect>Passive gain: +{0} Engrams/day ({1} active racks)</PP_ArchiviumRateInspect>
+  <PP_ProtoRateInspect>Passive gain: +{0} Engrams/day (core baseline)</PP_ProtoRateInspect>
+  <PP_ArchiviumDirectiveIdleInspect>Directive: {0}</PP_ArchiviumDirectiveIdleInspect>
+  <PP_ArchiviumDirectiveActiveInspect>Directive: {0} (-{1}/day, net {2}/day)</PP_ArchiviumDirectiveActiveInspect>
+  <PP_DirectiveIdleLabel>Carrier idle</PP_DirectiveIdleLabel>
+  <PP_DirectiveLaborLabel>Labor overclock</PP_DirectiveLaborLabel>
+  <PP_DirectiveAegisLabel>Combat aegis</PP_DirectiveAegisLabel>
+  <PP_ArchiviumDirectiveGizmo>Directive: {0}</PP_ArchiviumDirectiveGizmo>
+  <PP_ArchiviumDirectiveGizmoProtoDesc>Choose the network directive broadcast to linked Personae. Active directives drain stored Engrams each day and revert to idle if the pool empties.</PP_ArchiviumDirectiveGizmoProtoDesc>
+  <PP_ArchiviumDirectiveGizmoCoreDesc>Choose the high-bandwidth directive broadcast to linked Personae. Active directives drain stored Engrams each day and revert to idle if the pool empties.</PP_ArchiviumDirectiveGizmoCoreDesc>
+  <PP_DirectiveMenuIdle>Carrier idle (0 Engrams/day)</PP_DirectiveMenuIdle>
+  <PP_DirectiveMenuLaborProto>Labor overclock (-{0} Engrams/day: +12% work speed, +0.25 move speed)</PP_DirectiveMenuLaborProto>
+  <PP_DirectiveMenuLaborCore>Labor overclock (-{0} Engrams/day: +22% work speed, +0.45 move speed, +25% learning)</PP_DirectiveMenuLaborCore>
+  <PP_DirectiveMenuAegisProto>Combat aegis (-{0} Engrams/day: +10% armor, -12% aim time, 0.60x EMP damage)</PP_DirectiveMenuAegisProto>
+  <PP_DirectiveMenuAegisCore>Combat aegis (-{0} Engrams/day: +18% armor, -20% aim time, -15% ranged cooldown, -20% stagger)</PP_DirectiveMenuAegisCore>
+  <PP_ArchiviumDirectiveDepleted>Archivium Engram pool depleted. Network directive reverted to carrier idle.</PP_ArchiviumDirectiveDepleted>
+  <PP_CounterPulseGizmo>Counter-EMP pulse ({0} Engrams)</PP_CounterPulseGizmo>
+  <PP_CounterPulseProtoDesc>Spend {0} Engrams to purge EMP shock and stun, restore +15% battery on linked Personae, and emit an EMP stun wave around this proto-archivium (22 tiles) and up to 4 active conduit spires (10 tiles). 12h cooldown.</PP_CounterPulseProtoDesc>
+  <PP_CounterPulseCoreDesc>Spend {0} Engrams to purge EMP shock and stun, restore +30% battery on linked Personae, and emit a heavy EMP stun wave around this Archivium core (30 tiles) and up to 12 active conduit spires (14 tiles). 12h cooldown.</PP_CounterPulseCoreDesc>
+  <PP_AegisSurgeGizmo>Aegis barrier surge ({0} Engrams)</PP_AegisSurgeGizmo>
+  <PP_AegisSurgeDesc>Spend {0} Engrams to restore +50% battery and grant linked Personae an Aegis barrier for 6 hours (0.65x incoming damage, +0.60 move speed, stagger immunity) while discharging EMP and thermal arcs at hostiles within 14 tiles of the core and active conduit spires. 24h cooldown.</PP_AegisSurgeDesc>
+  <PP_PulseCooldownReason>Recharging ({0})</PP_PulseCooldownReason>
+  <PP_NotEnoughEngramsReason>Requires {0} Engrams</PP_NotEnoughEngramsReason>
+  <PP_CounterPulseFiredMsg>{0} discharged a counter-EMP pulse: {1} Personae cleansed, {2} hostiles struck.</PP_CounterPulseFiredMsg>
+  <PP_AegisSurgeFiredMsg>Archivium core surged Aegis barriers onto {0} Personae and struck {1} hostiles.</PP_AegisSurgeFiredMsg>
+  <PP_AssimilateTelemetryGizmo>Assimilate telemetry</PP_AssimilateTelemetryGizmo>
+  <PP_AssimilateTelemetryGizmoDesc>Order a colonist to feed a recorded Sensus (+4), Imago (+8), or Animus (+14) telemetry log directly into the Archivium Engram pool.</PP_AssimilateTelemetryGizmoDesc>
+  <PP_AssimilateMenuWorkerEntry>{0}: assimilate {1} (+{2} Engrams)</PP_AssimilateMenuWorkerEntry>
+  <PP_AssimilateFloatMenu>Assimilate {0} (+{1} Engrams)</PP_AssimilateFloatMenu>
+  <PP_TelemetryAssimilatedMsg>{0} assimilated {1} into the Archivium (+{2} Engrams).</PP_TelemetryAssimilatedMsg>
+  <PP_ArchiviumPoolFullReason>Archivium Engram pool is full</PP_ArchiviumPoolFullReason>
+  <PP_NoTelemetryOnMapReason>No unreserved field telemetry logs on map</PP_NoTelemetryOnMapReason>
+  <PP_ArchiviumCoreOffline>Offline: no power</PP_ArchiviumCoreOffline>
+  <PP_ArchiviumNoCore>Requires a powered proto-archivium or Archivium core</PP_ArchiviumNoCore>
+  <PP_CogitatorMaintenanceInspect>Maintenance: {0}</PP_CogitatorMaintenanceInspect>
+  <PP_CogitatorNoSupply>no field telemetry drive or industrial component</PP_CogitatorNoSupply>
+  <PP_CogitatorNoCoreLinked>Not linked to a powered Archivium core</PP_CogitatorNoCoreLinked>
+  <PP_CogitatorOutputInspect>Output: +{0} Engrams/day (rack rank #{1})</PP_CogitatorOutputInspect>
+  <PP_CogitatorOverheating>Overheating (&gt;{0} C): output halved</PP_CogitatorOverheating>
+  <PP_ArchiviumUploadAllMaxed>{0} has reached core skill caps in all trainable skills and exited the upload pod.</PP_ArchiviumUploadAllMaxed>
+  <PP_ArchiviumUploadComplete>{0} finished uploading {1} to cap {2} and exited the upload pod.</PP_ArchiviumUploadComplete>
+  <PP_UploadPodOccupied>Upload pod is already occupied</PP_UploadPodOccupied>
+  <PP_UploadPodDisabled>Cannot enter upload pod: {0}</PP_UploadPodDisabled>
+  <PP_UploadPodNoSkills>No trainable skills below core cap</PP_UploadPodNoSkills>
+  <PP_UploadPodEnter>Enter Archivium upload pod</PP_UploadPodEnter>
+  <PP_UploadPodSelectSkill>Upload: {0}</PP_UploadPodSelectSkill>
+  <PP_UploadPodSelectSkillDesc>Choose which skill this pod will train using stored Engrams.</PP_UploadPodSelectSkillDesc>
+  <PP_UploadPodEject>Eject Persona</PP_UploadPodEject>
+  <PP_UploadPodEjectDesc>Release the Persona currently inside this upload pod.</PP_UploadPodEjectDesc>
+  <PP_UploadPodProgressInspect>Uploading {0}: Lv {1}/{2} ({3}, {4} Engrams/lvl)</PP_UploadPodProgressInspect>
+  <PP_UploadPodDecryptInspect>Decrypting Collective core: {0} (+{1} Engrams on completion)</PP_UploadPodDecryptInspect>
+  <PP_ArchiviumDecryptComplete>{0}'s Collective encryption has been cleared in the upload pod, yielding +{1} Engrams.</PP_ArchiviumDecryptComplete>
+  <PP_EncryptedCoreInspect>Encrypted Collective core: wipe at a gantry/assembly bay for a blank core, or install and decrypt in an upload pod for bonus Engrams.</PP_EncryptedCoreInspect>
+  <PP_UploadPodPoolEmpty>Paused: Engram pool is empty</PP_UploadPodPoolEmpty>
+  <PP_UploadPodTargetInspect>Selected skill: {0}</PP_UploadPodTargetInspect>
+  <PP_ArchiviumSiphonComplete>Neural siphon consumed {0}, adding +{1} Engrams to the Archivium ({2} efficiency).</PP_ArchiviumSiphonComplete>
+  <PP_SiphonLoadGizmo>Load subject</PP_SiphonLoadGizmo>
+  <PP_SiphonLoadGizmoDesc>Choose a living human to sacrifice in the neural siphon. Current efficiency: {0}.</PP_SiphonLoadGizmoDesc>
+  <PP_SiphonAbort>Abort &amp; eject</PP_SiphonAbort>
+  <PP_SiphonAbortDesc>Cancel neural siphoning and release the subject alive.</PP_SiphonAbortDesc>
+  <PP_SiphonLoadFloatMenu>Carry subject to neural siphon...</PP_SiphonLoadFloatMenu>
+  <PP_SiphonConfirmColonist>Are you sure you want to sacrifice colonist {0} in the neural siphon for ~{1} Engrams? This will kill {0}.</PP_SiphonConfirmColonist>
+  <PP_SiphonNoSubjects>No eligible human subjects on map</PP_SiphonNoSubjects>
+  <PP_SiphonEfficiencyInspect>Extraction efficiency: {0} ({1} amp, {2} cryo)</PP_SiphonEfficiencyInspect>
+  <PP_SiphonProgressInspect>Siphoning {0}: {1} (+{2} Engrams)</PP_SiphonProgressInspect>
+  <PP_DorsalTurretFireAtWill>Turret fire at will</PP_DorsalTurretFireAtWill>
+  <PP_DorsalTurretFireAtWillDesc>Toggle automatic firing for this Persona's shoulder auto-turret.</PP_DorsalTurretFireAtWillDesc>
+  <PP_DorsalTurretTipActive>Auto-turret: fire at will</PP_DorsalTurretTipActive>
+  <PP_DorsalTurretTipHold>Auto-turret: holding fire</PP_DorsalTurretTipHold>
+  <PP_ApparelBlockedByAugment>blocked by {0}</PP_ApparelBlockedByAugment>
+  <PP_AugmentDroppedBlockedApparel>{0} dropped conflicting apparel after installing {1}.</PP_AugmentDroppedBlockedApparel>
+  <PP_AbilityPowerCostStat>Battery cost: {0}%</PP_AbilityPowerCostStat>
+  <PP_AbilityNoPersonaPower>Requires Persona internal battery</PP_AbilityNoPersonaPower>
+  <PP_AbilityPowerDormant>Battery depleted</PP_AbilityPowerDormant>
+  <PP_AbilityNotEnoughPower>Requires {0}% battery charge</PP_AbilityNotEnoughPower>
+  <PP_AbilityTargetMustBeFriendlyMech>Must target a friendly mechanoid</PP_AbilityTargetMustBeFriendlyMech>
+  <PP_AbilityTargetMechFull>Target mechanoid is already fully charged</PP_AbilityTargetMechFull>
+  <PP_AbilityMechEnergyRestoredStat>Mech energy restored: +{0}%</PP_AbilityMechEnergyRestoredStat>
+  <PP_MechEnergyTransferredMote>+{0}% energy</PP_MechEnergyTransferredMote>
+  <PP_AbilityNoFriendlyMechsInRange>No friendly mechanoids in range</PP_AbilityNoFriendlyMechsInRange>
+  <PP_AbilityOverclockRadiusStat>Pulse radius: {0} cells</PP_AbilityOverclockRadiusStat>
+  <PP_AbilityOverclockDurationStat>Duration: {0}</PP_AbilityOverclockDurationStat>
+  <PP_TelemetryInspectProgress>Field telemetry: {0}</PP_TelemetryInspectProgress>
+  <PP_TelemetryInspectReady>Field telemetry: Ready to export</PP_TelemetryInspectReady>
+  <PP_TelemetryItemInspectProgress>{0}: {1} ({2})</PP_TelemetryItemInspectProgress>
+  <PP_TelemetryItemInspectReady>{0}: 100% (ready to export)</PP_TelemetryItemInspectReady>
+  <PP_TelemetryStateLogging>logging</PP_TelemetryStateLogging>
+  <PP_TelemetryStateCombat>1.5x combat</PP_TelemetryStateCombat>
+  <PP_TelemetryStatePaused>paused</PP_TelemetryStatePaused>
+  <PP_TelemetryStateReady>ready</PP_TelemetryStateReady>
+  <PP_TelemetryUnlocksLine>Unlocks research: {0}</PP_TelemetryUnlocksLine>
+  <PP_TelemetryGizmoTip>{0}\nProgress: {1}\nRemaining active time: {2}\nCurrent rate: {3}\n\nActive work logs at 1.0x speed, and active combat duty logs at 1.5x speed. Kills, EMP hits, combat wounds, skill level-ups, and surgeries grant bonus bursts. Idle wandering, peacetime drafting, standby, and charging pause recording.{4}</PP_TelemetryGizmoTip>
+  <PP_TelemetryBurstMote>+{0}% telemetry</PP_TelemetryBurstMote>
+  <PP_TelemetryGizmoReadyClick>\n\nClick to export {0} for a researcher to analyze.</PP_TelemetryGizmoReadyClick>
+  <PP_TelemetryPawnStatDesc>Progress toward recording a complete {0} on this Persona. Requires {1} days of active work at 1.0x speed (1.5x while drafted). Remaining active time: {2}.</PP_TelemetryPawnStatDesc>
+  <PP_ExportTelemetryGizmo>Export {0}</PP_ExportTelemetryGizmo>
+  <PP_ExportTelemetryGizmoDesc>Eject a recorded {0} for research study, Archivium Engram assimilation, or cogitator rack servicing.</PP_ExportTelemetryGizmoDesc>
+  <PP_AutoExportTelemetryGizmo>Auto-export</PP_AutoExportTelemetryGizmo>
+  <PP_AutoExportTelemetryGizmoDesc>Automatically eject a recorded {0} at 100% so haulers can store it, feed it to an Archivium hub, or service cogitator racks.</PP_AutoExportTelemetryGizmoDesc>
+  <PP_TelemetryReadyMsg>{0} has recorded a full {1}. Select {0} to export it.</PP_TelemetryReadyMsg>
+  <PP_TelemetryExportedMsg>{0} exported {1}. Have a researcher analyze it, assimilate it at an Archivium hub for Engrams, or use it on a cogitator rack.</PP_TelemetryExportedMsg>
+  <PP_AmalgamatorTuneGizmo>Tune: {0}</PP_AmalgamatorTuneGizmo>
+  <PP_AmalgamatorTuneGizmoDesc>Choose which raw metal this amalgamator synthesizes from converted natural ground.</PP_AmalgamatorTuneGizmoDesc>
+  <PP_AmalgamatorTargetEntry>{0} ({1} per {2} tiles)</PP_AmalgamatorTargetEntry>
+  <PP_AmalgamatorTargetEntryWaste>{0} ({1} per {2} tiles, {3} wastepacks)</PP_AmalgamatorTargetEntryWaste>
+  <PP_AmalgamatorTargetLocked>{0} (requires {1})</PP_AmalgamatorTargetLocked>
+  <PP_AmalgamatorTargetInspect>Tuned output: {0} ({1})</PP_AmalgamatorTargetInspect>
+  <PP_AmalgamatorRadiusInspect>Terraforming radius: {0} / {1}</PP_AmalgamatorRadiusInspect>
+  <PP_AmalgamatorExhaustedInspect>Area exhausted (reactor power active)</PP_AmalgamatorExhaustedInspect>
+  <PP_AmalgamatorExhaustedMsg>An amalgamator spire has converted all usable ground in range. Its reactor continues generating steady colony power while switched on.</PP_AmalgamatorExhaustedMsg>
+  <PP_KineticDynamoTip>Recovers up to +{0}% battery/day while moving or fighting in melee</PP_KineticDynamoTip>
+  <PP_AutorepairWeldersTip>Mends up to {0} HP/day using internal battery above {1}% reserve</PP_AutorepairWeldersTip>
+  <PP_AbilityArcDischargeRadiusStat>Pulse radius: {0} tiles</PP_AbilityArcDischargeRadiusStat>
+  <PP_AbilityArcDischargeDamageStat>EMP burst damage: {0}</PP_AbilityArcDischargeDamageStat>
+</LanguageData>

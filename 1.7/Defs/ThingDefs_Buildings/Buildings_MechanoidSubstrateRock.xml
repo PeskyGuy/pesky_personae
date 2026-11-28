@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="UglyRockBase">
+    <defName>PP_MechanoidSubstrateRock</defName>
+    <label>mechanoid substrate cliff</label>
+    <description>Dense mountain rock fused into dark mechanoid alloy plates by prolonged amalgamator conversion. Mining through it leaves sterile mechanoid substrate and unusable waste chunks.</description>
+    <graphicData>
+      <texPath>Things/Buildings/Linked/PP_MechanoidSubstrateRock_Atlas</texPath>
+      <color>(255, 255, 255)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+    </statBases>
+    <building>
+      <isNaturalRock>true</isNaturalRock>
+      <biomeSpecific>true</biomeSpecific>
+      <mineablePreventMeteorite>true</mineablePreventMeteorite>
+      <mineableThing>PP_Chunk_MechanoidSubstrate</mineableThing>
+      <mineableDropChance>0.35</mineableDropChance>
+      <naturalTerrain>PP_MechanoidSubstrate</naturalTerrain>
+      <leaveTerrain>PP_MechanoidSubstrate</leaveTerrain>
+    </building>
+  </ThingDef>
+
+</Defs>

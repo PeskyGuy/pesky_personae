@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <WorldObjectDef ParentName="TSA_WD_Outpost">
+    <defName>PP_WD_Outpost_PersonaFactory</defName>
+    <label>Personae Factory Outpost</label>
+    <description>An automated mechanical assembly outpost that periodically produces Tier 1 Sensus colonists. Install outpost upgrades to unlock Tier 2 Imago and Tier 3 Animus fabrication, and use redirection to dispatch new units to your colony or other outposts.</description>
+    <worldObjectClass>PeskyPersonae.WD2Compat.WorldObject_WD_PersonaFactory, PeskyPersonae.WD2Compat</worldObjectClass>
+    <texture>WorldObjects/Outposts/PP_Outpost_PersonaFactory</texture>
+    <expandingIconTexture>WorldObjects/Outposts/PP_Outpost_PersonaFactory</expandingIconTexture>
+    <modExtensions>
+      <li Class="TSA_WorldDomination.OutpostDefExtension, TSA_WorldDomination">
+        <outpostTier>2</outpostTier>
+        <minPawnsToFound>2</minPawnsToFound>
+        <requiredResearchProjectDefNames>
+          <li>PP_Research_Sensus</li>
+        </requiredResearchProjectDefNames>
+        <MinCumulativeSkill>
+          <li>
+            <Crafting>10</Crafting>
+          </li>
+        </MinCumulativeSkill>
+        <establishmentCost>
+          <Steel>250</Steel>
+          <Plasteel>40</Plasteel>
+          <ComponentIndustrial>12</ComponentIndustrial>
+        </establishmentCost>
+        <productionCycleDays>20</productionCycleDays>
+        <powerDemandWatts>600</powerDemandWatts>
+        <unpoweredOutputFactor>0.5</unpoweredOutputFactor>
+        <usesPhysicalGoodsProductionSkill>false</usesPhysicalGoodsProductionSkill>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+</Defs>

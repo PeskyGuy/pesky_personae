@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <NeedDef>
+    <defName>PP_Need_Power</defName>
+    <needClass>PeskyPersonae.Needs.Need_PersonaPower</needClass>
+    <label>power</label>
+    <description>Power is the electrical charge stored in a mechanical colonist's internal battery. If it reaches zero, the chassis shuts down into power dormancy until recharged.</description>
+    <showOnNeedList>true</showOnNeedList>
+    <minIntelligence>Humanlike</minIntelligence>
+    <onlyIfCausedByGene>true</onlyIfCausedByGene>
+    <listPriority>950</listPriority>
+    <major>true</major>
+    <showForCaravanMembers>true</showForCaravanMembers>
+  </NeedDef>
+
+</Defs>

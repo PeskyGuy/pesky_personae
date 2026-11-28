@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Abstract="True" Name="PP_TelemetryDriveBase" ParentName="ResourceBase">
+    <thingClass>ThingWithComps</thingClass>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <intricate>true</intricate>
+    <tradeability>Sellable</tradeability>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>0.4</Mass>
+      <Flammability>0.2</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_TelemetryDriveBase">
+    <defName>PP_Telemetry_Sensus</defName>
+    <label>sensus field log</label>
+    <description>A sealed data cassette ejected by a Sensus unit after days of colony labor or combat. Contains recorded motor loads and task timing from the field.\n\nHave a researcher analyze one to unlock Optio frames and Imago core research. Spare cassettes can go into a proto-archivium or Archivium core for +4 Engrams, or into a worn cogitator rack during servicing (+2 bonus Engrams).</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Telemetry/SensusFieldLog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.82</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>180</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>749182401</analysisID>
+        <requiresMechanitor>false</requiresMechanitor>
+        <analysisRequiredRange>1~1</analysisRequiredRange>
+        <analysisDurationHours>1.5</analysisDurationHours>
+        <destroyedOnAnalyzed>true</destroyedOnAnalyzed>
+        <completedLetterLabel>Sensus field log analyzed: {RESEARCH} unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} finished reviewing the Sensus field log and extracted the behavioral benchmarks needed for {RESEARCH}.\n\nYour researchers can now start this project at a hi-tech research bench.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Analyze...</activateLabelString>
+        <activateDescString>Analyze the Sensus field log to unlock Optio frames and Imago core research.</activateDescString>
+        <jobString>Analyze sensus field log</jobString>
+        <guiLabelString>Choose who should analyze this</guiLabelString>
+        <inspectString>Can be analyzed by a researcher.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_TelemetryDriveBase">
+    <defName>PP_Telemetry_Imago</defName>
+    <label>imago synaptic trace</label>
+    <description>A ceramic data cartridge recorded by an Imago unit over days of active duty, logging how its mimetic pathways weight passions and stress.\n\nAnalyzing it unlocks Centurio frames, Animus subcores, Personae augments, and auto-gestation research. Spare cartridges add +8 Engrams when fed into an Archivium hub, or +4 bonus Engrams when used to service a cogitator rack.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Telemetry/ImagoSynapticTrace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.82</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>749182402</analysisID>
+        <requiresMechanitor>false</requiresMechanitor>
+        <analysisRequiredRange>1~1</analysisRequiredRange>
+        <analysisDurationHours>2.0</analysisDurationHours>
+        <destroyedOnAnalyzed>true</destroyedOnAnalyzed>
+        <completedLetterLabel>Imago synaptic trace analyzed: {RESEARCH} unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} mapped the Imago synaptic trace and recovered the neural control data needed for {RESEARCH}.\n\nYour researchers can now start these projects at a hi-tech research bench with a multi-analyzer.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Analyze...</activateLabelString>
+        <activateDescString>Analyze the Imago synaptic trace to unlock Spacer-tier Personae research.</activateDescString>
+        <jobString>Analyze imago synaptic trace</jobString>
+        <guiLabelString>Choose who should analyze this</guiLabelString>
+        <inspectString>Can be analyzed by a researcher.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_TelemetryDriveBase">
+    <defName>PP_Telemetry_Animus</defName>
+    <label>animus cognitive log</label>
+    <description>A shielded memory module recorded by an Animus unit during long stretches of colony work and combat. Holds high-bandwidth memory snapshots from a full synthetic mind.\n\nA researcher can study it to unlock the Archivium and Legatus frame research. Extra modules yield +14 Engrams when assimilated at an Archivium hub, or +7 bonus Engrams when servicing a cogitator rack.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Telemetry/AnimusCognitiveLog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.82</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>850</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>749182403</analysisID>
+        <requiresMechanitor>false</requiresMechanitor>
+        <analysisRequiredRange>1~1</analysisRequiredRange>
+        <analysisDurationHours>2.5</analysisDurationHours>
+        <destroyedOnAnalyzed>true</destroyedOnAnalyzed>
+        <completedLetterLabel>Animus cognitive log analyzed: {RESEARCH} unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} decoded the Animus cognitive log and isolated the high-bandwidth memory structures needed for {RESEARCH}.\n\nYour researchers can now work on the Archivium, and study an AI persona core to unlock Legatus frames.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Analyze...</activateLabelString>
+        <activateDescString>Analyze the Animus cognitive log to unlock Ultratech Personae research.</activateDescString>
+        <jobString>Analyze animus cognitive log</jobString>
+        <guiLabelString>Choose who should analyze this</guiLabelString>
+        <inspectString>Can be analyzed by a researcher.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_TelemetryDriveBase">
+    <defName>PP_Telemetry_Persona</defName>
+    <label>legatus command log</label>
+    <description>A gold-shielded data vault recorded by a Legatus unit running an AI persona core. Captures full-bandwidth command heuristics and tactical models from veteran service.\n\nAssimilating it at an Archivium hub adds +22 Engrams to the network pool, and using it to service a cogitator rack yields +11 bonus Engrams.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Telemetry/PersonaCommandLog</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.82</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>1350</MarketValue>
+    </statBases>
+  </ThingDef>
+
+</Defs>

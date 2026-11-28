@@ -1,0 +1,714 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <GeneCategoryDef>
+    <defName>PP_PersonaArchitecture</defName>
+    <label>persona architecture</label>
+    <displayPriorityInXenotype>1010</displayPriorityInXenotype>
+    <displayPriorityInGenepack>0</displayPriorityInGenepack>
+  </GeneCategoryDef>
+
+  <GeneDef Abstract="True" Name="PP_PersonaGeneBase">
+    <displayCategory>PP_PersonaArchitecture</displayCategory>
+    <iconPath>UI/Icons/Genes/Gene_PersonaFrame</iconPath>
+    <biostatCpx>0</biostatCpx>
+    <biostatMet>0</biostatMet>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0</selectionWeight>
+    <modExtensions>
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_PersonaGeneBase">
+    <defName>PP_Gene_MechanicalPhysiology</defName>
+    <label>synthetic frame</label>
+    <labelShortAdj>synthetic</labelShortAdj>
+    <description>This colonist has a fully mechanical body powered by an internal battery. It never bleeds, ages, catches infections, or suffers from toxins or vacuum exposure, but it must recharge regularly and be repaired with the Crafting skill.</description>
+    <iconPath>Things/Item/Resource/PowerCell/PowerCell_a</iconPath>
+    <displayOrderInCategory>5</displayOrderInCategory>
+    <tattoosVisible>false</tattoosVisible>
+    <immuneToToxGasExposure>true</immuneToToxGasExposure>
+    <immuneToVacuumBurns>true</immuneToVacuumBurns>
+    <preventPermanentWounds>true</preventPermanentWounds>
+    <sterilize>true</sterilize>
+    <neverGrayHair>true</neverGrayHair>
+    <addictionChanceFactor>0</addictionChanceFactor>
+    <overdoseChanceFactor>0</overdoseChanceFactor>
+    <foodPoisoningChanceFactor>0</foodPoisoningChanceFactor>
+    <biologicalAgeTickFactorFromAgeCurve>
+      <points>
+        <li>(0, 0)</li>
+        <li>(100, 0)</li>
+      </points>
+    </biologicalAgeTickFactorFromAgeCurve>
+    <statFactors>
+      <Fertility>0</Fertility>
+    </statFactors>
+    <enablesNeeds>
+      <li>PP_Need_Power</li>
+    </enablesNeeds>
+    <abilities>
+      <li>PP_Ability_Redline</li>
+    </abilities>
+    <descriptionHyperlinks>
+      <AbilityDef>PP_Ability_Redline</AbilityDef>
+    </descriptionHyperlinks>
+    <disablesNeeds>
+      <li>Food</li>
+      <li>Rest</li>
+      <li>DrugDesire</li>
+    </disablesNeeds>
+    <makeImmuneTo>
+      <li>Flu</li>
+      <li>Malaria</li>
+      <li>SleepingSickness</li>
+      <li>Plague</li>
+      <li>WoundInfection</li>
+      <li>LungRot</li>
+      <li>GutWorms</li>
+      <li>MuscleParasites</li>
+      <li>OrganDecay</li>
+    </makeImmuneTo>
+    <hediffGiversCannotGive>
+      <li>Carcinoma</li>
+      <li>HeartAttack</li>
+      <li>BadBack</li>
+      <li>Frail</li>
+      <li>Cataract</li>
+      <li>Dementia</li>
+      <li>Alzheimers</li>
+      <li>Asthma</li>
+      <li>HeartArteryBlockage</li>
+    </hediffGiversCannotGive>
+    <hairTagFilter>
+      <whitelist>true</whitelist>
+      <tags>
+        <li>Bald</li>
+      </tags>
+    </hairTagFilter>
+    <beardTagFilter>
+      <whitelist>true</whitelist>
+      <tags>
+        <li>NoBeard</li>
+      </tags>
+    </beardTagFilter>
+    <customEffectDescriptions>
+      <li>Powered by internal battery instead of food and sleep.</li>
+      <li>Immune to bleeding, infections, toxins, vacuum burns, and aging.</li>
+      <li>Wounds repaired with Crafting and Frame Repair Kits; missing parts require replacement prostheses.</li>
+    </customEffectDescriptions>
+    <symbolPack>
+      <prefixSymbols>
+        <li><symbol>synth</symbol></li>
+        <li><symbol>mech</symbol></li>
+        <li><symbol>ferro</symbol></li>
+      </prefixSymbols>
+      <suffixSymbols>
+        <li><symbol>frame</symbol></li>
+        <li><symbol>chassis</symbol></li>
+      </suffixSymbols>
+    </symbolPack>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/PowerCell/PowerCell_a</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef Abstract="True" Name="PP_Gene_FrameBase" ParentName="PP_PersonaGeneBase">
+    <iconPath>UI/Icons/Genes/Gene_PersonaFrame</iconPath>
+    <tattoosVisible>false</tattoosVisible>
+    <immuneToToxGasExposure>true</immuneToToxGasExposure>
+    <immuneToVacuumBurns>true</immuneToVacuumBurns>
+    <preventPermanentWounds>true</preventPermanentWounds>
+    <skinColorOverride>(1, 1, 1)</skinColorOverride>
+    <forcedHeadTypes>
+      <li>PP_Head_Agri</li>
+      <li>PP_Head_Centi</li>
+      <li>PP_Head_Clean</li>
+      <li>PP_Head_Construct</li>
+      <li>PP_Head_Fabri</li>
+      <li>PP_Head_Hauler</li>
+      <li>PP_Head_Lancer</li>
+      <li>PP_Head_Mili</li>
+      <li>PP_Head_Sentry</li>
+    </forcedHeadTypes>
+    <exclusionTags>
+      <li>PP_FrameChassis</li>
+    </exclusionTags>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_FrameBase">
+    <defName>PP_Gene_Frame_T1</defName>
+    <label>tiro frame</label>
+    <labelShortAdj>tiro</labelShortAdj>
+    <description>A stamped steel Tiro labor frame with simple actuators and light plating. Built for cheap, low-power colony work.</description>
+    <iconPath>Things/Item/Resource/Chassis/SensusChassis</iconPath>
+    <displayOrderInCategory>10</displayOrderInCategory>
+    <customEffectDescriptions>
+      <li>Tiro frame: 75% global work speed, 4.3 c/s move speed, 0.80 health scale.</li>
+      <li>Natural armor: 8% sharp, 6% blunt, 60% heat; 0.85x power drain.</li>
+      <li>Accepts a Sensus disk and wears normal humanlike apparel.</li>
+    </customEffectDescriptions>
+    <symbolPack>
+      <prefixSymbols>
+        <li><symbol>tiro</symbol></li>
+        <li><symbol>labor</symbol></li>
+      </prefixSymbols>
+      <suffixSymbols>
+        <li><symbol>unit</symbol></li>
+      </suffixSymbols>
+    </symbolPack>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Chassis/SensusChassis</customIconPath>
+        <iconScale>0.74</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_FrameBase">
+    <defName>PP_Gene_Frame_T2</defName>
+    <label>optio frame</label>
+    <labelShortAdj>optio</labelShortAdj>
+    <description>An alloy Optio frame clad in overlapping scale armor. Finer actuators and thicker plating suit it for workshop shifts and skirmishes.</description>
+    <iconPath>Things/Item/Resource/Chassis/ImagoChassis</iconPath>
+    <displayOrderInCategory>20</displayOrderInCategory>
+    <customEffectDescriptions>
+      <li>Optio frame: 95% global work speed, 4.55 c/s move speed, 0.95 health scale.</li>
+      <li>Natural armor: 16% sharp, 12% blunt, 85% heat; 1.00x power drain.</li>
+      <li>Accepts a Sensus disk or Imago protocore.</li>
+    </customEffectDescriptions>
+    <symbolPack>
+      <prefixSymbols>
+        <li><symbol>optio</symbol></li>
+        <li><symbol>echo</symbol></li>
+      </prefixSymbols>
+      <suffixSymbols>
+        <li><symbol>form</symbol></li>
+      </suffixSymbols>
+    </symbolPack>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Chassis/ImagoChassis</customIconPath>
+        <iconScale>0.74</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_FrameBase">
+    <defName>PP_Gene_Frame_T3</defName>
+    <label>centurio frame</label>
+    <labelShortAdj>centurio</labelShortAdj>
+    <description>A reinforced plasteel Centurio frame wrapped in banded armor plates. Precision hand motors handle fine work while heavy plating absorbs gunfire.</description>
+    <iconPath>Things/Item/Resource/Chassis/AnimusChassis</iconPath>
+    <displayOrderInCategory>30</displayOrderInCategory>
+    <customEffectDescriptions>
+      <li>Centurio frame: 108% global work speed, 4.8 c/s move speed, 1.10 health scale.</li>
+      <li>Natural armor: 26% sharp, 18% blunt, 110% heat; 1.20x power drain.</li>
+      <li>Accepts a Sensus disk, Imago protocore, or Animus subcore.</li>
+    </customEffectDescriptions>
+    <symbolPack>
+      <prefixSymbols>
+        <li><symbol>centurio</symbol></li>
+        <li><symbol>cogito</symbol></li>
+      </prefixSymbols>
+      <suffixSymbols>
+        <li><symbol>mind</symbol></li>
+      </suffixSymbols>
+    </symbolPack>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Chassis/AnimusChassis</customIconPath>
+        <iconScale>0.74</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_FrameBase">
+    <defName>PP_Gene_Frame_T4</defName>
+    <label>legatus frame</label>
+    <labelShortAdj>legatus</labelShortAdj>
+    <description>A sculpted plasteel-and-gold Legatus commander cuirass built for speed and heavy protection. Its cranial bus accepts any Persona core and supports a mechlink when running an AI persona core.</description>
+    <iconPath>Things/Item/Resource/Chassis/PersonaChassis</iconPath>
+    <displayOrderInCategory>40</displayOrderInCategory>
+    <customEffectDescriptions>
+      <li>Legatus frame: 118% global work speed, 5.0 c/s move speed, 1.25 health scale.</li>
+      <li>Natural armor: 36% sharp, 26% blunt, 135% heat; 1.40x power drain.</li>
+      <li>Accepts any Persona core (Tier 1 to Tier 4).</li>
+    </customEffectDescriptions>
+    <symbolPack>
+      <prefixSymbols>
+        <li><symbol>legatus</symbol></li>
+        <li><symbol>archo</symbol></li>
+      </prefixSymbols>
+      <suffixSymbols>
+        <li><symbol>prime</symbol></li>
+      </suffixSymbols>
+    </symbolPack>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Chassis/PersonaChassis</customIconPath>
+        <iconScale>0.74</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef Abstract="True" Name="PP_Gene_CoreBase" ParentName="PP_PersonaGeneBase">
+    <exclusionTags>
+      <li>PP_CoreGrade</li>
+    </exclusionTags>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_CoreBase">
+    <defName>PP_Gene_Core_T1</defName>
+    <label>sensus disk</label>
+    <labelShortAdj>automaton</labelShortAdj>
+    <description>A basic solid-state logic drive that strips out mood, recreation, and social processing. Caps skills at 10 and wipes permanently if the frame is destroyed.</description>
+    <iconPath>Things/Item/Resource/Cores/SensusDisk</iconPath>
+    <displayOrderInCategory>110</displayOrderInCategory>
+    <socialFightChanceFactor>0</socialFightChanceFactor>
+    <aggroMentalBreakSelectionChanceFactor>0</aggroMentalBreakSelectionChanceFactor>
+    <prisonBreakMTBFactor>-1</prisonBreakMTBFactor>
+    <lovinMTBFactor>0</lovinMTBFactor>
+    <disabledWorkTags>
+      <li>Caring</li>
+      <li>Social</li>
+      <li>Artistic</li>
+      <li>Intellectual</li>
+    </disabledWorkTags>
+    <disablesNeeds>
+      <li>Mood</li>
+      <li>Joy</li>
+      <li>Beauty</li>
+      <li>Comfort</li>
+      <li>Outdoors</li>
+      <li>RoomSize</li>
+      <li>Indoors</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Authority</li>
+    </disablesNeeds>
+    <capMods>
+      <li>
+        <capacity>Talking</capacity>
+        <setMax>0</setMax>
+      </li>
+    </capMods>
+    <statFactors>
+      <GlobalLearningFactor>0.35</GlobalLearningFactor>
+    </statFactors>
+    <customEffectDescriptions>
+      <li>Skill cap 10 (starts at 4 when newly built), no passions.</li>
+      <li>Memory is lost if the chassis is destroyed.</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Cores/SensusDisk</customIconPath>
+        <iconScale>0.66</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_CoreBase">
+    <defName>PP_Gene_Core_T2</defName>
+    <label>imago protocore</label>
+    <labelShortAdj>mimetic</labelShortAdj>
+    <description>A ceramic protocore capable of passions and a simplified operational mood. If recovered intact from a wreck or removed surgically, it retains the colonist's identity.</description>
+    <iconPath>Things/Item/Resource/Cores/ImagoProtocore</iconPath>
+    <displayOrderInCategory>120</displayOrderInCategory>
+    <socialFightChanceFactor>0.25</socialFightChanceFactor>
+    <aggroMentalBreakSelectionChanceFactor>0.25</aggroMentalBreakSelectionChanceFactor>
+    <disabledWorkTags>
+      <li>Artistic</li>
+    </disabledWorkTags>
+    <disablesNeeds>
+      <li>Joy</li>
+      <li>Beauty</li>
+      <li>Comfort</li>
+      <li>Outdoors</li>
+      <li>RoomSize</li>
+      <li>Indoors</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Authority</li>
+    </disablesNeeds>
+    <statOffsets>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </statOffsets>
+    <statFactors>
+      <GlobalLearningFactor>0.70</GlobalLearningFactor>
+    </statFactors>
+    <customEffectDescriptions>
+      <li>Skill cap 15 (starts at 6 when newly built), passions enabled (up to 2 traits).</li>
+      <li>Archivium uplink mood (+10 linked &amp; charged, -4 low battery, -6/-14 when unlinked) and -4% mental break threshold.</li>
+      <li>Hollow Echo social profile; aggressive mental breaks are much less likely.</li>
+      <li>Preserves full identity on intact death recovery or extraction.</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Cores/ImagoProtocore</customIconPath>
+        <iconScale>0.70</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_CoreBase">
+    <defName>PP_Gene_Core_T3</defName>
+    <label>animus subcore</label>
+    <labelShortAdj>cognitive</labelShortAdj>
+    <description>A cognitive subcore with no work restrictions, uncapped skills, synthetic mood, and normal social relationships. Preserves full identity when recovered or extracted.</description>
+    <iconPath>Things/Item/Resource/Cores/AnimusSubcore</iconPath>
+    <displayOrderInCategory>130</displayOrderInCategory>
+    <disablesNeeds>
+      <li>Comfort</li>
+    </disablesNeeds>
+    <statFactors>
+      <GlobalLearningFactor>1.00</GlobalLearningFactor>
+    </statFactors>
+    <customEffectDescriptions>
+      <li>Uncapped skills (20, starts at 8 when newly built), all work types unlocked.</li>
+      <li>Archivium uplink mood (+5 linked &amp; charged, -5 low battery, -8/-15 when unlinked) with full social relationships.</li>
+      <li>Preserves full identity on intact death recovery or extraction.</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Resource/Cores/AnimusSubcore</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_CoreBase">
+    <defName>PP_Gene_Core_T4</defName>
+    <label>AI persona core</label>
+    <labelShortAdj>sovereign</labelShortAdj>
+    <description>An AI persona core installed in a humanoid body. Gives fast learning, inspirations, full autonomy, core recovery, and mechlink compatibility.</description>
+    <iconPath>Things/Item/Special/AIPersonaCore</iconPath>
+    <displayOrderInCategory>140</displayOrderInCategory>
+    <statFactors>
+      <GlobalLearningFactor>1.20</GlobalLearningFactor>
+    </statFactors>
+    <customEffectDescriptions>
+      <li>Uncapped skills (20, starts at 10 when newly built), inspirations enabled.</li>
+      <li>Mechlink compatible: can command standard Biotech mechanoids.</li>
+      <li>Preserves full identity on intact death recovery or extraction.</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>Things/Item/Special/AIPersonaCore</customIconPath>
+        <iconScale>0.82</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef Abstract="True" Name="PP_Gene_EmpBase" ParentName="PP_PersonaGeneBase">
+    <exclusionTags>
+      <li>PP_EmpShielding</li>
+    </exclusionTags>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_EmpBase">
+    <defName>PP_Gene_Emp_T1</defName>
+    <label>unshielded circuitry</label>
+    <description>Exposed power buses on a Tiro frame leave it vulnerable to electromagnetic pulses, extending EMP stun duration to 1.25x.</description>
+    <iconPath>UI/Icons/Genes/Gene_Emp_T1</iconPath>
+    <displayOrderInCategory>210</displayOrderInCategory>
+    <damageFactors>
+      <EMP>1.25</EMP>
+    </damageFactors>
+    <customEffectDescriptions>
+      <li>EMP stun vulnerability: 1.25x (25% longer stun).</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Emp_T1</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_EmpBase">
+    <defName>PP_Gene_Emp_T2</defName>
+    <label>grounded circuitry</label>
+    <description>Surge-arresting interconnects on an Optio frame hold EMP stun duration to the 1.00x baseline.</description>
+    <iconPath>UI/Icons/Genes/Gene_Emp_T2</iconPath>
+    <displayOrderInCategory>220</displayOrderInCategory>
+    <customEffectDescriptions>
+      <li>EMP stun vulnerability: 1.00x (baseline).</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Emp_T2</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_EmpBase">
+    <defName>PP_Gene_Emp_T3</defName>
+    <label>insulated conduits</label>
+    <description>Braided shielding along a Centurio frame cuts EMP stun duration to 0.65x.</description>
+    <iconPath>UI/Icons/Genes/Gene_Emp_T3</iconPath>
+    <displayOrderInCategory>230</displayOrderInCategory>
+    <damageFactors>
+      <EMP>0.65</EMP>
+    </damageFactors>
+    <customEffectDescriptions>
+      <li>EMP stun vulnerability: 0.65x (35% reduction).</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Emp_T3</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_EmpBase">
+    <defName>PP_Gene_Emp_T4</defName>
+    <label>faraday plating</label>
+    <description>A superconducting Faraday mesh woven inside a Legatus frame cuts EMP stun duration to 0.35x.</description>
+    <iconPath>UI/Icons/Genes/Gene_Emp_T4</iconPath>
+    <displayOrderInCategory>240</displayOrderInCategory>
+    <damageFactors>
+      <EMP>0.35</EMP>
+    </damageFactors>
+    <customEffectDescriptions>
+      <li>EMP stun vulnerability: 0.35x (65% reduction).</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Emp_T4</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef Abstract="True" Name="PP_Gene_BodyFormBase" ParentName="PP_PersonaGeneBase">
+    <geneClass>PeskyPersonae.Core.Gene_PersonaBodyFrame</geneClass>
+    <exclusionTags>
+      <li>BodyType</li>
+      <li>PP_ChassisBodyForm</li>
+    </exclusionTags>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_BodyFormBase">
+    <defName>PP_Gene_Body_Standard</defName>
+    <label>standard frame</label>
+    <description>Standard humanoid frame proportions (Male body type). Wears normal humanlike apparel.</description>
+    <iconPath>UI/Icons/Genes/Gene_Body_Standard</iconPath>
+    <bodyType>Standard</bodyType>
+    <displayOrderInCategory>310</displayOrderInCategory>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaBodyGeneExtension">
+        <bodyTypeDef>Male</bodyTypeDef>
+      </li>
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Body_Standard</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_BodyFormBase">
+    <defName>PP_Gene_Body_Gynoid</defName>
+    <label>gynoid frame</label>
+    <description>Slender humanoid frame proportions (Female body type). Wears normal humanlike apparel.</description>
+    <iconPath>UI/Icons/Genes/Gene_Body_Gynoid</iconPath>
+    <bodyType>Standard</bodyType>
+    <displayOrderInCategory>320</displayOrderInCategory>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaBodyGeneExtension">
+        <bodyTypeDef>Female</bodyTypeDef>
+      </li>
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Body_Gynoid</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_BodyFormBase">
+    <defName>PP_Gene_Body_Spindly</defName>
+    <label>spindly frame</label>
+    <description>Narrow, lightweight frame proportions (Thin body type). Wears normal humanlike apparel.</description>
+    <iconPath>UI/Icons/Genes/Gene_Body_Spindly</iconPath>
+    <bodyType>Thin</bodyType>
+    <displayOrderInCategory>330</displayOrderInCategory>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaBodyGeneExtension">
+        <bodyTypeDef>Thin</bodyTypeDef>
+      </li>
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Body_Spindly</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_BodyFormBase">
+    <defName>PP_Gene_Body_Hulking</defName>
+    <label>hulking frame</label>
+    <description>Broad, heavy-shouldered frame proportions (Hulk body type). Wears normal humanlike apparel.</description>
+    <iconPath>UI/Icons/Genes/Gene_Body_Hulking</iconPath>
+    <bodyType>Hulk</bodyType>
+    <displayOrderInCategory>340</displayOrderInCategory>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaBodyGeneExtension">
+        <bodyTypeDef>Hulk</bodyTypeDef>
+      </li>
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Body_Hulking</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_BodyFormBase">
+    <defName>PP_Gene_Body_Bulky</defName>
+    <label>bulky frame</label>
+    <description>Wide, heavy industrial frame proportions (Fat body type). Wears normal humanlike apparel.</description>
+    <iconPath>UI/Icons/Genes/Gene_Body_Bulky</iconPath>
+    <bodyType>Fat</bodyType>
+    <displayOrderInCategory>350</displayOrderInCategory>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaBodyGeneExtension">
+        <bodyTypeDef>Fat</bodyTypeDef>
+      </li>
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Body_Bulky</customIconPath>
+        <iconScale>0.90</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef Abstract="True" Name="PP_Gene_GovernorBase" ParentName="PP_PersonaGeneBase">
+    <exclusionTags>
+      <li>PP_BehavioralGovernor</li>
+    </exclusionTags>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_GovernorBase">
+    <defName>PP_Gene_Gov_Logistical</defName>
+    <label>logistical strider governor</label>
+    <description>A behavioral governor chip tuned for hauling, caravans, and long shifts away from chargers. Boosts stride speed, carry weight, and battery efficiency at the cost of slower skill learning and looser combat accuracy.</description>
+    <iconPath>UI/Icons/Genes/Gene_Gov_Logistical</iconPath>
+    <displayOrderInCategory>410</displayOrderInCategory>
+    <statOffsets>
+      <MoveSpeed>0.80</MoveSpeed>
+      <CarryingCapacity>35</CarryingCapacity>
+      <GlobalLearningFactor>-0.20</GlobalLearningFactor>
+      <ShootingAccuracyPawn>-4</ShootingAccuracyPawn>
+      <MeleeHitChance>-4</MeleeHitChance>
+    </statOffsets>
+    <statFactors>
+      <MechEnergyUsageFactor>0.80</MechEnergyUsageFactor>
+    </statFactors>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Gov_Logistical</customIconPath>
+        <iconScale>0.88</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_GovernorBase">
+    <defName>PP_Gene_Gov_Artisan</defName>
+    <label>artisan precision governor</label>
+    <description>A behavioral governor chip that dedicates processor cycles to fine motor control and skill retention. Raises bench work speed, manipulation, and learning speed while slowing movement and weapon aim.</description>
+    <iconPath>UI/Icons/Genes/Gene_Gov_Artisan</iconPath>
+    <displayOrderInCategory>420</displayOrderInCategory>
+    <capMods>
+      <li>
+        <capacity>Manipulation</capacity>
+        <offset>0.15</offset>
+      </li>
+    </capMods>
+    <statOffsets>
+      <WorkSpeedGlobal>0.20</WorkSpeedGlobal>
+      <GlobalLearningFactor>0.20</GlobalLearningFactor>
+      <MoveSpeed>-0.35</MoveSpeed>
+    </statOffsets>
+    <statFactors>
+      <AimingDelayFactor>1.25</AimingDelayFactor>
+    </statFactors>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Gov_Artisan</customIconPath>
+        <iconScale>0.88</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_GovernorBase">
+    <defName>PP_Gene_Gov_Vanguard</defName>
+    <label>vanguard combat governor</label>
+    <description>A combat governor chip that prioritizes target tracking, recoil recovery, and close-quarters reflexes. Sharpens ranged and melee combat performance while throttling routine colony labor and drawing extra battery power.</description>
+    <iconPath>UI/Icons/Genes/Gene_Gov_Vanguard</iconPath>
+    <displayOrderInCategory>430</displayOrderInCategory>
+    <statOffsets>
+      <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+      <MeleeHitChance>4</MeleeHitChance>
+      <WorkSpeedGlobal>-0.25</WorkSpeedGlobal>
+    </statOffsets>
+    <statFactors>
+      <AimingDelayFactor>0.80</AimingDelayFactor>
+      <StaggerDurationFactor>0.50</StaggerDurationFactor>
+      <MechEnergyUsageFactor>1.15</MechEnergyUsageFactor>
+    </statFactors>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Gov_Vanguard</customIconPath>
+        <iconScale>0.88</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+  <GeneDef ParentName="PP_Gene_GovernorBase">
+    <defName>PP_Gene_Gov_Bastion</defName>
+    <label>bastion aegis governor</label>
+    <description>A defensive governor chip that braces joint servos against heavy fire and shunts EMP spikes away from the core. Adds natural armor and halves EMP damage at the cost of slower movement and labor.</description>
+    <iconPath>UI/Icons/Genes/Gene_Gov_Bastion</iconPath>
+    <displayOrderInCategory>440</displayOrderInCategory>
+    <statOffsets>
+      <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.14</ArmorRating_Blunt>
+      <MoveSpeed>-0.45</MoveSpeed>
+      <WorkSpeedGlobal>-0.15</WorkSpeedGlobal>
+    </statOffsets>
+    <customEffectDescriptions>
+      <li>Incoming EMP damage: x50%</li>
+    </customEffectDescriptions>
+    <modExtensions Inherit="False">
+      <li Class="PeskyPersonae.Core.PersonaGeneStyleExtension">
+        <backgroundPath>UI/Icons/Genes/GeneBackground_Personae</backgroundPath>
+        <customIconPath>UI/Icons/Genes/Gene_Gov_Bastion</customIconPath>
+        <iconScale>0.88</iconScale>
+      </li>
+    </modExtensions>
+  </GeneDef>
+
+</Defs>

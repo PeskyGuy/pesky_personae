@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>PP_ChassisGantry</defName>
+    <label>chassis gantry</label>
+    <description>A mechanical workbench for making Persona chassis kits, cores, implants, repair kits, and portable power cells.\n\nMost recipes produce toxic wastepacks that must be hauled away.</description>
+    <thingClass>PeskyPersonae.Production.Building_ChassisGantry</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Buildings/Production/ChassisGantry/ChassisGantry</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3, 2)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <size>(3, 2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2410</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <costList>
+      <Steel>180</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Sensus</li>
+    </researchPrerequisites>
+    <statBases>
+      <WorkToBuild>3500</WorkToBuild>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <Cleanliness>-2</Cleanliness>
+    </statBases>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>300</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_WasteProducer">
+        <showContentsInInspectPane>true</showContentsInInspectPane>
+      </li>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>CompThingContainer</compClass>
+        <stackLimit>10</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+      <li Class="PeskyPersonae.Production.CompProperties_GantryAnimation">
+        <animationDef>PP_Anim_ChassisGantryPrint</animationDef>
+        <shaftGraphicData>
+          <texPath>Things/Buildings/Production/ChassisGantry/GantryShaft</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(3, 2)</drawSize>
+        </shaftGraphicData>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>PP_AssemblyBay</defName>
+    <label>persona assembly bay</label>
+    <description>An assembly station where colonists combine a chassis kit and a core to build a Persona, restore a recovered core, or refit a frame's appearance.\n\nProduces toxic wastepacks during assembly.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Buildings/Production/AssemblyBay/AssemblyBay</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3, 3)</drawSize>
+      <drawOffsetNorth>(0, 0, -0.20)</drawOffsetNorth>
+      <drawOffsetEast>(0.05, 0, 0)</drawOffsetEast>
+      <drawOffsetSouth>(0, 0, -0.15)</drawOffsetSouth>
+      <drawOffsetWest>(-0.05, 0, 0)</drawOffsetWest>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>0.20</staticSunShadowHeight>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <minifiedDef />
+    <thingCategories Inherit="false" />
+    <size>(3, 2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 2)</interactionCellOffset>
+    <interactionCellIconReverse>true</interactionCellIconReverse>
+    <surfaceType>Item</surfaceType>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2412</uiOrder>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <costList>
+      <Steel>240</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Sensus</li>
+    </researchPrerequisites>
+    <statBases>
+      <WorkToBuild>5500</WorkToBuild>
+      <MaxHitPoints>320</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.85</workTableNotInRoomRoleFactor>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>450</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>ToolCabinet</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_WasteProducer">
+        <showContentsInInspectPane>true</showContentsInInspectPane>
+      </li>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>CompThingContainer</compClass>
+        <stackLimit>10</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+      <li Class="PeskyPersonae.Core.CompProperties_PersonaRefitStation" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>PP_PersonaAutoGestator</defName>
+    <label>personae auto-gestator</label>
+    <description>An automated vat that builds 1 or 3 mechanical colonists at once from loaded cores and raw materials. Once loaded, it runs through four cycles on its own and releases charged Personae when finished.\n\nEach cycle produces toxic wastepacks that must be hauled away.</description>
+    <thingClass>PeskyPersonae.Production.Building_PersonaGestator</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Buildings/Production/AutoGestator/AutoGestatorParts/AutGestatorBase/AutoGestatorBase</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.85, 2.85)</drawSize>
+      <drawOffsetNorth>(0, 0, 0.35)</drawOffsetNorth>
+      <drawOffsetEast>(0.48, 0, 0)</drawOffsetEast>
+      <drawOffsetSouth>(0, 0, 0.35)</drawOffsetSouth>
+      <drawOffsetWest>(-0.48, 0, 0)</drawOffsetWest>
+      <shadowData>
+        <volume>(2.50, 0.25, 1.40)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Buildings/Production/AutoGestator/AutoGestator_south</uiIconPath>
+    <uiIconScale>1.15</uiIconScale>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <minifiedDef />
+    <thingCategories Inherit="false" />
+    <size>(3, 2)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 2)</interactionCellOffset>
+    <interactionCellIconReverse>true</interactionCellIconReverse>
+    <surfaceType>Item</surfaceType>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2414</uiOrder>
+    <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>PP_Research_AutoGestation</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>400</Steel>
+      <Plasteel>140</Plasteel>
+      <Gold>40</Gold>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToBuild>14000</WorkToBuild>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <building>
+      <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+      <ai_chillDestination>false</ai_chillDestination>
+      <workTableRoomRole>Workshop</workTableRoomRole>
+      <barDrawData>
+        <north>
+          <preRotationOffset>(0.952, 0.389)</preRotationOffset>
+          <size>(0.534, 0.089)</size>
+        </north>
+        <south>
+          <preRotationOffset>(0.952, 0.791)</preRotationOffset>
+          <size>(0.534, 0.078)</size>
+        </south>
+        <east>
+          <preRotationOffset>(-0.838, -0.488)</preRotationOffset>
+          <size>(0.518, 0.072)</size>
+        </east>
+        <west>
+          <preRotationOffset>(0.838, -0.488)</preRotationOffset>
+          <size>(0.518, 0.072)</size>
+        </west>
+      </barDrawData>
+      <formingGraphicData>
+        <texPath>Things/Pawn/Mechanoid/HalfGestatedMechSmall</texPath>
+        <graphicClass>Graphic_Single</graphicClass>
+        <drawSize>(0.8, 0.8)</drawSize>
+      </formingGraphicData>
+      <formingMechBobSpeed>0.0005</formingMechBobSpeed>
+      <formingMechYBobDistance>0.05</formingMechYBobDistance>
+      <formingMechPerRotationOffset>
+        <li>(0, 0, 0.19)</li>
+        <li>(-0.17, 0, 0.37)</li>
+        <li>(0, 0, 0.19)</li>
+        <li>(0.17, 0, 0.37)</li>
+      </formingMechPerRotationOffset>
+      <mechGestatorCylinderGraphic>
+        <texPath>Things/Buildings/Production/AutoGestator/AutoGestatorParts/AutoGestatorGlass/AutoGestatorGlass</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(2.85, 2.85)</drawSize>
+        <drawOffsetNorth>(0, 0, 0.35)</drawOffsetNorth>
+        <drawOffsetEast>(0.48, 0, 0)</drawOffsetEast>
+        <drawOffsetSouth>(0, 0, 0.35)</drawOffsetSouth>
+        <drawOffsetWest>(-0.48, 0, 0)</drawOffsetWest>
+        <shaderType>Transparent</shaderType>
+      </mechGestatorCylinderGraphic>
+      <mechGestatorTopGraphic>
+        <texPath>Things/Buildings/Production/AutoGestator/AutoGestatorParts/VatTop/VatTop</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(2.85, 2.85)</drawSize>
+        <drawOffsetNorth>(0, 0, 0.35)</drawOffsetNorth>
+        <drawOffsetEast>(0.48, 0, 0)</drawOffsetEast>
+        <drawOffsetSouth>(0, 0, 0.35)</drawOffsetSouth>
+        <drawOffsetWest>(-0.48, 0, 0)</drawOffsetWest>
+      </mechGestatorTopGraphic>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>900</basePowerConsumption>
+        <idlePowerDraw>120</idlePowerDraw>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_ChargingPad</defName>
+    <label>induction charging pad</label>
+    <description>A flat floor pad that recharges up to four mechanical colonists at once without blocking movement.\n\nPower draw scales with each user, and charging produces toxic wastepacks.</description>
+    <thingClass>PeskyPersonae.Needs.Building_PersonaCharger</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <canOverlapZones>false</canOverlapZones>
+    <fillPercent>0.15</fillPercent>
+    <size>(2, 2)</size>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2415</uiOrder>
+    <graphicData>
+      <texPath>Things/Buildings/Production/ChargingPads/ChargingPads</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>140</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Sensus</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+      <barDrawData>
+        <north>
+          <preRotationOffset>(0.0, 0.899)</preRotationOffset>
+          <size>(0.515, 0.054)</size>
+        </north>
+        <south>
+          <preRotationOffset>(0.0, 0.895)</preRotationOffset>
+          <size>(0.515, 0.054)</size>
+        </south>
+        <east>
+          <preRotationOffset>(0.039, -0.902)</preRotationOffset>
+          <size>(0.496, 0.044)</size>
+        </east>
+        <west>
+          <preRotationOffset>(-0.039, -0.902)</preRotationOffset>
+          <size>(0.496, 0.044)</size>
+        </west>
+      </barDrawData>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>25</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_WasteProducer">
+        <showContentsInInspectPane>true</showContentsInInspectPane>
+      </li>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>CompThingContainer</compClass>
+        <stackLimit>10</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="PeskyPersonae.Needs.PersonaChargerExtension">
+        <chargePerDay>1.15</chargePerDay>
+        <idlePowerDraw>25</idlePowerDraw>
+        <activePowerDrawPerPawn>220</activePowerDrawPerPawn>
+        <wastePerFullCharge>1.0</wastePerFullCharge>
+        <maxConcurrentPawns>4</maxConcurrentPawns>
+        <minTier>1</minTier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_RechargeDock</defName>
+    <label>rapid recharge dock</label>
+    <description>A fast single-user charging dock for Optio, Centurio, and Legatus frames. Recharges much faster than a floor pad, but uses more power and produces more wastepacks.</description>
+    <thingClass>PeskyPersonae.Needs.Building_PersonaCharger</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, 1)</interactionCellOffset>
+    <canOverlapZones>false</canOverlapZones>
+    <fillPercent>0.35</fillPercent>
+    <size>(3, 1)</size>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2416</uiOrder>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Production/RechargeDock/RechargeDock</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3, 1.05)</drawSize>
+      <shadowData>
+        <volume>(2.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>5500</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>160</Steel>
+      <Plasteel>35</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Imago</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+      <barDrawData>
+        <north>
+          <preRotationOffset>(0.0, -0.333)</preRotationOffset>
+          <size>(0.463, 0.045)</size>
+        </north>
+        <south>
+          <preRotationOffset>(0.0, -0.268)</preRotationOffset>
+          <size>(0.463, 0.045)</size>
+        </south>
+        <east>
+          <preRotationOffset>(0.003, 0.300)</preRotationOffset>
+          <size>(0.469, 0.047)</size>
+        </east>
+        <west>
+          <preRotationOffset>(-0.003, 0.300)</preRotationOffset>
+          <size>(0.469, 0.047)</size>
+        </west>
+      </barDrawData>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>40</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_WasteProducer">
+        <showContentsInInspectPane>true</showContentsInInspectPane>
+      </li>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>CompThingContainer</compClass>
+        <stackLimit>5</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="PeskyPersonae.Needs.PersonaChargerExtension">
+        <chargePerDay>4.5</chargePerDay>
+        <idlePowerDraw>40</idlePowerDraw>
+        <activePowerDrawPerPawn>560</activePowerDrawPerPawn>
+        <wastePerFullCharge>1.5</wastePerFullCharge>
+        <maxConcurrentPawns>1</maxConcurrentPawns>
+        <minTier>2</minTier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

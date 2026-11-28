@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <XenotypeIconDef>
+    <defName>PP_XenotypeIcon_PersonaFrame</defName>
+    <texPath>UI/Icons/Genes/Gene_Persona</texPath>
+  </XenotypeIconDef>
+
+  <XenotypeDef Abstract="True" Name="PP_XenotypeBase">
+    <inheritable>false</inheritable>
+    <canGenerateAsCombatant>false</canGenerateAsCombatant>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <iconPath>UI/Icons/Genes/Gene_Persona</iconPath>
+  </XenotypeDef>
+
+  <XenotypeDef ParentName="PP_XenotypeBase">
+    <defName>PP_Xenotype_T1</defName>
+    <label>sensus</label>
+    <description>A Sensus logic disk mounted in a mechanical frame (standardly a Tiro chassis). Cheap to build and free of mood or social needs, though its memory wipes if the body breaks.</description>
+    <displayPriority>-101</displayPriority>
+    <genes>
+      <li>PP_Gene_Frame_T1</li>
+      <li>PP_Gene_MechanicalPhysiology</li>
+      <li>PP_Gene_Core_T1</li>
+      <li>PP_Gene_Emp_T1</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef ParentName="PP_XenotypeBase">
+    <defName>PP_Xenotype_T2</defName>
+    <label>imago</label>
+    <description>An Imago protocore mounted in a mechanical frame (standardly an Optio chassis). It learns through passions and keeps its identity if the protocore is recovered.</description>
+    <displayPriority>-102</displayPriority>
+    <genes>
+      <li>PP_Gene_Frame_T2</li>
+      <li>PP_Gene_MechanicalPhysiology</li>
+      <li>PP_Gene_Core_T2</li>
+      <li>PP_Gene_Emp_T2</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef ParentName="PP_XenotypeBase">
+    <defName>PP_Xenotype_T3</defName>
+    <label>animus</label>
+    <description>An Animus subcore mounted in a mechanical frame (standardly a Centurio chassis). It handles every humanlike trade, forms full relationships, and preserves its identity on recovery.</description>
+    <displayPriority>-103</displayPriority>
+    <genes>
+      <li>PP_Gene_Frame_T3</li>
+      <li>PP_Gene_MechanicalPhysiology</li>
+      <li>PP_Gene_Core_T3</li>
+      <li>PP_Gene_Emp_T3</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef ParentName="PP_XenotypeBase">
+    <defName>PP_Xenotype_T4</defName>
+    <label>persona</label>
+    <description>An AI persona core mounted in a Legatus commander frame. Fast-learning, fully autonomous, and able to accept a mechlink.</description>
+    <displayPriority>-104</displayPriority>
+    <genes>
+      <li>PP_Gene_Frame_T4</li>
+      <li>PP_Gene_MechanicalPhysiology</li>
+      <li>PP_Gene_Core_T4</li>
+      <li>PP_Gene_Emp_T4</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <IssueDef>
+    <defName>PP_NeuralSiphoning</defName>
+    <label>neural siphoning</label>
+    <iconPath>UI/Issues/BodyModifications</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>PP_NeuralSiphoning_Abhorrent</defName>
+    <issue>PP_NeuralSiphoning</issue>
+    <label>abhorrent</label>
+    <description>Destroying a living human mind to train machines is a monstrous crime.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>100</displayOrderInImpact>
+    <associatedMemes>
+      <li>FleshPurity</li>
+      <li>Individualist</li>
+    </associatedMemes>
+  </PreceptDef>
+
+  <PreceptDef>
+    <defName>PP_NeuralSiphoning_Horrible</defName>
+    <issue>PP_NeuralSiphoning</issue>
+    <label>horrible</label>
+    <description>Burning out a human mind inside a neural siphon is a terrible act.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>100</displayOrderInImpact>
+    <defaultSelectionWeight>1</defaultSelectionWeight>
+  </PreceptDef>
+
+  <PreceptDef>
+    <defName>PP_NeuralSiphoning_Accepted</defName>
+    <issue>PP_NeuralSiphoning</issue>
+    <label>accepted</label>
+    <description>Extracting knowledge from expendable minds into the Archivium is practical and justified.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>0</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <associatedMemes>
+      <li>Transhumanist</li>
+      <li>Supremacist</li>
+      <li>Collectivist</li>
+    </associatedMemes>
+  </PreceptDef>
+
+</Defs>

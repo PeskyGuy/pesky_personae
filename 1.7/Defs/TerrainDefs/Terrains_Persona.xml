@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <TerrainDef ParentName="NaturalTerrainBase">
+    <defName>PP_MechanoidSubstrate</defName>
+    <label>mechanoid substrate</label>
+    <description>Dense waste metal fused into the ground by an amalgamator. Crops cannot grow on it, and the contaminated crust is too degraded to smelt or re-extract.</description>
+    <texturePath>Terrain/Surfaces/MechanoidSubstrate</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <categoryType>Stone</categoryType>
+    <renderPrecedence>345</renderPrecedence>
+    <pathCost>4</pathCost>
+    <statBases>
+      <Beauty>-3</Beauty>
+      <BeautyOutdoors>-2</BeautyOutdoors>
+      <Cleanliness>-2</Cleanliness>
+    </statBases>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+    </affordances>
+    <fertility>0</fertility>
+    <takeFootprints>false</takeFootprints>
+  </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>PP_Tile_MechanoidSubstrate</defName>
+    <label>sintered substrate tile</label>
+    <description>Chamfered floor plates pressed from sintered substrate blocks. The non-porous alloy wipes clean quickly and adds a small cleanliness bonus for workshops or hospitals without costing steel. Fireproof.</description>
+    <texturePath>Terrain/Surfaces/PP_SubstrateTile</texturePath>
+    <renderPrecedence>243</renderPrecedence>
+    <isPaintable>true</isPaintable>
+    <constructEffect>ConstructMetal</constructEffect>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearBurn</pollutionShaderType>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/PollutionFloorSmooth</pollutionOverlayTexturePath>
+    <pollutionColor>(1, 1, 1, 1)</pollutionColor>
+    <statBases>
+      <WorkToBuild>700</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <CleaningTimeFactor>0.6</CleaningTimeFactor>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <PP_Blocks_MechanoidSubstrate>4</PP_Blocks_MechanoidSubstrate>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Amalgamation</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <uiOrder>2045</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>PP_Tile_SubstrateCauseway</defName>
+    <label>substrate causeway</label>
+    <description>Interlocking road slabs pressed from sintered substrate blocks. Laid along hauling routes and industrial yards to remove terrain slowdown. Fireproof.</description>
+    <texturePath>Terrain/Surfaces/PP_SubstrateCauseway</texturePath>
+    <renderPrecedence>242</renderPrecedence>
+    <isPaintable>true</isPaintable>
+    <constructEffect>ConstructMetal</constructEffect>
+    <pollutionShaderType MayRequire="Ludeon.RimWorld.Biotech">TerrainFadeRoughLinearBurn</pollutionShaderType>
+    <pollutionOverlayTexturePath>Terrain/Surfaces/PollutionFloorSmooth</pollutionOverlayTexturePath>
+    <pollutionColor>(1, 1, 1, 1)</pollutionColor>
+    <pathCost>0</pathCost>
+    <statBases>
+      <WorkToBuild>650</WorkToBuild>
+      <Beauty>-1</Beauty>
+      <Cleanliness>0</Cleanliness>
+      <CleaningTimeFactor>0.7</CleaningTimeFactor>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <PP_Blocks_MechanoidSubstrate>6</PP_Blocks_MechanoidSubstrate>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Amalgamation</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <uiOrder>2046</uiOrder>
+  </TerrainDef>
+
+</Defs>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh"]/fixedIngredientFilter/disallowedThingDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh"]/fixedIngredientFilter/disallowedThingDefs</xpath>
+      <value>
+        <li>Corpse_PP_Frame_T1_Sensus</li>
+        <li>Corpse_PP_Frame_T2_Imago</li>
+        <li>Corpse_PP_Frame_T3_Animus</li>
+        <li>Corpse_PP_Frame_T4_Persona</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh"]/fixedIngredientFilter</xpath>
+      <value>
+        <disallowedThingDefs>
+          <li>Corpse_PP_Frame_T1_Sensus</li>
+          <li>Corpse_PP_Frame_T2_Imago</li>
+          <li>Corpse_PP_Frame_T3_Animus</li>
+          <li>Corpse_PP_Frame_T4_Persona</li>
+        </disallowedThingDefs>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AIPersonaCore"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AIPersonaCore"]/comps</xpath>
+      <value>
+        <li Class="PeskyPersonae.Production.CompProperties_PersonaIdentity" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AIPersonaCore"]</xpath>
+      <value>
+        <comps>
+          <li Class="PeskyPersonae.Production.CompProperties_PersonaIdentity" />
+        </comps>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AIPersonaCore"]/thingClass</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="AIPersonaCore"]/thingClass</xpath>
+      <value>
+        <thingClass>ThingWithComps</thingClass>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AIPersonaCore"]</xpath>
+      <value>
+        <thingClass>ThingWithComps</thingClass>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AIPersonaCore"]/comps/li[@Class="CompProperties_CompAnalyzableUnlockResearch"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AIPersonaCore"]/comps</xpath>
+      <value>
+        <li Class="CompProperties_CompAnalyzableUnlockResearch">
+          <analysisID>749182404</analysisID>
+          <requiresMechanitor>false</requiresMechanitor>
+          <analysisRequiredRange>1~1</analysisRequiredRange>
+          <analysisDurationHours>3.0</analysisDurationHours>
+          <destroyedOnAnalyzed>false</destroyedOnAnalyzed>
+          <completedLetterLabel>AI persona core studied: {RESEARCH} unlocked</completedLetterLabel>
+          <completedLetter>{PAWN_labelShort} mapped the dormant architecture of the AI persona core without harming it, advancing {RESEARCH}.\n\nThe core remains intact for a Legatus frame, an Archivium hub, or a starship.</completedLetter>
+          <completedLetterDef>PositiveEvent</completedLetterDef>
+          <activateTexPath>UI/Icons/Study</activateTexPath>
+          <activateLabelString>Analyze...</activateLabelString>
+          <activateDescString>Study the dormant AI persona core without destroying it to help unlock Legatus frame research.</activateDescString>
+          <jobString>Analyze AI persona core</jobString>
+          <guiLabelString>Choose who should analyze this</guiLabelString>
+          <inspectString>Can be analyzed by a researcher without consuming the core.</inspectString>
+          <targetingParameters>
+            <canTargetBuildings>false</canTargetBuildings>
+            <canTargetAnimals>false</canTargetAnimals>
+            <canTargetMechs>false</canTargetMechs>
+            <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+          </targetingParameters>
+        </li>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- Suppress nudity and uncovered-body thoughts (Core Naked + Ideology Groin*Uncovered) via vanilla nullifyingGenes, matching Nudist/Furskin -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[nullifyingTraits/li="Nudist" and nullifyingGenes]/nullifyingGenes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThoughtDef[nullifyingTraits/li="Nudist" and nullifyingGenes]/nullifyingGenes</xpath>
+      <value>
+        <li MayRequire="Ludeon.RimWorld.Biotech">PP_Gene_MechanicalPhysiology</li>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[nullifyingTraits/li="Nudist" and not(nullifyingGenes)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThoughtDef[nullifyingTraits/li="Nudist" and not(nullifyingGenes)]</xpath>
+      <value>
+        <nullifyingGenes>
+          <li MayRequire="Ludeon.RimWorld.Biotech">PP_Gene_MechanicalPhysiology</li>
+        </nullifyingGenes>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

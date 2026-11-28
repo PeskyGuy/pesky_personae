@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_ProtoArchivium</defName>
+    <label>proto-archivium</label>
+    <description>A compact Archivium relay built around two Sensus logic disks. A home colony can run 4 uplink slots on its own; powering a proto-archivium raises the base limit to 8 and holds 40 Engrams, with up to 4 conduit spires anywhere on the map adding +4 uplink and +5 Engram storage each (up to 24 uplink and 60 Engrams). Tier 1 through Tier 3 frames take 1, 2, and 3 uplink slots.\n\nThe hub produces 1.0 Engram a day and can take recorded field telemetry logs for more. You can spend stored Engrams on colony-wide Persona directives, upload pod training, or a counter-EMP pulse fired from the hub and its spires. Deconstructing returns all materials intact.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_ProtoArchivium</thingClass>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.75</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(5, 5)</size>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2419</uiOrder>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <uiIconPath>Things/Buildings/Archivium/ProtoArchivium/ProtoArchivium_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/ProtoArchivium/ProtoArchivium</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5, 5)</drawSize>
+      <shadowData>
+        <volume>(4.6, 0.9, 4.4)</volume>
+        <offset>(0, 0, -0.20)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <WorkToBuild>16000</WorkToBuild>
+      <Mass>140</Mass>
+      <Flammability>0.15</Flammability>
+    </statBases>
+    <costList>
+      <Steel>320</Steel>
+      <Plasteel>80</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <PP_Core_T1_Sensus>2</PP_Core_T1_Sensus>
+    </costList>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+    <researchPrerequisites>
+      <li>PP_Research_ProtoArchivium</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>450</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>6.5</glowRadius>
+        <glowColor>(225, 90, 75, 0)</glowColor>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PeskyPersonae.Archivium.PlaceWorker_SingleArchiviumHubOnMap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_ArchiviumCore</defName>
+    <label>archivium core</label>
+    <description>The central core of a colony's Archivium network, built around an AI persona core. Each map can hold only one proto-archivium or Archivium core. Deconstructing returns all materials and the AI persona core intact.\n\nOn its own, the core gives 18 uplink slots, stores 100 Engrams, and generates 2.0 Engrams per day. Up to 12 powered conduit spires anywhere on the map add +4 uplink and +10 Engram storage each (up to 66 uplink), and up to 6 nearby cogitator racks connect through walls to add +25 storage and steady Engram output each. It doubles upload pod training speed and runs stronger Persona directives, wider counter-EMP pulses, and the Aegis barrier surge.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_ArchiviumCore</thingClass>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.85</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(9, 9)</size>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2420</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <uiIconPath>Things/Buildings/Archivium/ArchiviumCore/ArchiviumCore_MenuIcon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/ArchiviumCore/ArchiviumCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(9, 9)</drawSize>
+      <shadowData>
+        <volume>(8.2, 1.2, 7.6)</volume>
+        <offset>(0, 0, -0.45)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2200</MaxHitPoints>
+      <WorkToBuild>32000</WorkToBuild>
+      <Mass>250</Mass>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>750</Steel>
+      <Plasteel>420</Plasteel>
+      <Gold>160</Gold>
+      <Uranium>120</Uranium>
+      <ComponentIndustrial>24</ComponentIndustrial>
+      <ComponentSpacer>16</ComponentSpacer>
+      <AIPersonaCore>1</AIPersonaCore>
+    </costList>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+    <researchPrerequisites>
+      <li>PP_Research_Archivium</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>900</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>9.5</glowRadius>
+        <glowColor>(225, 90, 75, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>PP_CogitatorRack</li>
+        </linkableFacilities>
+      </li>
+      <li Class="PeskyPersonae.Archivium.CompProperties_PeriodicElectricArcs">
+        <intervalTicks>180~460</intervalTicks>
+        <arcsPerBurst>2~4</arcsPerBurst>
+        <minArcRadius>1.8</minArcRadius>
+        <arcRadius>4.4</arcRadius>
+        <glowScale>2.2</glowScale>
+        <requirePower>true</requirePower>
+        <arcFleckA>ArcLargeEMP_A</arcFleckA>
+        <arcFleckB>ArcLargeEMP_B</arcFleckB>
+        <sparkFleck>ElectricalSpark</sparkFleck>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PeskyPersonae.Archivium.PlaceWorker_SingleArchiviumHubOnMap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_ConduitSpire</defName>
+    <label>conduit spire</label>
+    <description>A transceiver pylon that extends a powered proto-archivium or Archivium core anywhere on the same map, regardless of distance or walls. Each powered spire adds +4 uplink capacity: a proto-archivium uses up to 4 spires (+5 Engram storage each), and an Archivium core uses up to 12 (+10 Engram storage each). Active spires also relay defensive pulses from the central hub, and colonists can uninstall and move them.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_ConduitSpire</thingClass>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(2, 2)</size>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2421</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/ConduitSpire/ConduitSpire</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.10, 3.15)</drawSize>
+      <drawOffset>(0, 0, 0.525)</drawOffset>
+      <shadowData>
+        <volume>(1.8, 0.6, 1.8)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_ProtoArchivium</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_CogitatorRack</defName>
+    <label>cogitator rack</label>
+    <description>A server rack that connects to a nearby Archivium core through walls, up to 6 per core. Each rack adds 25 Engram storage and generates Engrams while powered, though additional racks give diminishing returns. Colonists can uninstall and move it.\n\nRacks dump heavy heat into the room and lose half their output above 45 C. As maintenance drops, a crafter can service the rack with a recorded field telemetry log for bonus Engrams, or with an industrial component.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_CogitatorRack</thingClass>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(2, 1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2422</uiOrder>
+    <constructionSkillPrerequisite>7</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/CogitatorRack/CogitatorRack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.05, 1.15)</drawSize>
+      <shadowData>
+        <volume>(1.85, 0.55, 0.9)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>140</Steel>
+      <Plasteel>35</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Archivium</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>350</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>26</heatPerSecond>
+        <heatPushMaxTemperature>65</heatPushMaxTemperature>
+      </li>
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>6</maxSimultaneous>
+        <maxDistance>55.9</maxDistance>
+        <requiresLOS>false</requiresLOS>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_ArchiviumUploadPod</defName>
+    <label>archivium upload pod</label>
+    <description>A neural interface cradle for mechanical Personae. Requires a powered proto-archivium or Archivium core on the network.\n\nWhile a Persona rests inside, the pod spends stored Engrams to raise a chosen skill up to that core's skill cap (twice as fast on an Archivium core). Placed on a Persona with residual Collective encryption, it clears the encryption for free while keeping their skills and feeding bonus Engrams into the pool.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_ArchiviumUploadPod</thingClass>
+    <containedPawnsSelectable>true</containedPawnsSelectable>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(2, 3)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -2)</interactionCellOffset>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2424</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/UploadPod/UploadPod</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.15, 3.15)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.7, 2.8)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>8500</WorkToBuild>
+      <Mass>55</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>180</Steel>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_ProtoArchivium</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>450</basePowerConsumption>
+        <idlePowerDraw>50</idlePowerDraw>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_NeuralSiphon</defName>
+    <label>neural siphon</label>
+    <description>A brain-scanning vat that strips skills from a living human and stores them as Engrams in the Archivium pool. The scan is always fatal. Each run vents a heavy burst of heat and leaves toxic wastepacks behind.\n\nA standalone siphon captures 25% of the subject's skill value, rising up to 85% with nearby synaptic amplifiers, cryo-stabilizers, and a multi-analyzer.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_NeuralSiphon</thingClass>
+    <containedPawnsSelectable>true</containedPawnsSelectable>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(2, 2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0, 0, -1)</interactionCellOffset>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2426</uiOrder>
+    <constructionSkillPrerequisite>9</constructionSkillPrerequisite>
+    <uiIconPath>Things/Buildings/Archivium/NeuralSiphon/NeuralSiphon_south</uiIconPath>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/NeuralSiphon/NeuralSiphonParts/SiphonBase/SiphonBase</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.10, 3.15)</drawSize>
+      <drawOffset>(0, 0, 0.525)</drawOffset>
+      <shadowData>
+        <volume>(1.85, 0.7, 1.85)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>60</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>260</Steel>
+      <Plasteel>100</Plasteel>
+      <Gold>20</Gold>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_NeuralSiphon</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+      <mechGestatorCylinderGraphic>
+        <texPath>Things/Buildings/Archivium/NeuralSiphon/NeuralSiphonParts/SiphonGlass/SiphonGlass</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(2.10, 3.15)</drawSize>
+        <drawOffset>(0, 0, 0.525)</drawOffset>
+        <shaderType>Transparent</shaderType>
+      </mechGestatorCylinderGraphic>
+      <mechGestatorTopGraphic>
+        <texPath>Things/Buildings/Archivium/NeuralSiphon/NeuralSiphonParts/SiphonCap/SiphonCap</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(2.10, 3.15)</drawSize>
+        <drawOffset>(0, 0, 0.525)</drawOffset>
+      </mechGestatorTopGraphic>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1200</basePowerConsumption>
+        <idlePowerDraw>80</idlePowerDraw>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>PP_SynapticAmplifier</li>
+          <li>PP_CryoStabilizer</li>
+          <li>MultiAnalyzer</li>
+        </linkableFacilities>
+      </li>
+      <li Class="CompProperties_WasteProducer">
+        <showContentsInInspectPane>true</showContentsInInspectPane>
+      </li>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>CompThingContainer</compClass>
+        <stackLimit>10</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+        <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_SynapticAmplifier</defName>
+    <label>synaptic amplifier</label>
+    <description>An induction coil built to pair with a nearby neural siphon. Each powered coil raises extraction efficiency by +10% (up to 4) and pushes heat into the room. Colonists can uninstall and move it.</description>
+    <thingClass>Building</thingClass>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2428</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/SynapticAmplifier/SynapticAmplifier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05, 1.05)</drawSize>
+      <shadowData>
+        <volume>(0.85, 0.5, 0.85)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Mass>20</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <Plasteel>25</Plasteel>
+      <Gold>10</Gold>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_NeuralSiphon</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>8</heatPerSecond>
+        <heatPushMaxTemperature>55</heatPushMaxTemperature>
+      </li>
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>4</maxSimultaneous>
+        <maxDistance>6.9</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_CryoStabilizer</defName>
+    <label>cryo-stabilizer</label>
+    <description>A closed-loop chiller for a nearby neural siphon. Each powered unit raises extraction efficiency by +15% and cuts the siphon's heat burst by 35% (up to 2). Colonists can uninstall and move it.</description>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(1, 2)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2430</uiOrder>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/CryoStabilizer/CryoStabilizer</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.08, 2.08)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.55, 1.85)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>5500</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_NeuralSiphon</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>300</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>2</maxSimultaneous>
+        <maxDistance>6.9</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>

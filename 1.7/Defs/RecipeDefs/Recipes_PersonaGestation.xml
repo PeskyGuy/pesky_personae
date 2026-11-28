@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <RecipeDef Abstract="True" Name="PP_AutoGestatorRecipeBase">
+    <workAmount>600</workAmount>
+    <formingTicks>30000</formingTicks>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <soundWorking>MechGestatorCycle_Initiating</soundWorking>
+    <recipeUsers>
+      <li>PP_PersonaAutoGestator</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T1</defName>
+    <label>gestate sensus</label>
+    <description>Load a Sensus disk and frame materials into the auto-gestator to form one Sensus in a Tiro frame across four 12-hour cycles without manual assembly.</description>
+    <jobString>Loading sensus gestation.</jobString>
+    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <displayPriority>100</displayPriority>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T1_Sensus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>110</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T1_Sensus</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T1_Sensus</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T1</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>30000</ticksPerCycle>
+        <wastepacksPerCycle>1</wastepacksPerCycle>
+        <spawnCount>1</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T1_Batch</defName>
+    <label>gestate sensus x3</label>
+    <description>Load three Sensus disks and frame materials into the auto-gestator to form three Sensus units in Tiro frames in a single automated batch.</description>
+    <jobString>Loading bulk sensus gestation.</jobString>
+    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <displayPriority>110</displayPriority>
+    <formingTicks>45000</formingTicks>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T1_Sensus</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>330</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>12</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T1_Sensus</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T1_Sensus</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T1</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>45000</ticksPerCycle>
+        <wastepacksPerCycle>3</wastepacksPerCycle>
+        <spawnCount>3</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T2</defName>
+    <label>gestate imago</label>
+    <description>Load an Imago protocore and frame materials into the auto-gestator to form one Imago in an Optio frame across four 12-hour cycles. Any saved identity on the protocore carries over.</description>
+    <jobString>Loading imago gestation.</jobString>
+    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <displayPriority>200</displayPriority>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>45</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T2_Imago</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T2_Imago</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T2</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>30000</ticksPerCycle>
+        <wastepacksPerCycle>1</wastepacksPerCycle>
+        <spawnCount>1</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T2_Batch</defName>
+    <label>gestate imago x3</label>
+    <description>Load three Imago protocores and frame materials into the auto-gestator to form three Imago units in Optio frames in one batch. Any saved identities on the protocores carry over.</description>
+    <jobString>Loading bulk imago gestation.</jobString>
+    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <displayPriority>210</displayPriority>
+    <formingTicks>45000</formingTicks>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>300</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>135</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>18</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T2_Imago</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T2_Imago</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T2</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>45000</ticksPerCycle>
+        <wastepacksPerCycle>3</wastepacksPerCycle>
+        <spawnCount>3</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T3</defName>
+    <label>gestate animus</label>
+    <description>Load an Animus subcore and frame materials into the auto-gestator to form one Animus in a Centurio frame across four 12-hour cycles. Any saved identity on the subcore carries over.</description>
+    <jobString>Loading animus gestation.</jobString>
+    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <displayPriority>300</displayPriority>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>70</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T3_Animus</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T3_Animus</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T3</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>30000</ticksPerCycle>
+        <wastepacksPerCycle>2</wastepacksPerCycle>
+        <spawnCount>1</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T3_Batch</defName>
+    <label>gestate animus x3</label>
+    <description>Load three Animus subcores and frame materials into the auto-gestator to form three Animus units in Centurio frames in one batch. Any saved identities on the subcores carry over.</description>
+    <jobString>Loading bulk animus gestation.</jobString>
+    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <displayPriority>310</displayPriority>
+    <formingTicks>45000</formingTicks>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>225</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>210</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T3_Animus</li>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T3_Animus</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T3</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>45000</ticksPerCycle>
+        <wastepacksPerCycle>5</wastepacksPerCycle>
+        <spawnCount>3</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T4</defName>
+    <label>gestate persona</label>
+    <description>Load an AI persona core and frame materials into the auto-gestator to form one Persona in a Legatus frame across four 12-hour cycles. Any saved identity on the core transfers when gestation finishes.</description>
+    <jobString>Loading persona gestation.</jobString>
+    <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
+    <displayPriority>400</displayPriority>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>AIPersonaCore</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>110</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Gold</li></thingDefs></filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AIPersonaCore</li>
+        <li>Plasteel</li>
+        <li>Gold</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T4_Persona</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T4</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>30000</ticksPerCycle>
+        <wastepacksPerCycle>2</wastepacksPerCycle>
+        <spawnCount>1</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
+    <defName>PP_Gestate_T4_Batch</defName>
+    <label>gestate persona x3</label>
+    <description>Load three AI persona cores and frame materials into the auto-gestator to form three Personae in Legatus frames in one batch. Any saved identities on the cores transfer when gestation finishes.</description>
+    <jobString>Loading bulk persona gestation.</jobString>
+    <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
+    <displayPriority>410</displayPriority>
+    <formingTicks>45000</formingTicks>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>AIPersonaCore</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>330</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Gold</li></thingDefs></filter>
+        <count>120</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>12</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AIPersonaCore</li>
+        <li>Plasteel</li>
+        <li>Gold</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Frame_T4_Persona</ThingDef>
+    </descriptionHyperlinks>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaGestationExtension">
+        <pawnKindDef>PP_PawnKind_T4</pawnKindDef>
+        <cycles>4</cycles>
+        <ticksPerCycle>45000</ticksPerCycle>
+        <wastepacksPerCycle>6</wastepacksPerCycle>
+        <spawnCount>3</spawnCount>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Better Architect Menu</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="PP_ChassisGantry" or defName="PP_AssemblyBay" or defName="PP_PersonaAutoGestator" or defName="PP_ChargingPad" or defName="PP_RechargeDock" or defName="PP_ProtoArchivium" or defName="PP_ConduitSpire" or defName="PP_ArchiviumCore" or defName="PP_CogitatorRack" or defName="PP_ArchiviumUploadPod" or defName="PP_NeuralSiphon" or defName="PP_SynapticAmplifier" or defName="PP_CryoStabilizer" or defName="PP_Amalgamator"]/designationCategory</xpath>
+          <value>
+            <designationCategory>PP_Personae</designationCategory>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="PP_SubstrateConduitWall"]/designationCategory</xpath>
+          <value>
+            <designationCategory>Ferny_Walls</designationCategory>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="PP_SubstrateBarricade"]/designationCategory</xpath>
+          <value>
+            <designationCategory>Ferny_Barricades</designationCategory>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/TerrainDef[defName="PP_Tile_MechanoidSubstrate" or defName="PP_Tile_SubstrateCauseway"]</xpath>
+          <value>
+            <designationCategory>Ferny_FloorsMetal</designationCategory>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

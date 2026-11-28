@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <BodyPartDef Abstract="True" Name="PP_MechanicalInternalBase">
+    <permanentInjuryChanceFactor>0</permanentInjuryChanceFactor>
+    <skinCovered>false</skinCovered>
+    <solid>true</solid>
+    <alive>false</alive>
+    <bleedRate>0</bleedRate>
+  </BodyPartDef>
+
+  <BodyPartDef ParentName="PP_MechanicalInternalBase">
+    <defName>PP_CoreHousing</defName>
+    <label>core housing</label>
+    <hitPoints>25</hitPoints>
+  </BodyPartDef>
+
+  <BodyPartDef ParentName="PP_MechanicalInternalBase">
+    <defName>PP_CapacitorCore</defName>
+    <label>capacitor core</label>
+    <hitPoints>25</hitPoints>
+    <tags>
+      <li>BloodPumpingSource</li>
+      <li>MetabolismSource</li>
+    </tags>
+  </BodyPartDef>
+
+  <BodyPartDef ParentName="PP_MechanicalInternalBase">
+    <defName>PP_CoolantLoop</defName>
+    <label>coolant loop</label>
+    <hitPoints>20</hitPoints>
+    <tags>
+      <li>BloodFiltrationSource</li>
+      <li>BreathingSource</li>
+    </tags>
+  </BodyPartDef>
+
+  <BodyPartDef ParentName="PP_MechanicalInternalBase">
+    <defName>PP_DorsalMount</defName>
+    <label>back mount</label>
+    <hitPoints>25</hitPoints>
+  </BodyPartDef>
+
+</Defs>

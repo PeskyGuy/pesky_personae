@@ -1,0 +1,1359 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Abstract Bases for Specialized Utility Tools & Ultratech Frame Modules -->
+
+  <ThingDef Name="PP_PersonaUtilityToolItemBase" ParentName="BodyPartBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>BodyPartsBionic</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(136, 114, 96)</color>
+    </graphicData>
+    <tradeTags>
+      <li>Bionic</li>
+      <li>TechHediff</li>
+    </tradeTags>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+      <recipeUsers>
+        <li>PP_ChassisGantry</li>
+        <li>TableMachining</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <displayPriority>346</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef Name="PP_PersonaUltratechImplantItemBase" ParentName="BodyPartBase" Abstract="True">
+    <techLevel>Ultra</techLevel>
+    <thingCategories>
+      <li>BodyPartsBionic</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(158, 134, 94)</color>
+    </graphicData>
+    <tradeTags>
+      <li>Bionic</li>
+    </tradeTags>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+    <statBases>
+      <WorkToMake>32000</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
+      <recipeUsers>
+        <li>PP_ChassisGantry</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <displayPriority>355</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ========================================================================= -->
+  <!-- PILLAR 1: SPECIALIZED UTILITY BIONICS (MINING, BUILDING, BOTANY, RESEARCH, MEDICAL, COMBAT) -->
+  <!-- ========================================================================= -->
+
+  <!-- 1. Percussion Borer Arm (Mining & Deep Drilling) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_BorerArm</defName>
+    <label>percussion borer arm</label>
+    <labelNoun>a percussion borer arm</labelNoun>
+    <description>An installed percussion borer arm with an articulated general-purpose claw. Rapidly fractures rock seams and boosts deep drill throughput at the cost of slight top-heaviness.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_BorerArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_BorerArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MiningSpeed>1.50</MiningSpeed>
+          <MiningYield>0.10</MiningYield>
+          <DeepDrillingSpeed>0.65</DeepDrillingSpeed>
+          <SmoothingSpeed>0.50</SmoothingSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.06</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>percussion drill</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>13.5</power>
+            <cooldownTime>2.0</cooldownTime>
+            <armorPenetration>0.32</armorPenetration>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_BorerArm</defName>
+    <label>percussion borer arm</label>
+    <description>A heavy mining limb built for Persona shoulder mounts. Combines a carbide percussion borer with a utility grip to speed up rock excavation, stone smoothing, and deep drilling. Its counterweight slightly slows walking speed.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_BorerArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>50</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>6.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_BorerArm</defName>
+    <label>install percussion borer arm</label>
+    <description>Bolt a percussion borer arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BorerArm</ThingDef>
+      <HediffDef>PP_Implant_BorerArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing percussion borer arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_BorerArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_BorerArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_BorerArm</addsHediff>
+  </RecipeDef>
+
+  <!-- 2. Arc-Welder Arm (Building, Construction & Smelting) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_WelderArm</defName>
+    <label>arc-welder arm</label>
+    <labelNoun>an arc-welder arm</labelNoun>
+    <description>An installed arc-welder construction arm. Feeds stabilized welding current and pneumatic fastener drivers directly from the frame's power bus.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_WelderArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_WelderArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.10</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ConstructionSpeed>0.45</ConstructionSpeed>
+          <ConstructSuccessChance>0.15</ConstructSuccessChance>
+          <SmeltingSpeed>0.35</SmeltingSpeed>
+          <GeneralLaborSpeed>0.12</GeneralLaborSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor>1.05</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>plasma torch</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>11.5</power>
+            <cooldownTime>1.85</cooldownTime>
+            <armorPenetration>0.28</armorPenetration>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <extraMeleeDamages>
+              <li>
+                <def>Flame</def>
+                <amount>7</amount>
+                <chance>0.65</chance>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_WelderArm</defName>
+    <label>arc-welder arm</label>
+    <description>An articulated construction limb for Persona frames with a built-in plasma torch, rivet driver, and laser level. Speeds up building, smelting, and bench fabrication while searing melee attackers at close range.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_WelderArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>40</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>5.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_WelderArm</defName>
+    <label>install arc-welder arm</label>
+    <description>Bolt an arc-welder arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_WelderArm</ThingDef>
+      <HediffDef>PP_Implant_WelderArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing arc-welder arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_WelderArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_WelderArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_WelderArm</addsHediff>
+  </RecipeDef>
+
+  <!-- 3. Rotary Harvester Arm (Agriculture & Forestry) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_HarvesterArm</defName>
+    <label>rotary harvester arm</label>
+    <labelNoun>a rotary harvester arm</labelNoun>
+    <description>An installed rotary harvester arm with retractable pruning shears and seed injectors for high-volume crop tending and timber cutting.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_HarvesterArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_HarvesterArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.05</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PlantWorkSpeed>1.45</PlantWorkSpeed>
+          <PlantHarvestYield>0.12</PlantHarvestYield>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.04</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>harvester blade</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>12.5</power>
+            <cooldownTime>1.8</cooldownTime>
+            <armorPenetration>0.20</armorPenetration>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_HarvesterArm</defName>
+    <label>rotary harvester arm</label>
+    <description>An agricultural replacement arm for Persona frames fitted with rotary pruning blades and pneumatic seeders. Cuts sowing, harvesting, and logging times while improving crop yield.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_HarvesterArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>45</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>5.0</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_HarvesterArm</defName>
+    <label>install rotary harvester arm</label>
+    <description>Bolt a rotary harvester arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_HarvesterArm</ThingDef>
+      <HediffDef>PP_Implant_HarvesterArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing rotary harvester arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_HarvesterArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_HarvesterArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_HarvesterArm</addsHediff>
+  </RecipeDef>
+
+  <!-- 4. Heuristic Co-Processor (Research, Analysis & Hacking) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_HeuristicCoProcessor</defName>
+    <label>heuristic co-processor</label>
+    <labelNoun>a heuristic co-processor</labelNoun>
+    <description>An installed parallel logic board mounted inside the armored cranium to accelerate laboratory modeling, terminal intrusion, and skill acquisition.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_HeuristicCoProcessor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_HeuristicCoProcessor</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <ResearchSpeed>0.35</ResearchSpeed>
+          <HackingSpeed>0.30</HackingSpeed>
+          <GlobalLearningFactor>0.15</GlobalLearningFactor>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor>1.08</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_HeuristicCoProcessor</defName>
+    <label>heuristic co-processor</label>
+    <description>A secondary math and simulation card for Persona cranial housings. Offloads laboratory calculations, terminal decryption, and training heuristics for a modest increase in battery draw.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_HeuristicCoProcessor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <Gold>2</Gold>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>0.4</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_HeuristicCoProcessor</defName>
+    <label>install heuristic co-processor</label>
+    <description>Mount a heuristic co-processor inside a Persona armored cranium.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_HeuristicCoProcessor</ThingDef>
+      <HediffDef>PP_Implant_HeuristicCoProcessor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing heuristic co-processor.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_HeuristicCoProcessor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_HeuristicCoProcessor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Skull</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_HeuristicCoProcessor</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_HeuristicCoProcessor</defName>
+    <label>remove heuristic co-processor</label>
+    <description>Remove an installed heuristic co-processor from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_HeuristicCoProcessor</ThingDef>
+      <HediffDef>PP_Implant_HeuristicCoProcessor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing heuristic co-processor.</jobString>
+    <removesHediff>PP_Implant_HeuristicCoProcessor</removesHediff>
+  </RecipeDef>
+
+  <!-- 5. Surgical Diagnostic Scanner (Medical Tending, Surgery & Mechanoid Salvage) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_DiagnosticScanner</defName>
+    <label>surgical diagnostic scanner</label>
+    <labelNoun>a surgical diagnostic scanner</labelNoun>
+    <description>An installed multi-band diagnostic lens that projects vascular overlays on organic patients and structural schematics across mechanical hulls.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_DiagnosticScanner</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_DiagnosticScanner</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.15</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MedicalTendSpeed>0.25</MedicalTendSpeed>
+          <MedicalTendQuality>0.20</MedicalTendQuality>
+          <MedicalSurgerySuccessChance>0.15</MedicalSurgerySuccessChance>
+          <ButcheryMechanoidSpeed>0.35</ButcheryMechanoidSpeed>
+          <ButcheryMechanoidEfficiency>0.20</ButcheryMechanoidEfficiency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_DiagnosticScanner</defName>
+    <label>surgical diagnostic scanner</label>
+    <description>A medical and salvage optical sensor for Persona frames. Highlights bleed points during surgery and maps chassis fasteners when shredding dead mechanoids for extra materials.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_DiagnosticScanner</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>0.35</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_DiagnosticScanner</defName>
+    <label>install surgical diagnostic scanner</label>
+    <description>Install a surgical diagnostic scanner into a Persona optical mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_DiagnosticScanner</ThingDef>
+      <HediffDef>PP_Implant_DiagnosticScanner</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing surgical diagnostic scanner.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_DiagnosticScanner</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_DiagnosticScanner</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Eye</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_DiagnosticScanner</addsHediff>
+  </RecipeDef>
+
+  <!-- 6. Ballistic Recoil Compensator (Ranged Combat Utility) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_BallisticCompensator</defName>
+    <label>ballistic recoil compensator</label>
+    <labelNoun>a ballistic recoil compensator</labelNoun>
+    <description>An installed sternum counter-gyro assembly that damps weapon kick, shortens target acquisition, and braces the frame against stopping-power stagger.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_BallisticCompensator</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_BallisticCompensator</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>3.0</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.80</AimingDelayFactor>
+          <StaggerDurationFactor>0.75</StaggerDurationFactor>
+          <MechEnergyUsageFactor>1.06</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_BallisticCompensator</defName>
+    <label>ballistic recoil compensator</label>
+    <description>A counter-rotating stabilizer bolted behind the sternum armor of a Persona frame. Cuts ranged warmup time, improves long-range accuracy, and shrugs off incoming projectile stagger.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_BallisticCompensator</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.6</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_BallisticCompensator</defName>
+    <label>install ballistic recoil compensator</label>
+    <description>Bolt a ballistic recoil compensator onto a Persona sternum mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BallisticCompensator</ThingDef>
+      <HediffDef>PP_Implant_BallisticCompensator</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing ballistic recoil compensator.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_BallisticCompensator</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_BallisticCompensator</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Sternum</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_BallisticCompensator</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_BallisticCompensator</defName>
+    <label>remove ballistic recoil compensator</label>
+    <description>Remove an installed ballistic recoil compensator from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BallisticCompensator</ThingDef>
+      <HediffDef>PP_Implant_BallisticCompensator</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing ballistic recoil compensator.</jobString>
+    <removesHediff>PP_Implant_BallisticCompensator</removesHediff>
+  </RecipeDef>
+
+  <!-- 7. Capacitor Shock Blade (Melee Combat Utility) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ShockTalon</defName>
+    <label>capacitor shock blade</label>
+    <labelNoun>a capacitor shock blade</labelNoun>
+    <description>An installed forearm shock blade wired into the frame capacitor. Delivers armor-piercing slashes backed by high-voltage EMP and stun discharges.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ShockTalon</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ShockTalon</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>2.0</MeleeHitChance>
+          <MeleeDodgeChance>3.0</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>shock blade</label>
+            <capacities>
+              <li>Cut</li>
+              <li>Stab</li>
+            </capacities>
+            <power>14.5</power>
+            <cooldownTime>1.65</cooldownTime>
+            <armorPenetration>0.38</armorPenetration>
+            <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+            <extraMeleeDamages>
+              <li>
+                <def>EMP</def>
+                <amount>9</amount>
+                <chance>0.55</chance>
+              </li>
+              <li>
+                <def>Stun</def>
+                <amount>7</amount>
+                <chance>0.30</chance>
+              </li>
+            </extraMeleeDamages>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ShockTalon</defName>
+    <label>capacitor shock blade</label>
+    <description>A retractable plasteel blade that mounts inside a natural Persona forearm without occupying the hands. Discharges arc bursts on impact that disrupt mechanoids, shield belts, and organic nerves.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ShockTalon</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ShockTalon</defName>
+    <label>install capacitor shock blade</label>
+    <description>Mount a capacitor shock blade inside a Persona arm housing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ShockTalon</ThingDef>
+      <HediffDef>PP_Implant_ShockTalon</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing capacitor shock blade.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ShockTalon</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ShockTalon</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Arm</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ShockTalon</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ShockTalon</defName>
+    <label>remove capacitor shock blade</label>
+    <description>Remove an installed capacitor shock blade from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ShockTalon</ThingDef>
+      <HediffDef>PP_Implant_ShockTalon</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing capacitor shock blade.</jobString>
+    <removesHediff>PP_Implant_ShockTalon</removesHediff>
+  </RecipeDef>
+
+  <!-- ========================================================================= -->
+  <!-- PILLAR 2: UPGRADED ULTRATECH LIMBS & INTERNAL CHASSIS MODULES             -->
+  <!-- ========================================================================= -->
+
+  <!-- 8. Sovereign Actuator Arm (150% Ultratech Limb) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_SovereignArm</defName>
+    <label>sovereign actuator arm</label>
+    <labelNoun>a sovereign actuator arm</labelNoun>
+    <description>An installed Legatus-grade actuator arm driven by gold-bus myomer bundles. Reaches 150% limb efficiency and shortens melee recovery.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_SovereignArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_SovereignArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeCooldownFactor>0.92</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sovereign fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>15.5</power>
+            <cooldownTime>1.75</cooldownTime>
+            <armorPenetration>0.30</armorPenetration>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_SovereignArm</defName>
+    <label>sovereign actuator arm</label>
+    <description>A high-output replacement arm engineered for commander-grade Persona frames. Delivers 150% manipulation and quicker melee strikes than standard Spacer servos.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_SovereignArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <Gold>3</Gold>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>4.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_SovereignArm</defName>
+    <label>install sovereign actuator arm</label>
+    <description>Install a sovereign actuator arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SovereignArm</ThingDef>
+      <HediffDef>PP_Implant_SovereignArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing sovereign actuator arm.</jobString>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_SovereignArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_SovereignArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_SovereignArm</addsHediff>
+  </RecipeDef>
+
+  <!-- 9. Sovereign Strider Leg (150% Ultratech Limb) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_SovereignLeg</defName>
+    <label>sovereign strider leg</label>
+    <labelNoun>a sovereign strider leg</labelNoun>
+    <description>An installed Legatus-grade strider leg with magnetic knee dampers. Operates at 150% limb efficiency while raising stride speed and haul load.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_SovereignLeg</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_SovereignLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.25</MoveSpeed>
+          <CarryingCapacity>18</CarryingCapacity>
+        </statOffsets>
+        <statFactors>
+          <StaggerDurationFactor>0.85</StaggerDurationFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_SovereignLeg</defName>
+    <label>sovereign strider leg</label>
+    <description>A high-output suspension leg built for commander-grade Persona frames. Reaches 150% leg performance, adds extra carry load, and resists weapon stagger.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_SovereignLeg</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <Gold>3</Gold>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>6.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_SovereignLeg</defName>
+    <label>install sovereign strider leg</label>
+    <description>Install a sovereign strider leg onto a Persona leg mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SovereignLeg</ThingDef>
+      <HediffDef>PP_Implant_SovereignLeg</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing sovereign strider leg.</jobString>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_SovereignLeg</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_SovereignLeg</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Leg</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_SovereignLeg</addsHediff>
+  </RecipeDef>
+
+  <!-- 10. Zero-Point Microcell (Ultratech Capacitor Core) -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_ZeroPointCapacitor</defName>
+    <label>zero-point microcell</label>
+    <labelNoun>a zero-point microcell</labelNoun>
+    <description>An installed vacuum-state power core operating at 145% internal routing efficiency while cutting passive battery drain by 35%.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ZeroPointCapacitor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ZeroPointCapacitor</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.45</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statFactors>
+          <MechEnergyUsageFactor>0.65</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_ZeroPointCapacitor</defName>
+    <label>zero-point microcell</label>
+    <description>A sealed uranium-and-gold power core for Persona thoracic housings. Boosts internal power circulation to 145% and cuts passive battery consumption by 35%, allowing heavy augment loadouts without constant recharging.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ZeroPointCapacitor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <Uranium>20</Uranium>
+      <Gold>3</Gold>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>3.0</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_ZeroPointCapacitor</defName>
+    <label>install zero-point microcell</label>
+    <description>Install a zero-point microcell into a Persona capacitor core bay.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ZeroPointCapacitor</ThingDef>
+      <HediffDef>PP_Implant_ZeroPointCapacitor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing zero-point microcell.</jobString>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ZeroPointCapacitor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ZeroPointCapacitor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CapacitorCore</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ZeroPointCapacitor</addsHediff>
+  </RecipeDef>
+
+  <!-- 11. Sintered Substrate Bulkhead (Amalgamated Internal Armor Module) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_SubstrateBulkhead</defName>
+    <label>sintered substrate bulkhead</label>
+    <labelNoun>a sintered substrate bulkhead</labelNoun>
+    <description>An installed internal ribcage liner pressed from sintered mechanoid substrate. Absorbs penetrating fire, blunt trauma, and extreme heat while leaving all outer clothing layers free.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SubstrateBulkhead</ThingDef>
+      <ThingDef>PP_Blocks_MechanoidSubstrate</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_SubstrateBulkhead</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.45</ArmorRating_Heat>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.92</IncomingDamageFactor>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.06</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_SubstrateBulkhead</defName>
+    <label>sintered substrate bulkhead</label>
+    <description>Sub-dermal thoracic baffling forged from sintered mechanoid substrate and plasteel. Reinforces a Persona's internal hull against gunfire, melee impacts, and thermal weapons without blocking power armor or external attachments.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_SubstrateBulkhead</RecipeDef>
+      <ThingDef>PP_Blocks_MechanoidSubstrate</ThingDef>
+    </descriptionHyperlinks>
+    <costList>
+      <PP_Blocks_MechanoidSubstrate>45</PP_Blocks_MechanoidSubstrate>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>26000</WorkToMake>
+      <Mass>4.0</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Amalgamation</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_SubstrateBulkhead</defName>
+    <label>install sintered substrate bulkhead</label>
+    <description>Laminate a sintered substrate bulkhead inside a Persona thoracic plating cavity.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SubstrateBulkhead</ThingDef>
+      <HediffDef>PP_Implant_SubstrateBulkhead</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing sintered substrate bulkhead.</jobString>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_SubstrateBulkhead</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_SubstrateBulkhead</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Ribcage</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_SubstrateBulkhead</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_SubstrateBulkhead</defName>
+    <label>remove sintered substrate bulkhead</label>
+    <description>Remove an installed sintered substrate bulkhead from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SubstrateBulkhead</ThingDef>
+      <HediffDef>PP_Implant_SubstrateBulkhead</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing sintered substrate bulkhead.</jobString>
+    <removesHediff>PP_Implant_SubstrateBulkhead</removesHediff>
+  </RecipeDef>
+
+  <!-- ========================================================================= -->
+  <!-- PILLAR 3: MOD-UNIQUE PERSONA BIONICS (BATTERY, AUTOREPAIR, TELEMETRY, ARCHIVIUM, EMP) -->
+  <!-- ========================================================================= -->
+
+  <!-- 12. Kinetic Recovery Dynamo (Motion-to-Battery Harvesting) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_KineticDynamo</defName>
+    <label>kinetic recovery dynamo</label>
+    <labelNoun>a kinetic recovery dynamo</labelNoun>
+    <description>An installed pelvic flywheel generator that captures stride and melee motion, feeding up to 14% battery charge per day back into the frame's internal power reserves.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_KineticDynamo</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_KineticDynamo</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_KineticDynamo">
+        <chargePerDay>0.14</chargePerDay>
+        <tickInterval>250</tickInterval>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_KineticDynamo</defName>
+    <label>kinetic recovery dynamo</label>
+    <description>A regenerative hip-joint dynamo for Persona frames. Converts walking and close-combat motion into up to 14% internal battery charge per day, stretching field endurance on caravans and long hauling shifts.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_KineticDynamo</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.4</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_KineticDynamo</defName>
+    <label>install kinetic recovery dynamo</label>
+    <description>Install a kinetic recovery dynamo into a Persona pelvic chassis.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_KineticDynamo</ThingDef>
+      <HediffDef>PP_Implant_KineticDynamo</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing kinetic recovery dynamo.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_KineticDynamo</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_KineticDynamo</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Pelvis</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_KineticDynamo</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_KineticDynamo</defName>
+    <label>remove kinetic recovery dynamo</label>
+    <description>Remove an installed kinetic recovery dynamo from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_KineticDynamo</ThingDef>
+      <HediffDef>PP_Implant_KineticDynamo</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing kinetic recovery dynamo.</jobString>
+    <removesHediff>PP_Implant_KineticDynamo</removesHediff>
+  </RecipeDef>
+
+  <!-- 13. Internal Autorepair Welders (Kitless Passive Hull Mending) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_AutorepairWelders</defName>
+    <label>internal autorepair welders</label>
+    <labelNoun>internal autorepair welders</labelNoun>
+    <description>Installed micro-welding armatures inside the core housing. Continuously mend up to 32 HP of mechanical hull wounds per day using internal battery charge above 20% reserve, without consuming repair kits. Destroyed parts still require replacement prostheses.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_AutorepairWelders</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_AutorepairWelders</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_AutorepairWelders">
+        <healPerDay>32</healPerDay>
+        <batteryPerHp>0.002</batteryPerHp>
+        <minBatteryReserve>0.20</minBatteryReserve>
+        <tickInterval>250</tickInterval>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_AutorepairWelders</defName>
+    <label>internal autorepair welders</label>
+    <description>Self-guiding arc welders and solder feeders that mount inside a Persona core housing. Automatically patch up to 32 HP of frame damage per day at a small battery cost whenever charge sits above 20%, letting front-line units recover between skirmishes without repair kits.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_AutorepairWelders</RecipeDef>
+      <ThingDef>PP_RepairKit</ThingDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <PP_RepairKit>3</PP_RepairKit>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.8</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_AutorepairWelders</defName>
+    <label>install internal autorepair welders</label>
+    <description>Mount internal autorepair welders inside a Persona core housing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_AutorepairWelders</ThingDef>
+      <HediffDef>PP_Implant_AutorepairWelders</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing internal autorepair welders.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_AutorepairWelders</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_AutorepairWelders</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoreHousing</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_AutorepairWelders</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_AutorepairWelders</defName>
+    <label>remove internal autorepair welders</label>
+    <description>Remove installed internal autorepair welders from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_AutorepairWelders</ThingDef>
+      <HediffDef>PP_Implant_AutorepairWelders</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing internal autorepair welders.</jobString>
+    <removesHediff>PP_Implant_AutorepairWelders</removesHediff>
+  </RecipeDef>
+
+  <!-- 14. High-Gain Telemetry Blackbox (1.5x Field Telemetry & Burst Recorder) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_TelemetryBlackbox</defName>
+    <label>high-gain telemetry blackbox</label>
+    <labelNoun>a high-gain telemetry blackbox</labelNoun>
+    <description>An installed cranial flight recorder that samples actuator strain and neural bus traffic at 1.5x normal speed, accelerating both continuous field telemetry logging and combat or skill milestone bursts.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_TelemetryBlackbox</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_TelemetryBlackbox</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.08</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_TelemetryBlackbox</defName>
+    <label>high-gain telemetry blackbox</label>
+    <description>A dedicated sensor-bus recorder for Persona cranial housings. Multiplies active telemetry logging and combat or skill burst gains by 1.5x, producing Sensus, Imago, Animus, and Legatus telemetry logs much faster while adding a small learning bonus.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_TelemetryBlackbox</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <Gold>1</Gold>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>0.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_TelemetryBlackbox</defName>
+    <label>install high-gain telemetry blackbox</label>
+    <description>Mount a high-gain telemetry blackbox inside a Persona armored cranium.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_TelemetryBlackbox</ThingDef>
+      <HediffDef>PP_Implant_TelemetryBlackbox</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing high-gain telemetry blackbox.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_TelemetryBlackbox</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_TelemetryBlackbox</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Skull</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_TelemetryBlackbox</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_TelemetryBlackbox</defName>
+    <label>remove high-gain telemetry blackbox</label>
+    <description>Remove an installed high-gain telemetry blackbox from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_TelemetryBlackbox</ThingDef>
+      <HediffDef>PP_Implant_TelemetryBlackbox</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing high-gain telemetry blackbox.</jobString>
+    <removesHediff>PP_Implant_TelemetryBlackbox</removesHediff>
+  </RecipeDef>
+
+  <!-- 15. Archivium Uplink Transponder (-1 Uplink Bandwidth Cost) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArchiviumTransponder</defName>
+    <label>archivium uplink transponder</label>
+    <labelNoun>an archivium uplink transponder</labelNoun>
+    <description>An installed packet-compression transceiver inside the core housing. Reduces this Persona's Archivium or field-relay uplink footprint by 1 slot (minimum 0) and tightens task synchronization.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArchiviumTransponder</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArchiviumTransponder</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.06</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_ArchiviumTransponder</defName>
+    <label>archivium uplink transponder</label>
+    <description>A multiplexed transceiver module for Persona core housings. Compresses uplink traffic so this colonist uses 1 fewer Archivium or Legatus relay slot (minimum 0), letting a colony field more Tier 1 to Tier 3 Personae before building extra conduit spires.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ArchiviumTransponder</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Gold>2</Gold>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>0.6</Mass>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>PP_Research_ProtoArchivium</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArchiviumTransponder</defName>
+    <label>install archivium uplink transponder</label>
+    <description>Mount an archivium uplink transponder inside a Persona core housing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArchiviumTransponder</ThingDef>
+      <HediffDef>PP_Implant_ArchiviumTransponder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing archivium uplink transponder.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArchiviumTransponder</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArchiviumTransponder</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoreHousing</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArchiviumTransponder</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArchiviumTransponder</defName>
+    <label>remove archivium uplink transponder</label>
+    <description>Remove an installed archivium uplink transponder from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArchiviumTransponder</ThingDef>
+      <HediffDef>PP_Implant_ArchiviumTransponder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing archivium uplink transponder.</jobString>
+    <removesHediff>PP_Implant_ArchiviumTransponder</removesHediff>
+  </RecipeDef>
+
+  <!-- 16. Capacitive Arc Discharge Coil (Battery-Fed Close-Range EMP Nova) -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArcDischargeCoil</defName>
+    <label>capacitive arc discharge coil</label>
+    <labelNoun>a capacitive arc discharge coil</labelNoun>
+    <description>An installed sternum induction coil that vents stored battery power as a close-range EMP pulse while shielding the carrier and nearby allies, and cuts incoming EMP damage to this frame by 25%.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArcDischargeCoil</ThingDef>
+      <AbilityDef>PP_Ability_ArcDischarge</AbilityDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArcDischargeCoil</spawnThingOnRemoved>
+    <abilities>
+      <li>PP_Ability_ArcDischarge</li>
+    </abilities>
+    <stages>
+      <li>
+        <damageFactors>
+          <EMP>0.75</EMP>
+        </damageFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArcDischargeCoil</defName>
+    <label>capacitive arc discharge coil</label>
+    <description>A sternum-mounted EMP projector and surge arrestor for Persona frames. Grants the arc discharge pulse ability, spending 20% internal battery to stun hostile mechanoids, disable turrets, and pop shield belts in a 4.9-tile radius without stunning the user or allied pawns.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_ArcDischargeCoil</RecipeDef>
+      <AbilityDef>PP_Ability_ArcDischarge</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <Gold>2</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.7</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArcDischargeCoil</defName>
+    <label>install capacitive arc discharge coil</label>
+    <description>Bolt a capacitive arc discharge coil onto a Persona sternum mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArcDischargeCoil</ThingDef>
+      <HediffDef>PP_Implant_ArcDischargeCoil</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing capacitive arc discharge coil.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArcDischargeCoil</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArcDischargeCoil</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Sternum</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArcDischargeCoil</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArcDischargeCoil</defName>
+    <label>remove capacitive arc discharge coil</label>
+    <description>Remove an installed capacitive arc discharge coil from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArcDischargeCoil</ThingDef>
+      <HediffDef>PP_Implant_ArcDischargeCoil</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing capacitive arc discharge coil.</jobString>
+    <removesHediff>PP_Implant_ArcDischargeCoil</removesHediff>
+  </RecipeDef>
+
+</Defs>

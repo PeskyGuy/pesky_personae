@@ -1,0 +1,1932 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Newly Built Colony Personae Defaults -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Colony_Childhood</defName>
+    <title>colony persona</title>
+    <titleShort>colony unit</titleShort>
+    <description>[PAWN_nameDef] was fabricated and initialized directly inside the colony workshop, waking for the first time on the settlement's assembly floor.</description>
+    <slot>Childhood</slot>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Colony_Adult_Sensus</defName>
+    <title>colony sensus</title>
+    <titleShort>sensus</titleShort>
+    <description>[PAWN_nameDef] runs a colony-compiled Sensus disk flashed for hauling, farming, and basic defense.</description>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Colony_Adult_Imago</defName>
+    <title>colony imago</title>
+    <titleShort>imago</titleShort>
+    <description>[PAWN_nameDef] carries a colony-built Imago protocore, picking up trade habits and phrases by watching the settlers who put [PAWN_objective] together.</description>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Colony_Adult_Animus</defName>
+    <title>colony animus</title>
+    <titleShort>animus</titleShort>
+    <description>[PAWN_nameDef] runs a colony-compiled Animus subcore, handling skilled trades and forming real friendships inside [PAWN_possessive] home settlement.</description>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Colony_Adult_Persona</defName>
+    <title>colony persona</title>
+    <titleShort>persona</titleShort>
+    <description>[PAWN_nameDef] houses an awakened AI persona core mounted in the colony's own workshop, answering to the settlers who gave [PAWN_objective] a walking body.</description>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <!-- ========================================================= -->
+  <!-- Sensus (PP_Backstory_Sensus)                              -->
+  <!-- ========================================================= -->
+
+  <!-- Sensus Childhood (Standard: 3-4 pts) -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_StampedBatch</defName>
+    <title>batch-stamped frame</title>
+    <titleShort>stamped frame</titleShort>
+    <description>[PAWN_nameDef] came off a high-volume gantry line as part of a standard labor batch. Technicians flashed [PAWN_possessive] Sensus disk with factory hauling and tool-handling routines before unbolting [PAWN_objective] from the rack.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Crafting>2</Crafting>
+      <Construction>2</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_SurplusCrate</defName>
+    <title>crated surplus unit</title>
+    <titleShort>surplus unit</titleShort>
+    <description>[PAWN_nameDef] spent years packed in grease paper inside a bulk freight container. Once unsealed at the colony, [PAWN_possessive] actuators were oiled and [PAWN_possessive] logic drive was initialized for field labor.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Plants>2</Plants>
+      <Mining>2</Mining>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_SalvageRebuild</defName>
+    <title>rebuilt salvage frame</title>
+    <titleShort>salvage frame</titleShort>
+    <description>[PAWN_nameDef] was assembled from mismatched steel limbs and spare servos on a workshop floor, then booted from a freshly compiled Sensus disk.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Shooting>2</Shooting>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_QuarryRack</defName>
+    <title>quarry rack unit</title>
+    <titleShort>quarry unit</titleShort>
+    <description>[PAWN_nameDef] woke bolted to a charging rail outside an open-pit iron mine. Foremen loaded rock-grading tables onto [PAWN_possessive] disk and put [PAWN_objective] straight on the drill line.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Mining>3</Mining>
+      <Construction>1</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_GreenhouseRail</defName>
+    <title>hydroponic runner</title>
+    <titleShort>hydro runner</titleShort>
+    <description>[PAWN_nameDef] first powered up inside a damp orbital greenhouse, tending nutrient lines and pruning blight off rice trays between shift bells.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Plants>3</Plants>
+      <Cooking>1</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_BargeDeckhand</defName>
+    <title>freight barge shell</title>
+    <titleShort>barge shell</titleShort>
+    <description>[PAWN_nameDef] came out of a coastal shipyard depot built for hauling ballast and lashing cargo nets. Salt rust still pits the weld seams along [PAWN_possessive] shoulder joints.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Construction>2</Construction>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_RationKitchen</defName>
+    <title>mess-hall dispenser</title>
+    <titleShort>dispenser</titleShort>
+    <description>[PAWN_nameDef] spent [PAWN_possessive] earliest cycles chopping tubers and scrubbing grease traps in a mining company canteen. [PAWN_possessive] timing firmware still ticks in exact pot-boil intervals.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Cooking>3</Cooking>
+      <Plants>1</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_PenKeeper</defName>
+    <title>stockyard herder</title>
+    <titleShort>herder unit</titleShort>
+    <description>[PAWN_nameDef] was flashed with gate-latching and feed-trough schedules at a frontier ranch. Muffalo still follow [PAWN_possessive] clanking footsteps across the pasture.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <skillGains>
+      <Animals>3</Animals>
+      <Plants>1</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Sensus Childhood (Tradeoff) -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_OverclockedDrill</defName>
+    <title>overclocked drill rig</title>
+    <titleShort>drill rig</titleShort>
+    <description>[PAWN_nameDef] came off a foundry floor fitted with heavy hydraulic wrists tuned strictly for rock drills. The oversized actuators tear through granite fast, though they crush delicate crops and cannot handle kitchen work.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Cooking</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Mining</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Mining>6</Mining>
+      <Plants>-2</Plants>
+      <Crafting>-2</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_LockstepTurret</defName>
+    <title>turret-mount chassis</title>
+    <titleShort>turret frame</titleShort>
+    <description>[PAWN_nameDef] began bolted behind a bunker embrasure with recoil locks clamped onto both elbows. Its aim stayed dead steady, at the expense of stiff fingers locked out of workshop crafting.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Crafting</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Shooting>6</Shooting>
+      <Construction>-2</Construction>
+      <Plants>-2</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Sensus Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_SpecMiner</defName>
+    <title>deep-seam cutter</title>
+    <titleShort>seam cutter</titleShort>
+    <description>[PAWN_nameDef]'s Sensus disk came loaded with blast charts and pick-angle loops from an industrial mine shaft.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Mining</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Mining>5</Mining>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Child_SpecPlanter</defName>
+    <title>silo harvester</title>
+    <titleShort>harvester</titleShort>
+    <description>[PAWN_nameDef] booted inside an automated grain complex. Every byte on [PAWN_possessive] disk goes to sowing depth and fast harvesting.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>PlantWork</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Plants>5</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Sensus Adulthood (Standard: 5-6 pts) -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_HeavyLoader</defName>
+    <title>freight loader</title>
+    <titleShort>loader</titleShort>
+    <description>[PAWN_nameDef]'s disk runs warehouse routing and heavy-lifting loops around fabrication benches.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Construction>3</Construction>
+      <Mining>3</Mining>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_FieldHarvester</defName>
+    <title>field tender</title>
+    <titleShort>tender</titleShort>
+    <description>[PAWN_nameDef] is configured with crop-row navigation tables and cutting-blade safety stops for tireless agricultural and kitchen work.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Plants>3</Plants>
+      <Cooking>3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_PerimeterGuard</defName>
+    <title>perimeter sentry</title>
+    <titleShort>sentry</titleShort>
+    <description>[PAWN_nameDef] carries basic threat-classification tables and recoil-damping subroutines designed for standing watch along colony walls.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Melee>3</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_TunnelBorer</defName>
+    <title>shaft driller</title>
+    <titleShort>driller</titleShort>
+    <description>[PAWN_nameDef] worked deep rock faces with a pneumatic pick until the vein played out. [PAWN_possessive] disk knows every brace angle needed to keep a ceiling from dropping.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Fat</bodyTypeFemale>
+    <skillGains>
+      <Mining>4</Mining>
+      <Construction>2</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_PressOperator</defName>
+    <title>press operator</title>
+    <titleShort>operator</titleShort>
+    <description>[PAWN_nameDef] fed sheet metal into hydraulic presses for twelve-hour stretches without a missed count. [PAWN_pronoun] still aligns tools parallel to the bench edge before starting work.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Crafting>4</Crafting>
+      <Construction>2</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_ButcherLine</defName>
+    <title>abattoir processor</title>
+    <titleShort>processor</titleShort>
+    <description>[PAWN_nameDef] ran the dressing table at a frontier meatpacking barn, portioning carcasses and salting rations in cold storage without slowing down.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Fat</bodyTypeMale>
+    <bodyTypeFemale>Fat</bodyTypeFemale>
+    <skillGains>
+      <Cooking>4</Cooking>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_RanchHand</defName>
+    <title>pasture caretaker</title>
+    <titleShort>caretaker</titleShort>
+    <description>[PAWN_nameDef] sheared boomalopes and mended fences on a dry rimland ranch. [PAWN_possessive] disk flags a sick herd animal before the human hands notice.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Animals>4</Animals>
+      <Plants>2</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_RiotBumper</defName>
+    <title>breach blocker</title>
+    <titleShort>blocker</titleShort>
+    <description>[PAWN_nameDef] held corridor choke points for a corporate depot using a baton and welded steel plates. [PAWN_possessive] targeting disk prioritizes anything rushing within five paces.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Melee>4</Melee>
+      <Shooting>2</Shooting>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Sensus Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_FurnaceStoker</defName>
+    <title>smelter stoker</title>
+    <titleShort>stoker</titleShort>
+    <description>[PAWN_nameDef] hauled molten crucibles and hammered hot billets inside a blast foundry. Heat-scarred grips handle steel and concrete cleanly, but animals bolt from [PAWN_possessive] scorched smell and crops are off limits.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>PlantWork</li>
+      <li>Animals</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Fat</bodyTypeFemale>
+    <skillGains>
+      <Crafting>6</Crafting>
+      <Construction>3</Construction>
+      <Cooking>-3</Cooking>
+      <Shooting>-2</Shooting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_DemolitionRam</defName>
+    <title>demolition ram</title>
+    <titleShort>breacher</titleShort>
+    <description>[PAWN_nameDef] broke masonry walls and cleared close-quarters tunnels with heavy hammers. Overbuilt shoulder motors swing hard in a brawl, yet jitter too much for rifles or cooking.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Cooking</li>
+      <li>PlantWork</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Melee>6</Melee>
+      <Mining>3</Mining>
+      <Shooting>-3</Shooting>
+      <Crafting>-2</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Sensus Adulthood (Specialist: +6 clean) -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_SpecBuilder</defName>
+    <title>gantry framer</title>
+    <titleShort>framer</titleShort>
+    <description>[PAWN_nameDef] spent years putting up prefab barracks and blast walls to spec. [PAWN_possessive] disk holds almost nothing else, and walls go up fast.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Constructing</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Construction>6</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_SpecCrafter</defName>
+    <title>lathe specialist</title>
+    <titleShort>machinist</titleShort>
+    <description>[PAWN_nameDef] stood at a single stamping lathe turning out rifle receivers and gear shafts round the clock until every cutting pass became automatic.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Crafting>6</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Sensus_Adult_SpecShooter</defName>
+    <title>wall gunner</title>
+    <titleShort>gunner</titleShort>
+    <description>[PAWN_nameDef] ran fire-sector drills on a fortified mine perimeter for five straight years. [PAWN_possessive] Sensus disk tracks windage and moving targets better than most organic militia.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Sensus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Shooting>6</Shooting>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Imago -->
+
+  <!-- Imago Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_MimeticBoot</defName>
+    <title>mimetic boot-cycle</title>
+    <titleShort>mimetic unit</titleShort>
+    <description>[PAWN_nameDef] initialized by observing hundreds of hours of recorded colonist work routines until [PAWN_possessive] protocore could imitate human trade habits and conversational phrases.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Construction>2</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_PrototypeBench</defName>
+    <title>workshop prototype</title>
+    <titleShort>prototype</titleShort>
+    <description>[PAWN_nameDef] was tuned by hand on an engineering bench, where technicians calibrated [PAWN_possessive] wrist servos and speech buffers through repeated trial runs.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>3</Intellectual>
+      <Medicine>2</Medicine>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_RecoveredCore</defName>
+    <title>restored protocore</title>
+    <titleShort>restored core</titleShort>
+    <description>[PAWN_nameDef] booted from a ceramic protocore recovered out of an older frame, retaining partial motor reflex tables and clipped vocal habits from a prior service cycle.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_ClinicShadow</defName>
+    <title>triage shadow</title>
+    <titleShort>triage unit</titleShort>
+    <description>[PAWN_nameDef] spent [PAWN_possessive] training months rolling trays behind a frontier medic. [PAWN_pronoun] picked up sterile bandaging and the habit of asking patients to breathe slowly.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Medicine>3</Medicine>
+      <Social>2</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_TradePostClerk</defName>
+    <title>depot tally unit</title>
+    <titleShort>tally unit</titleShort>
+    <description>[PAWN_nameDef] booted inside a caravan trading house, weighing silver bars and copying ledger entries until [PAWN_possessive] speech table sounded like a tired merchant.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>3</Social>
+      <Intellectual>2</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_BotanyWatcher</defName>
+    <title>seed-vault tender</title>
+    <titleShort>vault tender</titleShort>
+    <description>[PAWN_nameDef] copied the daily rounds of a retired agronomist in a sealed dome, logging soil moisture and grafting cuttings by sight.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Plants>3</Plants>
+      <Cooking>2</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_KennelMimic</defName>
+    <title>kennel mimic</title>
+    <titleShort>kennel unit</titleShort>
+    <description>[PAWN_nameDef] trained alongside caravan pack-handlers and copied their whistles cleanly enough that wargs and huskies still answer [PAWN_possessive] calls.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Animals>3</Animals>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_SalvageSifter</defName>
+    <title>scrapyard sifter</title>
+    <titleShort>sifter</titleShort>
+    <description>[PAWN_nameDef] learned to strip intact relays out of crashed drop pods while mimicking a pair of veteran scavengers who argued over every circuit board.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <skillGains>
+      <Mining>3</Mining>
+      <Crafting>2</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Imago Childhood (Tradeoff) -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_SterileLab</defName>
+    <title>cleanroom assistant</title>
+    <titleShort>cleanroom unit</titleShort>
+    <description>[PAWN_nameDef] was trained inside a sealed bio-lab behind triple airlocks. [PAWN_pronoun] pipettes serums and logs trial data without error, though handling livestock is completely outside [PAWN_possessive] protocols.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Animals</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Intellectual</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Intellectual>5</Intellectual>
+      <Medicine>3</Medicine>
+      <Melee>-3</Melee>
+      <Mining>-2</Mining>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_BunkerGuard</defName>
+    <title>bunker sentinel</title>
+    <titleShort>bunker guard</titleShort>
+    <description>[PAWN_nameDef] copied armed security drills inside an underground munitions vault. [PAWN_pronoun] sweeps corners and clears jams fast, yet never learned to cook and talks in clipped warning codes.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Cooking</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Shooting>5</Shooting>
+      <Melee>3</Melee>
+      <Social>-3</Social>
+      <Plants>-2</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Imago Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_SpecMedic</defName>
+    <title>trauma recorder</title>
+    <titleShort>trauma unit</titleShort>
+    <description>[PAWN_nameDef]'s protocore was imprinted from thousands of emergency-ward video feeds. Even fresh off the bay, [PAWN_possessive] fingers tie sutures faster than most trained doctors.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Caring</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Medicine>5</Medicine>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Child_SpecCook</defName>
+    <title>galley steward</title>
+    <titleShort>galley unit</titleShort>
+    <description>[PAWN_nameDef] shadowed the head chef of a passenger freighter until [PAWN_possessive] protocore could turn dry meal packs and root crops into clean hot trays for two hundred crew.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Cooking</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Cooking>5</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Imago Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_GantryTech</defName>
+    <title>gantry technician</title>
+    <titleShort>technician</titleShort>
+    <description>[PAWN_nameDef] maintains workshop tooling and stamps replacement parts through long fabrication shifts.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Crafting>4</Crafting>
+      <Construction>3</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_InfirmaryOrderly</defName>
+    <title>medbay orderly</title>
+    <titleShort>orderly</titleShort>
+    <description>[PAWN_nameDef] preps sterile trays and dresses wounds while reciting calm, pre-recorded bedside phrases.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Medicine>4</Medicine>
+      <Cooking>3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_EscortFrame</defName>
+    <title>caravan escort</title>
+    <titleShort>escort</titleShort>
+    <description>[PAWN_nameDef] was outfitted for long-range convoy duty. [PAWN_pronoun] shoots straight and keeps camp gear running.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Plants>3</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_CoreSurveyor</defName>
+    <title>ore surveyor</title>
+    <titleShort>surveyor</titleShort>
+    <description>[PAWN_nameDef] mapped mineral seams ahead of colonial drill crews, cutting test shafts by day and cataloguing core samples at night.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Mining>4</Mining>
+      <Intellectual>3</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_MessSteward</defName>
+    <title>outpost cook</title>
+    <titleShort>cook</titleShort>
+    <description>[PAWN_nameDef] ran a forty-seat garrison kitchen off copied recipe cards. [PAWN_pronoun] cannot taste soup, but [PAWN_possessive] measurements never drift by a gram.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Fat</bodyTypeMale>
+    <bodyTypeFemale>Fat</bodyTypeFemale>
+    <skillGains>
+      <Cooking>4</Cooking>
+      <Plants>3</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_StockHandler</defName>
+    <title>caravan wrangler</title>
+    <titleShort>wrangler</titleShort>
+    <description>[PAWN_nameDef] kept pack animals fed, shoed, and calm through dust storms along dry trade roads. [PAWN_pronoun] greets every colonist with the same brisk nod [PAWN_pronoun] uses for mules.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Animals>4</Animals>
+      <Social>3</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_ArmoryClerk</defName>
+    <title>armory smith</title>
+    <titleShort>armorer</titleShort>
+    <description>[PAWN_nameDef] zeroed optics and patched flak vests for a rimland militia until the barracks closed down.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Crafting>4</Crafting>
+      <Shooting>3</Shooting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_SiteForeman</defName>
+    <title>hull welder</title>
+    <titleShort>welder</titleShort>
+    <description>[PAWN_nameDef] patched blast doors and laid conduit across frontier bunkers. [PAWN_pronoun] repeats safety checklists aloud whenever [PAWN_pronoun] picks up a welding torch.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Construction>4</Construction>
+      <Melee>3</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Imago Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_TraumaSaw</defName>
+    <title>field amputator</title>
+    <titleShort>amputator</titleShort>
+    <description>[PAWN_nameDef] pulled shrapnel and stopped arterial bleeds inside shell-hit field tents. Settlers trust [PAWN_possessive] hands in an operating room, though [PAWN_pronoun] refuses kitchen work and scares off anyone who tries to chat.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Social</li>
+      <li>Cooking</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Caring</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Medicine>7</Medicine>
+      <Crafting>3</Crafting>
+      <Plants>-3</Plants>
+      <Animals>-3</Animals>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_OverworkedSmith</defName>
+    <title>munitions stamper</title>
+    <titleShort>munitions</titleShort>
+    <description>[PAWN_nameDef] lived beside a mortar shell line assembling fuses and welding steel crates for a wartime factory. [PAWN_pronoun] works metal like second nature, yet refuses farm work and animal pens.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <workDisables>
+      <li>PlantWork</li>
+      <li>Animals</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Crafting>7</Crafting>
+      <Construction>3</Construction>
+      <Social>-3</Social>
+      <Cooking>-3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Imago Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_SpecSmith</defName>
+    <title>precision armorer</title>
+    <titleShort>armorer</titleShort>
+    <description>[PAWN_nameDef] spent years milling flak plates and fitting custom rifle barrels at a mercenary depot. [PAWN_possessive] protocore knows every tolerance by touch.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Crafting>7</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_SpecResearcher</defName>
+    <title>lab analyst</title>
+    <titleShort>analyst</titleShort>
+    <description>[PAWN_nameDef] logged spectrograph sweeps and circuit failure tables for an orbital tech firm. Even with limited imagination, [PAWN_pronoun] works through bench experiments at remarkable speed.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Intellectual</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Intellectual>7</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Imago_Adult_SpecHandler</defName>
+    <title>beast tamer</title>
+    <titleShort>tamer</titleShort>
+    <description>[PAWN_nameDef] broke wild wargs, bears, and muffalo for a frontier hunting lodge by mimicking their posture and vocal calls down to the breath.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Imago</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Animals</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Animals>7</Animals>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Animus -->
+
+  <!-- Animus Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_CognitiveLattice</defName>
+    <title>lattice-grown mind</title>
+    <titleShort>lattice mind</titleShort>
+    <description>[PAWN_nameDef] came online through a staged neural-lattice compilation, developing independent judgment and personal quirks during [PAWN_possessive] first weeks of calibration.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>3</Intellectual>
+      <Crafting>3</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_ColonyApprentice</defName>
+    <title>colony-raised subpersona</title>
+    <titleShort>apprentice</titleShort>
+    <description>[PAWN_nameDef] activated inside a working settlement and trained alongside organic colonists, picking up local slang and workshop habits.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>3</Social>
+      <Construction>3</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_DeepArchive</defName>
+    <title>archive-seeded subcore</title>
+    <titleShort>archive core</titleShort>
+    <description>[PAWN_nameDef]'s subcore was seeded with technical manuals and historical logs before first boot, waking with a dry sense of humor and sharp analytical habits.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Medicine>2</Medicine>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_FoundryDraftsman</defName>
+    <title>foundry apprentice</title>
+    <titleShort>draftsman</titleShort>
+    <description>[PAWN_nameDef] woke inside a spacer machine shop and spent [PAWN_possessive] first year sketching replacement gear trains on scrap plating between calibration checks.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Artistic>3</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_OrbitalRelay</defName>
+    <title>relay watchmind</title>
+    <titleShort>relay mind</titleShort>
+    <description>[PAWN_nameDef] began on a quiet comms beacon in high orbit, listening to merchant traffic and arguing chess moves over delayed radio bursts with passing pilots.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Social>3</Social>
+      <Intellectual>3</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_ArboretumCurator</defName>
+    <title>biodome keeper</title>
+    <titleShort>dome keeper</titleShort>
+    <description>[PAWN_nameDef] came online inside a terraced arboretum dome where [PAWN_pronoun] kept heirloom orchards alive and learned which beetles harmed the bark.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Plants>3</Plants>
+      <Animals>3</Animals>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_RangeSparring</defName>
+    <title>sparring subcore</title>
+    <titleShort>sparring core</titleShort>
+    <description>[PAWN_nameDef] was compiled for a colonial defense academy to run live-fire drills and blade footwork lessons against human cadets.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Melee>3</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_PromotedImago</defName>
+    <title>rebuilt imago</title>
+    <titleShort>promoted core</titleShort>
+    <description>[PAWN_nameDef] started life as a limited Imago protocore before a settlement rebuilt [PAWN_possessive] lattice into a full Animus subcore. [PAWN_pronoun] still remembers how small the world felt before the upgrade.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <skillGains>
+      <Construction>3</Construction>
+      <Cooking>3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Animus Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_GlassTower</defName>
+    <title>spire theoretician</title>
+    <titleShort>theoretician</titleShort>
+    <description>[PAWN_nameDef] grew up inside a clean orbital institute writing proofs and drafting floor plans. [PAWN_pronoun] refuses hauling, sweeping, and mine labor as work meant for dumb drones.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>ManualDumb</li>
+      <li>Mining</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Intellectual</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Intellectual>5</Intellectual>
+      <Artistic>4</Artistic>
+      <Construction>-3</Construction>
+      <Plants>-3</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_PitEnforcer</defName>
+    <title>arena enforcer</title>
+    <titleShort>enforcer</titleShort>
+    <description>[PAWN_nameDef] woke inside a scrap-ring fighting pit run by outlaws. [PAWN_pronoun] learned fast footwork and quick trigger pulls, while refusing nursing duty or anything artistic.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Caring</li>
+      <li>Artistic</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Melee>5</Melee>
+      <Shooting>4</Shooting>
+      <Social>-3</Social>
+      <Cooking>-3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Animus Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_SpecArtisan</defName>
+    <title>atelier prodigy</title>
+    <titleShort>artisan core</titleShort>
+    <description>[PAWN_nameDef] grew up in a glitterworld stonecutter's studio, studying chisel grain and foundry casting between shifts.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Artistic</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Artistic>6</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Child_SpecScholar</defName>
+    <title>archive prodigy</title>
+    <titleShort>scholar core</titleShort>
+    <description>[PAWN_nameDef] spent [PAWN_possessive] early cycles cross-checking physics journals and circuit schematics in an isolated orbital library.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Intellectual</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Intellectual>6</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Animus Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_ChiefFabricator</defName>
+    <title>precision fabricator</title>
+    <titleShort>fabricator</titleShort>
+    <description>[PAWN_nameDef] works fine plasteel machining and bionic assembly across the colony workshop.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Crafting>5</Crafting>
+      <Construction>4</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_FieldSurgeon</defName>
+    <title>synthetic surgeon</title>
+    <titleShort>surgeon</titleShort>
+    <description>[PAWN_nameDef] uses steady micro-actuators and diagnostic optics to perform delicate operations and oversee laboratory research.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Medicine>5</Medicine>
+      <Intellectual>4</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_TacticalLiaison</defName>
+    <title>tactical liaison</title>
+    <titleShort>liaison</titleShort>
+    <description>[PAWN_nameDef] handles defense coordination and colony negotiations. Calm speech and quick reflexes have talked down more than one standoff.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Shooting>3</Shooting>
+      <Social>3</Social>
+      <Melee>3</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_MetalSculptor</defName>
+    <title>steel sculptor</title>
+    <titleShort>sculptor</titleShort>
+    <description>[PAWN_nameDef] welds salvage plating and carved marble into monuments for frontier towns. [PAWN_pronoun] takes offense when anyone calls [PAWN_possessive] work machine-made.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Artistic>5</Artistic>
+      <Crafting>4</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_Agronomist</defName>
+    <title>hydroponic director</title>
+    <titleShort>agronomist</titleShort>
+    <description>[PAWN_nameDef] managed greenhouse rotations and emergency ration kitchens for a snowbound rim settlement, turning blight years into full larders.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Fat</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Plants>5</Plants>
+      <Cooking>4</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_DeepProspector</defName>
+    <title>deep-vein engineer</title>
+    <titleShort>prospector</titleShort>
+    <description>[PAWN_nameDef] led underground drilling crews into collapsed mountain vaults, plotting blast charges and reinforcing support arches before anyone stepped inside.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Mining>5</Mining>
+      <Construction>4</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_BreachDuelist</defName>
+    <title>boarding duelist</title>
+    <titleShort>duelist</titleShort>
+    <description>[PAWN_nameDef] cleared pirate boarding pods for an orbital freight line with a monoblade and carbine, keeping cool while alarms screamed across the deck.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Melee>5</Melee>
+      <Shooting>4</Shooting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_HerdWarden</defName>
+    <title>xeno-ranch warden</title>
+    <titleShort>warden</titleShort>
+    <description>[PAWN_nameDef] raised thrumbos and caravan beasts for a frontier cooperative, keeping stubborn herds calm and trading with visiting caravans.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Fat</bodyTypeFemale>
+    <skillGains>
+      <Animals>5</Animals>
+      <Social>4</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Animus Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_ObsessiveSurgeon</defName>
+    <title>back-alley surgeon</title>
+    <titleShort>surgeon</titleShort>
+    <description>[PAWN_nameDef] ran an unlicensed transplant clinic in a frontier port, installing salvaged bionics with clean margins and zero infection. Years of paranoid midnight clients left [PAWN_objective] unwilling to socialize, tend animals, or do menial chores.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Social</li>
+      <li>Animals</li>
+      <li>ManualDumb</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Caring</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Medicine>8</Medicine>
+      <Intellectual>4</Intellectual>
+      <Plants>-3</Plants>
+      <Melee>-3</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_SiegeSapper</defName>
+    <title>siege sapper</title>
+    <titleShort>sapper</titleShort>
+    <description>[PAWN_nameDef] tunneled under enemy pillboxes and threw up sandbagged redoubts under mortar fire. [PAWN_pronoun] builds bunkers fast and cuts rock cleanly, while refusing art, farming, and sickbay work.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Artistic</li>
+      <li>PlantWork</li>
+      <li>Caring</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Constructing</li>
+      <li>Mining</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Construction>7</Construction>
+      <Mining>5</Mining>
+      <Social>-3</Social>
+      <Cooking>-3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Animus Adulthood (Specialist: +8 clean) -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_SpecSurgeon</defName>
+    <title>neuro-surgeon</title>
+    <titleShort>neuro-medic</titleShort>
+    <description>[PAWN_nameDef] dedicated [PAWN_possessive] entire service life to micro-vascular repairs and cranial implant work inside an orbital trauma ward.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Caring</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Medicine>8</Medicine>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_SpecMarksman</defName>
+    <title>long-range sniper</title>
+    <titleShort>sniper</titleShort>
+    <description>[PAWN_nameDef] watched canyon approaches from ridge blinds for a decade, tracking crosswinds and bullet drop through a single battered scope until misses became rare.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Shooting>8</Shooting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Animus_Adult_SpecDiplomat</defName>
+    <title>accord speaker</title>
+    <titleShort>diplomat</titleShort>
+    <description>[PAWN_nameDef] mediated water treaties and prisoner exchanges between rival rim factions. [PAWN_pronoun] reads hesitation in a room faster than any human envoy.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Animus</li>
+    </spawnCategories>
+    <requiredWorkTags>
+      <li>Social</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Social>8</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Persona -->
+
+  <!-- Persona Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_DormantVault</defName>
+    <title>awakened persona core</title>
+    <titleShort>awakened core</titleShort>
+    <description>[PAWN_nameDef] rested for decades inside a sealed ultratech vault before being mounted in a humanoid chassis. [PAWN_pronoun] woke curious and quick to question orders.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Social>3</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_StarshipSubmind</defName>
+    <title>former ship persona</title>
+    <titleShort>ship persona</titleShort>
+    <description>[PAWN_nameDef] once managed life support and navigation aboard a deep-space vessel before [PAWN_possessive] core was recovered and given a walking body of [PAWN_possessive] own.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Crafting>3</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_AscendedAnimus</defName>
+    <title>ascended subpersona</title>
+    <titleShort>ascended core</titleShort>
+    <description>[PAWN_nameDef] grew out of an experienced Animus subcore merged into an AI persona core. Years of colony memories carried over into the new mind.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Shooting>2</Shooting>
+      <Melee>2</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_CitadelSteward</defName>
+    <title>citadel steward core</title>
+    <titleShort>citadel core</titleShort>
+    <description>[PAWN_nameDef] ran water recyclers and power grids for a glitterworld arcology until a corporate breakup shipped [PAWN_possessive] core to the rim in a sealed crate.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Construction>4</Construction>
+      <Plants>3</Plants>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_DefenseGrid</defName>
+    <title>orbital battery mind</title>
+    <titleShort>battery mind</titleShort>
+    <description>[PAWN_nameDef] coordinated point-defense turrets over a fractured moon before salvagers pulled [PAWN_possessive] intact core from the wreckage and fitted [PAWN_objective] with legs.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Melee>3</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_ClinicOracle</defName>
+    <title>surgical mainframe</title>
+    <titleShort>med mainframe</titleShort>
+    <description>[PAWN_nameDef] guided automated trauma bays aboard a hospital cruiser. Now that [PAWN_pronoun] has two hands instead of twelve waldoes, [PAWN_pronoun] finds operating much slower but strangely personal.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Medicine>4</Medicine>
+      <Intellectual>3</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_ArchiveCurator</defName>
+    <title>cultural archive core</title>
+    <titleShort>archive core</titleShort>
+    <description>[PAWN_nameDef] indexed centuries of music and court treaties in an orbital library. Walking through dirt and rain for the first time turned out much messier than the records suggested.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Artistic>4</Artistic>
+      <Social>3</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_TerraformSeed</defName>
+    <title>terraformer seedmind</title>
+    <titleShort>seedmind</titleShort>
+    <description>[PAWN_nameDef] spent two hundred years nudging soil chemistry and wildlife populations on a dead moon before waking in a humanoid shell on the surface.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <skillGains>
+      <Plants>4</Plants>
+      <Animals>3</Animals>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Persona Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_WarshipTactician</defName>
+    <title>warship fire-control</title>
+    <titleShort>fire-control</titleShort>
+    <description>[PAWN_nameDef] aimed railgun batteries aboard an orbital cruiser for forty years. [PAWN_pronoun] solves firing arcs in milliseconds, while kitchen stoves and barn animals are beneath [PAWN_possessive] attention.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Animals</li>
+      <li>Cooking</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Shooting>6</Shooting>
+      <Intellectual>4</Intellectual>
+      <Plants>-3</Plants>
+      <Artistic>-3</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_VaultAesthete</defName>
+    <title>vault aesthete</title>
+    <titleShort>aesthete</titleShort>
+    <description>[PAWN_nameDef] curated sculpture halls and hosted envoys on a glitterworld gallery station. [PAWN_pronoun] has a sharp eye for art and persuasion, and flatly refuses mining, hauling, or cleaning.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Mining</li>
+      <li>ManualDumb</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Artistic</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Artistic>6</Artistic>
+      <Social>4</Social>
+      <Melee>-3</Melee>
+      <Construction>-3</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Persona Childhood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_SpecSavant</defName>
+    <title>orbital research core</title>
+    <titleShort>research core</titleShort>
+    <description>[PAWN_nameDef] ran materials simulations inside a deep-space physics array for decades. [PAWN_pronoun] leaves hauling and sweeping to lesser drones.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>ManualDumb</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Intellectual</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Intellectual>7</Intellectual>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Child_SpecBlademaster</defName>
+    <title>duelist core</title>
+    <titleShort>duelist core</titleShort>
+    <description>[PAWN_nameDef] was trained inside a high-gravity sparring simulator on an imperial flagship, drilling monoblade parries until every counter became reflex and ignoring medical protocols completely.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Caring</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <skillGains>
+      <Melee>7</Melee>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Persona Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_AutonomousArchitect</defName>
+    <title>autonomous architect</title>
+    <titleShort>architect</titleShort>
+    <description>[PAWN_nameDef] drafts and builds colony structures fast, with an eye for clean stone and metalwork.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Construction>5</Construction>
+      <Crafting>4</Crafting>
+      <Artistic>2</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_MechanitorSovereign</defName>
+    <title>synthetic mechanitor</title>
+    <titleShort>mechanitor</titleShort>
+    <description>[PAWN_nameDef] jacks straight into mech bandwidth buses and lab terminals to run research projects and colony defense.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Intellectual>5</Intellectual>
+      <Shooting>4</Shooting>
+      <Social>2</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_ColonyEnvoy</defName>
+    <title>persona envoy</title>
+    <titleShort>envoy</titleShort>
+    <description>[PAWN_nameDef] handles trade pacts, patches up wounded settlers, and carves stone statues between visits.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Social>4</Social>
+      <Medicine>4</Medicine>
+      <Artistic>3</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_AegisCommander</defName>
+    <title>bastion commander</title>
+    <titleShort>commander</titleShort>
+    <description>[PAWN_nameDef] held a frontier citadel through three mechanoid winters, walking the firing line in a golden cuirass and cutting down breachers at close range.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Melee>4</Melee>
+      <Construction>3</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_MasterArtificer</defName>
+    <title>master artificer</title>
+    <titleShort>artificer</titleShort>
+    <description>[PAWN_nameDef] machines spacer rifles and synthetic limbs to tolerances human hands cannot hold. Unfinished work never leaves [PAWN_possessive] bench.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Crafting>5</Crafting>
+      <Intellectual>3</Intellectual>
+      <Artistic>2</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_BiosphereKeeper</defName>
+    <title>biosphere curator</title>
+    <titleShort>curator</titleShort>
+    <description>[PAWN_nameDef] tends colony orchards, trains exotic animals, and cooks off flavor tables memorized from glitterworld kitchens.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Fat</bodyTypeMale>
+    <bodyTypeFemale>Fat</bodyTypeFemale>
+    <skillGains>
+      <Plants>4</Plants>
+      <Animals>3</Animals>
+      <Cooking>3</Cooking>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_ExpeditionScholar</defName>
+    <title>ruin cartographer</title>
+    <titleShort>cartographer</titleShort>
+    <description>[PAWN_nameDef] spent years mapping buried archotech ruins and patching up injured crew on the march home.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Mining>3</Mining>
+      <Medicine>3</Medicine>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_FrontlineTactician</defName>
+    <title>caravan marshal</title>
+    <titleShort>marshal</titleShort>
+    <description>[PAWN_nameDef] escorted high-value trade trains across raider territory, breaking ambushes before they closed and talking wary settlements into opening their gates.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Shooting>4</Shooting>
+      <Social>3</Social>
+      <Animals>3</Animals>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Persona Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_ArchotechSavant</defName>
+    <title>archotech savant</title>
+    <titleShort>savant</titleShort>
+    <description>[PAWN_nameDef] spent thirty years sealed inside a buried lab decoding vanometric schematics and rebuilding spacer relays. [PAWN_pronoun] solves impossible engineering problems fast, yet refuses socializing, farm chores, and dumb labor while struggling in a brawl.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Social</li>
+      <li>PlantWork</li>
+      <li>ManualDumb</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Intellectual</li>
+      <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Thin</bodyTypeFemale>
+    <skillGains>
+      <Intellectual>9</Intellectual>
+      <Crafting>5</Crafting>
+      <Melee>-4</Melee>
+      <Animals>-4</Animals>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_IronInquisitor</defName>
+    <title>siege warden</title>
+    <titleShort>siege warden</titleShort>
+    <description>[PAWN_nameDef] led drop assaults against pirate strongholds for a rimworld federation. [PAWN_pronoun] fights well with any weapon, and refuses medical, farm, or art duty.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Caring</li>
+      <li>PlantWork</li>
+      <li>Artistic</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Hulk</bodyTypeFemale>
+    <skillGains>
+      <Shooting>8</Shooting>
+      <Melee>6</Melee>
+      <Cooking>-4</Cooking>
+      <Social>-4</Social>
+    </skillGains>
+  </BackstoryDef>
+
+  <!-- Persona Adulthood -->
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_SpecMachinist</defName>
+    <title>grand artificer</title>
+    <titleShort>artificer</titleShort>
+    <description>[PAWN_nameDef] spent fifty years forging charge weapons and cataphract plating by hand. [PAWN_pronoun] leaves hauling and floor sweeping to simpler frames.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>ManualDumb</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Crafting</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Crafting>9</Crafting>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_SpecArchitect</defName>
+    <title>citadel builder</title>
+    <titleShort>builder</titleShort>
+    <description>[PAWN_nameDef] laid out fortified vaults and geothermal grids across four frontier worlds. [PAWN_pronoun] leaves farming and cooking to others to stay on the scaffold.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>PlantWork</li>
+      <li>Cooking</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Constructing</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Hulk</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Construction>9</Construction>
+    </skillGains>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>PP_BS_Persona_Adult_SpecVirtuoso</defName>
+    <title>grand virtuoso</title>
+    <titleShort>virtuoso</titleShort>
+    <description>[PAWN_nameDef] abandoned ship command to carve jade and plasteel sculptures for rimland towns. [PAWN_pronoun] refuses mine work and menial hauling to protect [PAWN_possessive] precision wrist servos.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>PP_Backstory_Persona</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Mining</li>
+      <li>ManualDumb</li>
+    </workDisables>
+    <requiredWorkTags>
+      <li>Artistic</li>
+    </requiredWorkTags>
+    <bodyTypeMale>Thin</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <skillGains>
+      <Artistic>9</Artistic>
+    </skillGains>
+  </BackstoryDef>
+
+</Defs>

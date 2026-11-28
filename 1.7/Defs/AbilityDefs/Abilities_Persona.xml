@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <AbilityDef>
+    <defName>PP_Ability_ChestBeam</defName>
+    <label>chest graser beam</label>
+    <description>Fire a sweeping graser beam from the chest emitter, scorching armor and igniting targets. Drains internal battery power.</description>
+    <iconPath>UI/Abilities/FireBurst</iconPath>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>true</hostile>
+    <aiCanUse>true</aiCanUse>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>PeskyPersonae.Health.Verb_AbilityShootBeam</verbClass>
+      <label>chest graser beam</label>
+      <hasStandardCommand>true</hasStandardCommand>
+      <warmupTime>1.0</warmupTime>
+      <range>22.9</range>
+      <minRange>2.9</minRange>
+      <beamFullWidthRange>6.9</beamFullWidthRange>
+      <burstShotCount>5</burstShotCount>
+      <showBurstShotStats>false</showBurstShotStats>
+      <beamWidth>5</beamWidth>
+      <ticksBetweenBurstShots>20</ticksBetweenBurstShots>
+      <beamDamageDef MayRequire="Ludeon.RimWorld.Biotech">Beam</beamDamageDef>
+      <soundCastTail>GunTail_Medium</soundCastTail>
+      <muzzleFlashScale>9</muzzleFlashScale>
+      <soundCastBeam MayRequire="Ludeon.RimWorld.Biotech">BeamGraser_Shooting</soundCastBeam>
+      <beamGroundFleckDef MayRequire="Ludeon.RimWorld.Biotech">Fleck_BeamBurn</beamGroundFleckDef>
+      <beamFleckChancePerTick>0.32</beamFleckChancePerTick>
+      <beamMaxDeviation>1.2</beamMaxDeviation>
+      <beamCurvature>0.5</beamCurvature>
+      <beamMoteDef MayRequire="Ludeon.RimWorld.Biotech">Mote_GraserBeamBase</beamMoteDef>
+      <beamEndEffecterDef MayRequire="Ludeon.RimWorld.Biotech">GraserBeam_End</beamEndEffecterDef>
+      <beamSetsGroundOnFire>true</beamSetsGroundOnFire>
+      <beamChanceToStartFire>0.65</beamChanceToStartFire>
+      <beamChanceToAttachFire>0.65</beamChanceToAttachFire>
+      <beamFireSizeRange>0.45~0.75</beamFireSizeRange>
+      <beamLineFleckDef MayRequire="Ludeon.RimWorld.Biotech">Fleck_BeamSpark</beamLineFleckDef>
+      <beamStartOffset>0.6</beamStartOffset>
+      <beamLineFleckChanceCurve>
+        <points>
+          <li>(0, 0)</li>
+          <li>(0.65, 0.4)</li>
+          <li>(1, 0.75)</li>
+        </points>
+      </beamLineFleckChanceCurve>
+      <ai_IsWeapon>false</ai_IsWeapon>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityPersonaPowerCost">
+        <powerCost>0.25</powerCost>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>PP_Ability_HipJump</defName>
+    <label>thruster jump</label>
+    <description>Fire the hip thrusters to leap to a distant point. Uses internal battery power instead of fuel.</description>
+    <iconPath>UI/Abilities/MechLongJump</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <jobDef>CastJump</jobDef>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityJump</verbClass>
+      <label>thruster jump</label>
+      <violent>false</violent>
+      <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+      <warmupTime>0.35</warmupTime>
+      <minRange>2.9</minRange>
+      <range>21.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <warmupEffecter MayRequire="Ludeon.RimWorld.Biotech">JumpMechWarmupEffect</warmupEffecter>
+      <flightEffecterDef MayRequire="Ludeon.RimWorld.Biotech">JumpMechFlightEffect</flightEffecterDef>
+      <soundLanding MayRequire="Ludeon.RimWorld.Biotech">JumpMechLand</soundLanding>
+      <flyWithCarriedThing>true</flyWithCarriedThing>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityPersonaPowerCost">
+        <powerCost>0.12</powerCost>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>PP_Ability_TransferMechEnergy</defName>
+    <label>transfer mech charge</label>
+    <description>Beam energy from this Persona's battery directly into a nearby friendly mechanoid, restoring 40% of its charge.</description>
+    <iconPath>UI/Gizmos/RemoteRepair</iconPath>
+    <cooldownTicksRange>300</cooldownTicksRange>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>10.9</range>
+      <drawAimPie>true</drawAimPie>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>true</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityPersonaPowerCost">
+        <powerCost>0.25</powerCost>
+      </li>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityTransferMechEnergy">
+        <energyGain>0.40</energyGain>
+        <targetEffecterDef MayRequire="Ludeon.RimWorld.Biotech">ControlMech</targetEffecterDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>PP_Ability_MechOverclock</defName>
+    <label>mech overclock pulse</label>
+    <description>Spend battery power to overclock all nearby friendly mechanoids for one hour, increasing movement speed, work speed, and firing cadence.</description>
+    <iconPath>UI/Abilities/MechResurrection</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.0</warmupTime>
+      <range>14.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityPersonaPowerCost">
+        <powerCost>0.20</powerCost>
+      </li>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityMechOverclock">
+        <radius>14.9</radius>
+        <durationTicks>2500</durationTicks>
+        <hediffDef>PP_Hediff_MechOverclock</hediffDef>
+        <pulseEffecterDef MayRequire="Ludeon.RimWorld.Biotech">BlastMechBandShockwave</pulseEffecterDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>PP_Ability_Redline</defName>
+    <label>redline overdrive</label>
+    <description>Dump 25% internal battery charge into actuators and fire-control circuits to boost work speed, movement speed, aiming speed, and melee cadence for 12 hours.</description>
+    <iconPath>UI/Icons/Gizmos/RedlineOverdrive</iconPath>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <statBases>
+      <Ability_Duration>500</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0</warmupTime>
+      <range>0</range>
+      <drawAimPie>false</drawAimPie>
+      <requireLineOfSight>false</requireLineOfSight>
+      <nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+      <targetable>false</targetable>
+      <soundCast>MechChargerStart</soundCast>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityPersonaPowerCost">
+        <powerCost>0.25</powerCost>
+      </li>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PP_Hediff_RedlineOverdrive</hediffDef>
+        <onlyApplyToSelf>true</onlyApplyToSelf>
+        <replaceExisting>true</replaceExisting>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>PP_Ability_ArcDischarge</defName>
+    <label>arc discharge pulse</label>
+    <description>Vent 20% internal battery charge through the sternum induction coil to unleash a close-range EMP burst around this Persona, stunning hostile mechanoids, popping shield belts, and disabling nearby turrets without stunning friendly units.</description>
+    <iconPath>UI/Icons/Gizmos/ArcDischarge</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <writeCombatLog>true</writeCombatLog>
+    <showPsycastEffects>false</showPsycastEffects>
+    <hostile>true</hostile>
+    <aiCanUse>true</aiCanUse>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <label>arc discharge pulse</label>
+      <warmupTime>0.25</warmupTime>
+      <range>4.9</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <drawAimPie>false</drawAimPie>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityPersonaPowerCost">
+        <powerCost>0.20</powerCost>
+      </li>
+      <li Class="PeskyPersonae.Health.CompProperties_AbilityArcDischarge">
+        <radius>4.9</radius>
+        <empDamage>28</empDamage>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

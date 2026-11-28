@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <PawnGroupKindDef>
+    <defName>PP_OverseerAssault</defName>
+    <workerClass>PeskyPersonae.FactionOps.PawnGroupKindWorker_OverseerAssault</workerClass>
+  </PawnGroupKindDef>
+
+  <!-- Persona-exclusive RaidStrategyDefs: appear directly in Dev Mode 'Execute raid with specifics...' AND natural raids -->
+
+  <RaidStrategyDef>
+    <defName>PP_OverseerAssaultStrategy</defName>
+    <label>mechanitor overseer assault</label>
+    <workerClass>PeskyPersonae.FactionOps.RaidStrategyWorker_OverseerAssault</workerClass>
+    <selectionWeightPerPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </selectionWeightPerPointsCurve>
+    <selectionWeightCurvesPerFaction>
+      <li>
+        <faction>PP_PersonaCollective</faction>
+        <selectionWeightPerPointsCurve>
+          <points>
+            <li>(850, 0)</li>
+            <li>(950, 0.55)</li>
+            <li>(2500, 0.85)</li>
+          </points>
+        </selectionWeightPerPointsCurve>
+      </li>
+    </selectionWeightCurvesPerFaction>
+    <pointsFactorCurve>
+      <points>
+        <li>0, 1</li>
+      </points>
+    </pointsFactorCurve>
+    <arriveModes>
+      <li>EdgeWalkIn</li>
+      <li>EdgeDrop</li>
+      <li>CenterDrop</li>
+      <li>EdgeWalkInGroups</li>
+      <li>EdgeDropGroups</li>
+    </arriveModes>
+    <letterLabelEnemy>Overseer assault</letterLabelEnemy>
+    <arrivalTextEnemy>A mechanitor overseer is leading a bound retinue of overclocked combat mechanoids and Persona guards.\n\nDowning or killing the mechanitor overseer will sever the command link and stun surviving mechanoids with EMP feedback.</arrivalTextEnemy>
+    <letterLabelFriendly>Friendlies</letterLabelFriendly>
+    <arrivalTextFriendly>A mechanitor overseer and bound mechanoid retinue are moving in to assist you immediately.</arrivalTextFriendly>
+  </RaidStrategyDef>
+
+  <RaidStrategyDef>
+    <defName>PP_MechanoidAuxiliaStrategy</defName>
+    <label>mechanoid auxilia assault</label>
+    <workerClass>PeskyPersonae.FactionOps.RaidStrategyWorker_MechanoidAuxilia</workerClass>
+    <selectionWeightPerPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </selectionWeightPerPointsCurve>
+    <selectionWeightCurvesPerFaction>
+      <li>
+        <faction>PP_PersonaCollective</faction>
+        <selectionWeightPerPointsCurve>
+          <points>
+            <li>(250, 0)</li>
+            <li>(400, 0.70)</li>
+            <li>(1500, 0.90)</li>
+          </points>
+        </selectionWeightPerPointsCurve>
+      </li>
+    </selectionWeightCurvesPerFaction>
+    <pointsFactorCurve>
+      <points>
+        <li>0, 1</li>
+      </points>
+    </pointsFactorCurve>
+    <arriveModes>
+      <li>EdgeWalkIn</li>
+      <li>EdgeDrop</li>
+      <li>RandomDrop</li>
+      <li>EdgeWalkInGroups</li>
+      <li>EdgeDropGroups</li>
+    </arriveModes>
+    <letterLabelEnemy>Raid</letterLabelEnemy>
+    <arrivalTextEnemy>They are attacking immediately alongside combat mechanoids.</arrivalTextEnemy>
+    <letterLabelFriendly>Friendlies</letterLabelFriendly>
+    <arrivalTextFriendly>They are moving in to help you immediately alongside combat mechanoids.</arrivalTextFriendly>
+  </RaidStrategyDef>
+
+  <IncidentDef>
+    <defName>PP_PersonaOverseerRaid</defName>
+    <label>mechanitor overseer raid</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>PeskyPersonae.FactionOps.IncidentWorker_PersonaOverseerRaid</workerClass>
+    <baseChance>1.1</baseChance>
+    <minRefireDays>22</minRefireDays>
+    <minThreatPoints>900</minThreatPoints>
+    <category>ThreatBig</category>
+    <pointsScaleable>true</pointsScaleable>
+    <tale>Raid</tale>
+    <canOccurOnAllPlanetLayers>true</canOccurOnAllPlanetLayers>
+  </IncidentDef>
+
+</Defs>

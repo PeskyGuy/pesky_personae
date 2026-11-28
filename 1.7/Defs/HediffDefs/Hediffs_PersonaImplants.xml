@@ -1,0 +1,2429 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Name="PP_PersonaImplantItemBase" ParentName="BodyPartBase" Abstract="True">
+    <techLevel>Spacer</techLevel>
+    <thingCategories>
+      <li>BodyPartsBionic</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(122, 98, 95)</color>
+    </graphicData>
+    <tradeTags>
+      <li>Bionic</li>
+    </tradeTags>
+    <techHediffsTags>
+      <li>Advanced</li>
+    </techHediffsTags>
+    <statBases>
+      <WorkToMake>22000</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemBionic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Augments</researchPrerequisite>
+      <recipeUsers>
+        <li>PP_ChassisGantry</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <displayPriority>350</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef Name="PP_PersonaStandardPartItemBase" ParentName="BodyPartBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>BodyPartsProsthetic</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Things/Item/Health/HealthItem</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.80</drawSize>
+      <color>(142, 128, 120)</color>
+    </graphicData>
+    <tradeTags>
+      <li>TechHediff</li>
+    </tradeTags>
+    <techHediffsTags>
+      <li>Simple</li>
+    </techHediffsTags>
+    <statBases>
+      <WorkToMake>7500</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemProsthetic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+      <recipeUsers>
+        <li>PP_ChassisGantry</li>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <displayPriority>340</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef Name="PP_SurgeryInstallPartBase" Abstract="True">
+    <workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+    <workAmount>2200</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Repair</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" />
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_Frame_T1_Sensus</li>
+      <li>PP_Frame_T2_Imago</li>
+      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T4_Persona</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaSurgeryExtension" />
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef Name="PP_SurgeryInstallImplantBase" Abstract="True">
+    <workerClass>Recipe_InstallImplant</workerClass>
+    <workAmount>2400</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Repair</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" />
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_Frame_T1_Sensus</li>
+      <li>PP_Frame_T2_Imago</li>
+      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T4_Persona</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaSurgeryExtension" />
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef Name="PP_SurgeryRemoveImplantBase" Abstract="True">
+    <workerClass>PeskyPersonae.Health.Recipe_RemovePersonaImplant</workerClass>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Repair</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <anesthetize>false</anesthetize>
+    <isViolation>false</isViolation>
+    <surgeryOutcomeEffect IsNull="True" />
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_Frame_T1_Sensus</li>
+      <li>PP_Frame_T2_Imago</li>
+      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T4_Persona</li>
+    </recipeUsers>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaSurgeryExtension" />
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>PP_RemovePersonaImplant</defName>
+    <label>remove mechanical upgrade</label>
+    <description>Unbolt and remove an installed mechanical upgrade module from a Persona frame.</description>
+    <workerClass>Recipe_RemoveImplant</workerClass>
+    <jobString>Removing mechanical upgrade.</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Repair</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <anesthetize>false</anesthetize>
+    <isViolation>false</isViolation>
+    <surgeryOutcomeEffect IsNull="True" />
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_Frame_T1_Sensus</li>
+      <li>PP_Frame_T2_Imago</li>
+      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T4_Persona</li>
+    </recipeUsers>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaSurgeryExtension" />
+    </modExtensions>
+  </RecipeDef>
+
+  <!-- Industrial 100% factory replacement prostheses -->
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardArm</defName>
+    <label>standard actuator arm</label>
+    <labelNoun>a standard actuator arm</labelNoun>
+    <description>A factory-grade replacement actuator arm for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardArm</ThingDef></descriptionHyperlinks>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>actuator fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>8.5</power>
+            <cooldownTime>1.9</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <spawnThingOnRemoved>PP_Part_StandardArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardArm</defName>
+    <label>standard actuator arm</label>
+    <description>A factory-standard replacement arm for Persona frames. Restores full 100% limb performance when a natural frame arm is destroyed.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardArm</defName>
+    <label>install standard actuator arm</label>
+    <description>Install a standard actuator arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardArm</ThingDef>
+      <HediffDef>PP_Part_StandardArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard actuator arm.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardArm</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardLeg</defName>
+    <label>standard strider leg</label>
+    <labelNoun>a standard strider leg</labelNoun>
+    <description>A factory-grade replacement leg assembly for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardLeg</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardLeg</defName>
+    <label>standard strider leg</label>
+    <description>A factory-standard replacement leg for Persona frames. Restores full 100% movement efficiency when a frame leg is destroyed.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardLeg</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>8</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardLeg</defName>
+    <label>install standard strider leg</label>
+    <description>Install a standard strider leg onto a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardLeg</ThingDef>
+      <HediffDef>PP_Part_StandardLeg</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard strider leg.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardLeg</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardLeg</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Leg</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardLeg</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardSensorEye</defName>
+    <label>standard optical lens</label>
+    <labelNoun>a standard optical lens</labelNoun>
+    <description>A factory-grade replacement optical lens for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardSensorEye</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardSensorEye</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardSensorEye</defName>
+    <label>standard optical lens</label>
+    <description>A factory-standard replacement optical sensor for Persona frames. Restores 100% sight to a damaged eye socket.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardSensorEye</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.3</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardSensorEye</defName>
+    <label>install standard optical lens</label>
+    <description>Install a standard optical lens into a Persona optical mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardSensorEye</ThingDef>
+      <HediffDef>PP_Part_StandardSensorEye</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard optical lens.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardSensorEye</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardSensorEye</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Eye</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardSensorEye</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardAudioEar</defName>
+    <label>standard audio pickup</label>
+    <labelNoun>a standard audio pickup</labelNoun>
+    <description>A factory-grade replacement audio pickup for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardAudioEar</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardAudioEar</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardAudioEar</defName>
+    <label>standard audio pickup</label>
+    <description>A factory-standard replacement hearing pickup for Persona frames. Restores 100% hearing to a damaged sensor mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardAudioEar</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>4500</WorkToMake>
+      <Mass>0.3</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardAudioEar</defName>
+    <label>install standard audio pickup</label>
+    <description>Install a standard audio pickup into a Persona head casing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardAudioEar</ThingDef>
+      <HediffDef>PP_Part_StandardAudioEar</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard audio pickup.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardAudioEar</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardAudioEar</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Ear</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardAudioEar</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardVoxJaw</defName>
+    <label>standard vox grille</label>
+    <labelNoun>a standard vox grille</labelNoun>
+    <description>A factory-grade replacement vox grille for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardVoxJaw</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardVoxJaw</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardVoxJaw</defName>
+    <label>standard vox grille</label>
+    <description>A factory-standard replacement voice grille for Persona frames. Restores 100% speech modulation to a damaged jaw casing.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardVoxJaw</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>5000</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardVoxJaw</defName>
+    <label>install standard vox grille</label>
+    <description>Install a standard vox grille into a Persona head casing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardVoxJaw</ThingDef>
+      <HediffDef>PP_Part_StandardVoxJaw</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard vox grille.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardVoxJaw</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardVoxJaw</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Jaw</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardVoxJaw</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardSpine</defName>
+    <label>standard dorsal strut</label>
+    <labelNoun>a standard dorsal strut</labelNoun>
+    <description>A factory-grade replacement dorsal strut for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardSpine</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardSpine</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardSpine</defName>
+    <label>standard dorsal strut</label>
+    <description>A factory-standard replacement spinal strut for Persona frames. Restores 100% spinal support when a frame spine is shattered.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardSpine</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardSpine</defName>
+    <label>install standard dorsal strut</label>
+    <description>Install a standard dorsal strut into a Persona thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardSpine</ThingDef>
+      <HediffDef>PP_Part_StandardSpine</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard dorsal strut.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardSpine</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardSpine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Spine</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardSpine</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardCapacitor</defName>
+    <label>standard capacitor core</label>
+    <labelNoun>a standard capacitor core</labelNoun>
+    <description>A factory-grade replacement capacitor core for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardCapacitor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardCapacitor</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardCapacitor</defName>
+    <label>standard capacitor core</label>
+    <description>A factory-standard replacement capacitor core for Persona frames. Restores 100% internal power routing.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardCapacitor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardCapacitor</defName>
+    <label>install standard capacitor core</label>
+    <description>Install a standard capacitor core into a Persona thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardCapacitor</ThingDef>
+      <HediffDef>PP_Part_StandardCapacitor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard capacitor core.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardCapacitor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardCapacitor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CapacitorCore</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardCapacitor</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Part_StandardCoolantLoop</defName>
+    <label>standard coolant loop</label>
+    <labelNoun>a standard coolant loop</labelNoun>
+    <description>A factory-grade replacement coolant loop for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Part_StandardCoolantLoop</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Part_StandardCoolantLoop</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.00</partEfficiency>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaStandardPartItemBase">
+    <defName>PP_Part_StandardCoolantLoop</defName>
+    <label>standard coolant loop</label>
+    <description>A factory-standard replacement cooling loop for Persona frames. Restores 100% thermal circulation.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StandardCoolantLoop</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>1.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StandardCoolantLoop</defName>
+    <label>install standard coolant loop</label>
+    <description>Install a standard coolant loop into a Persona thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Part_StandardCoolantLoop</ThingDef>
+      <HediffDef>PP_Part_StandardCoolantLoop</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing standard coolant loop.</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Part_StandardCoolantLoop</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Part_StandardCoolantLoop</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoolantLoop</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Part_StandardCoolantLoop</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_OpticalSensor</defName>
+    <label>optical targeter array</label>
+    <labelNoun>an optical targeter array</labelNoun>
+    <description>An installed optical targeter array.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_OpticalSensor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_OpticalSensor</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_OpticalSensor</defName>
+    <label>optical targeter array</label>
+    <description>An upgraded optical sensor for Persona frames. Improves sight beyond a standard factory lens.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_OpticalSensor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>0.3</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_OpticalSensor</defName>
+    <label>install optical targeter array</label>
+    <description>Install an optical targeter array into a Persona optical mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_OpticalSensor</ThingDef>
+      <HediffDef>PP_Implant_OpticalSensor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing optical targeter array.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_OpticalSensor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_OpticalSensor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Eye</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_OpticalSensor</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_ServoArm</defName>
+    <label>servo-actuator arm</label>
+    <labelNoun>a servo-actuator arm</labelNoun>
+    <description>An installed servo-actuator arm.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ServoArm</ThingDef></descriptionHyperlinks>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>servo fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>12</power>
+            <cooldownTime>2</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <spawnThingOnRemoved>PP_Implant_ServoArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ServoArm</defName>
+    <label>servo-actuator arm</label>
+    <description>A heavy replacement arm for Persona frames. Faster and stronger than a standard frame limb.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ServoArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_ServoArm</defName>
+    <label>install servo-actuator arm</label>
+    <description>Install a servo-actuator arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ServoArm</ThingDef>
+      <HediffDef>PP_Implant_ServoArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing servo-actuator arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ServoArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ServoArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ServoArm</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_StriderLeg</defName>
+    <label>hydraulic strider leg</label>
+    <labelNoun>a hydraulic strider leg</labelNoun>
+    <description>An installed hydraulic strider leg.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_StriderLeg</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_StriderLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_StriderLeg</defName>
+    <label>hydraulic strider leg</label>
+    <description>A powered replacement leg for Persona frames. Increases movement speed beyond a standard frame leg.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_StriderLeg</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>8</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_StriderLeg</defName>
+    <label>install hydraulic strider leg</label>
+    <description>Install a hydraulic strider leg onto a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_StriderLeg</ThingDef>
+      <HediffDef>PP_Implant_StriderLeg</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing hydraulic strider leg.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_StriderLeg</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_StriderLeg</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Leg</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_StriderLeg</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_GyroSpine</defName>
+    <label>articulated gyro-spine</label>
+    <labelNoun>an articulated gyro-spine</labelNoun>
+    <description>An installed articulated gyro-spine.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_GyroSpine</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_GyroSpine</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_GyroSpine</defName>
+    <label>articulated gyro-spine</label>
+    <description>A stabilized replacement spine for Persona frames. Improves movement and work efficiency.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_GyroSpine</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_GyroSpine</defName>
+    <label>install articulated gyro-spine</label>
+    <description>Install an articulated gyro-spine into a Persona thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_GyroSpine</ThingDef>
+      <HediffDef>PP_Implant_GyroSpine</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing articulated gyro-spine.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_GyroSpine</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_GyroSpine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Spine</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_GyroSpine</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_OverclockedCapacitor</defName>
+    <label>overclocked capacitor core</label>
+    <labelNoun>an overclocked capacitor core</labelNoun>
+    <description>An installed overclocked capacitor core.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_OverclockedCapacitor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_OverclockedCapacitor</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">0.85</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_OverclockedCapacitor</defName>
+    <label>overclocked capacitor core</label>
+    <description>A high-efficiency capacitor core for Persona frames. Improves internal power output and cuts battery drain by 15%.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_OverclockedCapacitor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>2</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_OverclockedCapacitor</defName>
+    <label>install overclocked capacitor core</label>
+    <description>Install an overclocked capacitor core into a Persona thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_OverclockedCapacitor</ThingDef>
+      <HediffDef>PP_Implant_OverclockedCapacitor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing overclocked capacitor core.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_OverclockedCapacitor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_OverclockedCapacitor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CapacitorCore</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_OverclockedCapacitor</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_CryoCoolantLoop</defName>
+    <label>cryo-coolant loop</label>
+    <labelNoun>a cryo-coolant loop</labelNoun>
+    <description>An installed cryo-coolant loop.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_CryoCoolantLoop</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_CryoCoolantLoop</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <ComfyTemperatureMax>20</ComfyTemperatureMax>
+        </statOffsets>
+      </li>
+    </stages>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_CryoCoolantLoop</defName>
+    <label>cryo-coolant loop</label>
+    <description>A closed-loop cooling unit for Persona frames. Raises heat tolerance and work speed.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_CryoCoolantLoop</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>12</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_CryoCoolantLoop</defName>
+    <label>install cryo-coolant loop</label>
+    <description>Install a cryo-coolant loop into a Persona thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_CryoCoolantLoop</ThingDef>
+      <HediffDef>PP_Implant_CryoCoolantLoop</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing cryo-coolant loop.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_CryoCoolantLoop</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_CryoCoolantLoop</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoolantLoop</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_CryoCoolantLoop</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_AudioSensor</defName>
+    <label>wideband audio sensor</label>
+    <labelNoun>a wideband audio sensor</labelNoun>
+    <description>An installed wideband audio sensor.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_AudioSensor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_AudioSensor</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_AudioSensor</defName>
+    <label>wideband audio sensor</label>
+    <description>An upgraded hearing module for Persona frames. Picks up quiet sounds better than a standard audio sensor.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_AudioSensor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>0.3</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_AudioSensor</defName>
+    <label>install wideband audio sensor</label>
+    <description>Install a wideband audio sensor into a Persona head casing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_AudioSensor</ThingDef>
+      <HediffDef>PP_Implant_AudioSensor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing wideband audio sensor.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_AudioSensor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_AudioSensor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Ear</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_AudioSensor</addsHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_HarmonicVocalizer</defName>
+    <label>harmonic vocalizer</label>
+    <labelNoun>a harmonic vocalizer</labelNoun>
+    <description>An installed harmonic vocalizer.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_HarmonicVocalizer</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_HarmonicVocalizer</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>0.10</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.25</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_HarmonicVocalizer</defName>
+    <label>harmonic vocalizer</label>
+    <description>An upgraded voice module for Persona frames. Produces clearer speech and raises social impact.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_HarmonicVocalizer</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>10</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>0.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_HarmonicVocalizer</defName>
+    <label>install harmonic vocalizer</label>
+    <description>Install a harmonic vocalizer into a Persona head casing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_HarmonicVocalizer</ThingDef>
+      <HediffDef>PP_Implant_HarmonicVocalizer</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing harmonic vocalizer.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_HarmonicVocalizer</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_HarmonicVocalizer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Jaw</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_HarmonicVocalizer</addsHediff>
+  </RecipeDef>
+
+  <!-- Back-mounted extra limbs -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ExtraLimb</defName>
+    <label>extra manipulator arm</label>
+    <labelNoun>an extra manipulator arm</labelNoun>
+    <description>An installed extra manipulator arm.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ExtraLimb</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ExtraLimb</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaDorsalMount</li>
+    </tags>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <CarryingCapacity>25</CarryingCapacity>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.08</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>servo pincer</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>10</power>
+            <cooldownTime>1.9</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Extra manipulator arm</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaDorsalMount</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaDorsalMount</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimb/ExtraLimb</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+          <dataEast>
+            <layer>80</layer>
+          </dataEast>
+          <dataSouth>
+            <layer>-2</layer>
+          </dataSouth>
+          <dataWest>
+            <layer>80</layer>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ExtraLimb</defName>
+    <label>extra manipulator arm</label>
+    <description>A back-mounted extra arm with grasping pincers for Persona frames. Raises manipulation and carry weight at a small passive battery cost. Fits a left or right back mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ExtraLimb</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>4</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ExtraLimb</defName>
+    <label>install extra manipulator arm</label>
+    <description>Bolt an extra manipulator arm onto a Persona's left or right back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimb</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimb</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing extra manipulator arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ExtraLimb</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ExtraLimb</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_DorsalMount</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ExtraLimb</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaDorsalMount</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ExtraLimb</defName>
+    <label>remove extra manipulator arm</label>
+    <description>Remove an extra manipulator arm from a Persona's back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimb</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimb</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing extra manipulator arm.</jobString>
+    <removesHediff>PP_Implant_ExtraLimb</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ExtraLimbBlade</defName>
+    <label>servo-blade arm</label>
+    <labelNoun>a servo-blade arm</labelNoun>
+    <description>An installed servo-blade arm.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ExtraLimbBlade</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ExtraLimbBlade</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaDorsalMount</li>
+    </tags>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>1</MeleeHitChance>
+          <MeleeDodgeChance>1</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.05</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>servo-blade</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.32</armorPenetration>
+            <cooldownTime>1.8</cooldownTime>
+            <soundMeleeHit>MeleeHit_Metal_Sharp</soundMeleeHit>
+            <chanceFactor>1.5</chanceFactor>
+          </li>
+          <li>
+            <label>blade point</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>15</power>
+            <armorPenetration>0.40</armorPenetration>
+            <cooldownTime>1.8</cooldownTime>
+            <soundMeleeHit>MeleeHit_Metal_Sharp</soundMeleeHit>
+            <chanceFactor>1.0</chanceFactor>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Servo-blade arm</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaDorsalMount</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaDorsalMount</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbBlade/ExtraLimbBlade</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+          <dataEast>
+            <layer>80</layer>
+          </dataEast>
+          <dataSouth>
+            <layer>-2</layer>
+          </dataSouth>
+          <dataWest>
+            <layer>80</layer>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ExtraLimbBlade</defName>
+    <label>servo-blade arm</label>
+    <description>A back-mounted curved plasteel blade for Persona frames. Adds melee strikes, hit chance, and dodge chance at a small passive battery cost. Fits a left or right back mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ExtraLimbBlade</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>4.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ExtraLimbBlade</defName>
+    <label>install servo-blade arm</label>
+    <description>Bolt a servo-blade arm onto a Persona's left or right back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbBlade</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing servo-blade arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ExtraLimbBlade</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ExtraLimbBlade</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_DorsalMount</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ExtraLimbBlade</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaDorsalMount</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ExtraLimbBlade</defName>
+    <label>remove servo-blade arm</label>
+    <description>Remove a servo-blade arm from a Persona's back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbBlade</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing servo-blade arm.</jobString>
+    <removesHediff>PP_Implant_ExtraLimbBlade</removesHediff>
+  </RecipeDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>PP_Bullet_DorsalTurret</defName>
+    <label>auto-turret round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.18</armorPenetrationBase>
+      <speed>75</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>PP_Gun_DorsalTurret</defName>
+    <label>shoulder auto-turret gun</label>
+    <description>A compact automatic gun mounted on a Persona's back.</description>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbTurret/TurretBarrel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>2.5</Mass>
+      <AccuracyTouch>0.75</AccuracyTouch>
+      <AccuracyShort>0.72</AccuracyShort>
+      <AccuracyMedium>0.55</AccuracyMedium>
+      <AccuracyLong>0.32</AccuracyLong>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>PP_Bullet_DorsalTurret</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>22.9</range>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+        <burstShotCount>2</burstShotCount>
+        <soundCast>Shot_HeavySMG</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+        <defaultCooldownTime>3.8</defaultCooldownTime>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ExtraLimbTurret</defName>
+    <label>shoulder auto-turret</label>
+    <labelNoun>a shoulder auto-turret</labelNoun>
+    <description>An installed shoulder auto-turret.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ExtraLimbTurret</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ExtraLimbTurret</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaDorsalMount</li>
+    </tags>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_PersonaTurret">
+        <turretDef>PP_Gun_DorsalTurret</turretDef>
+        <angleOffset>0</angleOffset>
+        <autoAttack>true</autoAttack>
+        <powerDrainPerBurst>0.018</powerDrainPerBurst>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Shoulder auto-turret mount</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaDorsalMount</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaDorsalMount</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbTurret/ExtraLimbTurret</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+          <dataEast>
+            <layer>80</layer>
+          </dataEast>
+          <dataSouth>
+            <layer>-2</layer>
+          </dataSouth>
+          <dataWest>
+            <layer>80</layer>
+          </dataWest>
+        </drawData>
+      </li>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Shoulder auto-turret barrel</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaTurretBarrel</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaTurretBarrel</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbTurret/TurretBarrel</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <scaleBaseOffsetByAdjustment>true</scaleBaseOffsetByAdjustment>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <pivot>(0.5, 0.5463)</pivot>
+            <layer>-1</layer>
+          </defaultData>
+          <dataNorth>
+            <offset>(0.3425, 0, 0.3970)</offset>
+            <layer>81</layer>
+          </dataNorth>
+          <dataEast>
+            <offset>(-0.2525, 0, 0.4017)</offset>
+            <layer>81</layer>
+          </dataEast>
+          <dataSouth>
+            <offset>(-0.3328, 0, 0.3970)</offset>
+            <layer>-1</layer>
+          </dataSouth>
+          <dataWest>
+            <offset>(0.2525, 0, 0.4017)</offset>
+            <layer>81</layer>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ExtraLimbTurret</defName>
+    <label>shoulder auto-turret</label>
+    <description>A compact shoulder-mounted gun turret for Persona frames. Fires short bursts at nearby enemies on its own, using a small amount of battery power per burst. Fits a left or right back mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ExtraLimbTurret</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <Steel>25</Steel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>6</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ExtraLimbTurret</defName>
+    <label>install shoulder auto-turret</label>
+    <description>Bolt a shoulder auto-turret onto a Persona's left or right back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbTurret</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbTurret</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing shoulder auto-turret.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ExtraLimbTurret</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ExtraLimbTurret</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_DorsalMount</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ExtraLimbTurret</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaDorsalMount</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ExtraLimbTurret</defName>
+    <label>remove shoulder auto-turret</label>
+    <description>Remove a shoulder auto-turret from a Persona's back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbTurret</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbTurret</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing shoulder auto-turret.</jobString>
+    <removesHediff>PP_Implant_ExtraLimbTurret</removesHediff>
+  </RecipeDef>
+
+  <!-- External armor augments -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArmorChest</defName>
+    <label>reactor chestplate</label>
+    <labelNoun>a reactor chestplate</labelNoun>
+    <description>An installed reactor chestplate with a built-in graser beam. Adds torso armor at higher passive battery drain and takes the middle torso apparel layer.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArmorChest</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArmorChest</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaArmorChest</li>
+    </tags>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaBlockedApparelExtension">
+        <blockedLayers>
+          <li>Middle</li>
+        </blockedLayers>
+        <requiredBodyPartGroups>
+          <li>Torso</li>
+        </requiredBodyPartGroups>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.20</ArmorRating_Heat>
+          <MoveSpeed>-0.12</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_DropBlockedApparel" />
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_ChestBeam</abilityDef>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Reactor chestplate</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaArmorAttachment</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaArmorAttachment</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ArmorChest/ArmorChest</texPath>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>21</baseLayer>
+        <alignWithApparelLayer>Middle</alignWithApparelLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(1.04, 1.02)</scale>
+            <scaleEast>(0.96, 1.02)</scaleEast>
+            <offset>(0, 0, -0.01)</offset>
+            <offsetEast>(-0.02, 0, -0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.84, 0.98)</scale>
+            <scaleEast>(0.82, 0.98)</scaleEast>
+            <offset>(0, 0, 0.01)</offset>
+            <offsetEast>(-0.02, 0, 0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.68, 0.95)</scale>
+            <scaleEast>(0.68, 0.98)</scaleEast>
+            <offset>(-0.005, 0, 0)</offset>
+            <offsetEast>(-0.04, 0, -0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.54, 1.36)</scale>
+            <scaleEast>(1.36, 1.34)</scaleEast>
+            <offset>(0, 0, 0)</offset>
+            <offsetEast>(-0.03, 0, -0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.56, 1.18)</scale>
+            <scaleEast>(1.56, 1.16)</scaleEast>
+            <offset>(-0.01, 0, 0.01)</offset>
+            <offsetEast>(-0.05, 0, 0)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>21</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArmorChest</defName>
+    <label>reactor chestplate</label>
+    <description>Heavy chest plating with a built-in graser emitter for Persona frames. Fires a sweeping heat beam using battery charge, raises passive drain by 15%, and slightly slows movement. Occupies the middle torso layer, so jackets and dusters still fit over it.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_ArmorChest</RecipeDef>
+      <AbilityDef>PP_Ability_ChestBeam</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>55</Plasteel>
+      <Uranium>15</Uranium>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>7</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArmorChest</defName>
+    <label>install reactor chestplate</label>
+    <description>Bolt a reactor chestplate onto a Persona's thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorChest</ThingDef>
+      <HediffDef>PP_Implant_ArmorChest</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing reactor chestplate.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArmorChest</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArmorChest</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArmorChest</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaArmorChest</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArmorChest</defName>
+    <label>remove reactor chestplate</label>
+    <description>Unbolt a reactor chestplate from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorChest</ThingDef>
+      <HediffDef>PP_Implant_ArmorChest</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing reactor chestplate.</jobString>
+    <removesHediff>PP_Implant_ArmorChest</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArmorHip</defName>
+    <label>thruster hip plates</label>
+    <labelNoun>thruster hip plates</labelNoun>
+    <description>Installed thruster hip plates. Adds armor, movement speed, and a battery-powered jump ability at higher passive battery drain. Blocks utility belt gear.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArmorHip</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArmorHip</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaArmorHip</li>
+    </tags>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaBlockedApparelExtension">
+        <blockedLayers>
+          <li>Belt</li>
+        </blockedLayers>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.04</ArmorRating_Blunt>
+          <MoveSpeed>0.20</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.10</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_DropBlockedApparel" />
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_HipJump</abilityDef>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Thruster hip plates</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaArmorAttachment</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaArmorAttachment</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ArmorHip/ArmorHip</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(1.00, 1.00)</scale>
+            <scaleEast>(0.96, 1.00)</scaleEast>
+            <offset>(0, 0, -0.01)</offset>
+            <offsetEast>(-0.02, 0, -0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(1.24, 1.05)</scale>
+            <scaleEast>(1.15, 1.05)</scaleEast>
+            <offset>(0, 0, -0.05)</offset>
+            <offsetEast>(-0.07, 0, -0.05)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.70, 0.96)</scale>
+            <scaleEast>(0.78, 0.96)</scaleEast>
+            <offset>(-0.005, 0, -0.03)</offset>
+            <offsetEast>(-0.06, 0, -0.03)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.30, 1.20)</scale>
+            <scaleEast>(1.38, 1.20)</scaleEast>
+            <offset>(0, 0, -0.17)</offset>
+            <offsetEast>(-0.09, 0, -0.17)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.68, 1.06)</scale>
+            <scaleEast>(1.78, 1.06)</scaleEast>
+            <offset>(-0.01, 0, -0.05)</offset>
+            <offsetEast>(-0.04, 0, -0.07)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <offset>(0, 0, -0.32)</offset>
+            <layer>31</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArmorHip</defName>
+    <label>thruster hip plates</label>
+    <description>Armored hip guards with side-mounted jump thrusters for Persona frames. Raises movement speed and lets the unit leap across the battlefield on battery power, with a small increase to passive drain. Occupies the utility belt slot.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_ArmorHip</RecipeDef>
+      <AbilityDef>PP_Ability_HipJump</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>6</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArmorHip</defName>
+    <label>install thruster hip plates</label>
+    <description>Mount thruster hip plates onto a Persona's pelvic chassis.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorHip</ThingDef>
+      <HediffDef>PP_Implant_ArmorHip</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing thruster hip plates.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArmorHip</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArmorHip</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Pelvis</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArmorHip</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaArmorHip</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArmorHip</defName>
+    <label>remove thruster hip plates</label>
+    <description>Remove thruster hip plates from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorHip</ThingDef>
+      <HediffDef>PP_Implant_ArmorHip</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing thruster hip plates.</jobString>
+    <removesHediff>PP_Implant_ArmorHip</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArmorShoulder</defName>
+    <label>reinforced pauldrons</label>
+    <labelNoun>reinforced pauldrons</labelNoun>
+    <description>Installed reinforced pauldrons that add upper-body armor.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArmorShoulder</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArmorShoulder</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaArmorShoulder</li>
+    </tags>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.06</ArmorRating_Heat>
+          <MoveSpeed>-0.08</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Reinforced pauldrons</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaArmorAttachment</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaArmorAttachment</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ArmorShoulder/ArmorShoulder</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(1.00, 1.00)</scale>
+            <scaleEast>(1.05, 1.00)</scaleEast>
+            <offset>(0, 0, -0.02)</offset>
+            <offsetEast>(-0.01, 0, -0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.80, 0.94)</scale>
+            <scaleEast>(0.88, 0.94)</scaleEast>
+            <offset>(0, 0, 0.03)</offset>
+            <offsetEast>(-0.02, 0, 0.03)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.66, 0.92)</scale>
+            <scaleEast>(0.80, 0.92)</scaleEast>
+            <offset>(-0.005, 0, -0.01)</offset>
+            <offsetEast>(-0.02, 0, -0.03)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.38, 1.24)</scale>
+            <scaleEast>(1.35, 1.22)</scaleEast>
+            <offset>(0, 0, 0.05)</offset>
+            <offsetEast>(-0.01, 0, 0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.42, 1.10)</scale>
+            <scaleEast>(1.32, 1.10)</scaleEast>
+            <offset>(-0.01, 0, 0.02)</offset>
+            <offsetEast>(-0.04, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>35</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArmorShoulder</defName>
+    <label>reinforced pauldrons</label>
+    <description>Thick plasteel shoulder guards bolted onto a Persona's upper frame. Adds armor without extra battery drain or blocking clothing slots, at a small movement speed cost.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ArmorShoulder</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArmorShoulder</defName>
+    <label>install reinforced pauldrons</label>
+    <description>Bolt reinforced pauldrons onto a Persona's upper frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorShoulder</ThingDef>
+      <HediffDef>PP_Implant_ArmorShoulder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing reinforced pauldrons.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArmorShoulder</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArmorShoulder</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArmorShoulder</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaArmorShoulder</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArmorShoulder</defName>
+    <label>remove reinforced pauldrons</label>
+    <description>Unbolt reinforced pauldrons from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorShoulder</ThingDef>
+      <HediffDef>PP_Implant_ArmorShoulder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing reinforced pauldrons.</jobString>
+    <removesHediff>PP_Implant_ArmorShoulder</removesHediff>
+  </RecipeDef>
+
+  <!-- Persona mechanitor augments -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_InductionConduit</defName>
+    <label>wireless induction conduit</label>
+    <labelNoun>a wireless induction conduit</labelNoun>
+    <description>An installed wireless induction conduit for recharging friendly mechanoids from the Persona's battery.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_InductionConduit</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_InductionConduit</spawnThingOnRemoved>
+    <tags>
+      <li>PersonaMechInduction</li>
+    </tags>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_TransferMechEnergy</abilityDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_InductionConduit</defName>
+    <label>wireless induction conduit</label>
+    <description>A high-output transfer coil for mechanitor Personae. Lets the unit beam charge from its own battery directly into a friendly mechanoid in the field.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_InductionConduit</RecipeDef>
+      <AbilityDef>PP_Ability_TransferMechEnergy</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Gold>5</Gold>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>2.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_InductionConduit</defName>
+    <label>install wireless induction conduit</label>
+    <description>Install a wireless induction conduit into a mechanitor Persona's thoracic frame.</description>
+    <workerClass>PeskyPersonae.Health.Recipe_InstallPersonaMechanitorImplant</workerClass>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_InductionConduit</ThingDef>
+      <HediffDef>PP_Implant_InductionConduit</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing wireless induction conduit.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_InductionConduit</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_InductionConduit</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_InductionConduit</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaMechInduction</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_InductionConduit</defName>
+    <label>remove wireless induction conduit</label>
+    <description>Remove a wireless induction conduit from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_InductionConduit</ThingDef>
+      <HediffDef>PP_Implant_InductionConduit</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing wireless induction conduit.</jobString>
+    <removesHediff>PP_Implant_InductionConduit</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_BandwidthArray</defName>
+    <label>chassis bandwidth array</label>
+    <labelNoun>a chassis bandwidth array</labelNoun>
+    <description>An installed chassis bandwidth array. Adds mech bandwidth and an extra control group at higher battery draw.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_BandwidthArray</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_BandwidthArray</spawnThingOnRemoved>
+    <tags>
+      <li>PersonaBandwidthArray</li>
+    </tags>
+    <stages>
+      <li>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">4</MechBandwidth>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.30</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_BandwidthArray</defName>
+    <label>chassis bandwidth array</label>
+    <description>An internal mechband transceiver for mechanitor Personae. Adds 4 bandwidth and 1 control group directly to the frame, raising passive battery drain by 30%.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_BandwidthArray</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <Gold>10</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>3</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_BandwidthArray</defName>
+    <label>install chassis bandwidth array</label>
+    <description>Install a chassis bandwidth array into a mechanitor Persona's core housing.</description>
+    <workerClass>PeskyPersonae.Health.Recipe_InstallPersonaMechanitorImplant</workerClass>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BandwidthArray</ThingDef>
+      <HediffDef>PP_Implant_BandwidthArray</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing chassis bandwidth array.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_BandwidthArray</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_BandwidthArray</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoreHousing</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_BandwidthArray</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaBandwidthArray</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_BandwidthArray</defName>
+    <label>remove chassis bandwidth array</label>
+    <description>Remove a chassis bandwidth array from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BandwidthArray</ThingDef>
+      <HediffDef>PP_Implant_BandwidthArray</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing chassis bandwidth array.</jobString>
+    <removesHediff>PP_Implant_BandwidthArray</removesHediff>
+  </RecipeDef>
+
+  <HediffDef>
+    <defName>PP_Hediff_MechOverclock</defName>
+    <label>overclocked</label>
+    <description>Temporarily pushed past normal operating limits by a Persona's command pulse. Moves, works, and fires faster.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.85, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.25</MoveSpeed>
+          <WorkSpeedGlobal>1.25</WorkSpeedGlobal>
+          <AimingDelayFactor>0.80</AimingDelayFactor>
+          <RangedCooldownFactor>0.80</RangedCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_MechOverclock</defName>
+    <label>mech overclock transmitter</label>
+    <labelNoun>a mech overclock transmitter</labelNoun>
+    <description>An installed mech overclock transmitter that can temporarily boost nearby friendly mechanoids.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_MechOverclock</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_MechOverclock</spawnThingOnRemoved>
+    <tags>
+      <li>PersonaMechOverclock</li>
+    </tags>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_MechOverclock</abilityDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_MechOverclock</defName>
+    <label>mech overclock transmitter</label>
+    <description>A short-range command transmitter for mechanitor Personae. Broadcasts an overclock signal using battery power to temporarily speed up nearby friendly mechanoids.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_MechOverclock</RecipeDef>
+      <AbilityDef>PP_Ability_MechOverclock</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_MechOverclock</defName>
+    <label>install mech overclock transmitter</label>
+    <description>Install a mech overclock transmitter into a mechanitor Persona's armored cranium.</description>
+    <workerClass>PeskyPersonae.Health.Recipe_InstallPersonaMechanitorImplant</workerClass>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_MechOverclock</ThingDef>
+      <HediffDef>PP_Implant_MechOverclock</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing mech overclock transmitter.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_MechOverclock</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_MechOverclock</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Skull</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_MechOverclock</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaMechOverclock</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_MechOverclock</defName>
+    <label>remove mech overclock transmitter</label>
+    <description>Remove a mech overclock transmitter from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_MechOverclock</ThingDef>
+      <HediffDef>PP_Implant_MechOverclock</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing mech overclock transmitter.</jobString>
+    <removesHediff>PP_Implant_MechOverclock</removesHediff>
+  </RecipeDef>
+
+</Defs>

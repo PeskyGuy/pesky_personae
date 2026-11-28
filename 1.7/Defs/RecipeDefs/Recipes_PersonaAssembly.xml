@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <RecipeDef Abstract="True" Name="PP_AssemblyRecipeBase">
+    <workerClass>PeskyPersonae.Production.RecipeWorker_AssemblePersona</workerClass>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <recipeUsers>
+      <li>PP_AssemblyBay</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AssemblyRecipeBase">
+    <defName>PP_Assemble_T1</defName>
+    <label>assemble tiro frame</label>
+    <description>Mount a Sensus disk inside a Tiro chassis kit to bring one labor unit online.</description>
+    <jobString>Assembling tiro frame.</jobString>
+    <workAmount>5000</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Chassis_T1_Sensus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>PP_Core_T1_Sensus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chassis_T1_Sensus</li>
+        <li>PP_Core_T1_Sensus</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaAssemblyExtension">
+        <pawnKindDef>PP_PawnKind_T1</pawnKindDef>
+        <spawnCount>1</spawnCount>
+        <wastepacksProduced>2</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AssemblyRecipeBase">
+    <defName>PP_Assemble_T2</defName>
+    <label>assemble optio frame</label>
+    <description>Mount an Imago protocore or Sensus disk inside an Optio chassis kit. Use the bill filter to pick which core to install; any saved identity on a protocore carries over.</description>
+    <jobString>Assembling optio frame.</jobString>
+    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <workAmount>8500</workAmount>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Chassis_T2_Imago</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PP_Core_T2_Imago</li>
+            <li>PP_Core_T1_Sensus</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chassis_T2_Imago</li>
+        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T1_Sensus</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaAssemblyExtension">
+        <pawnKindDef>PP_PawnKind_T2</pawnKindDef>
+        <spawnCount>1</spawnCount>
+        <wastepacksProduced>3</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AssemblyRecipeBase">
+    <defName>PP_Assemble_T3</defName>
+    <label>assemble centurio frame</label>
+    <description>Mount an Animus subcore, Imago protocore, or Sensus disk inside a Centurio chassis kit. Use the bill filter to pick the core; any saved identity transfers with it.</description>
+    <jobString>Assembling centurio frame.</jobString>
+    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <workAmount>13500</workAmount>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Chassis_T3_Animus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PP_Core_T3_Animus</li>
+            <li>PP_Core_T2_Imago</li>
+            <li>PP_Core_T1_Sensus</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chassis_T3_Animus</li>
+        <li>PP_Core_T3_Animus</li>
+        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T1_Sensus</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaAssemblyExtension">
+        <pawnKindDef>PP_PawnKind_T3</pawnKindDef>
+        <spawnCount>1</spawnCount>
+        <wastepacksProduced>4</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef Abstract="True" Name="PP_WipeCoreRecipeBase">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Repair</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <workAmount>2400</workAmount>
+    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_AssemblyBay</li>
+      <li>PP_ChassisGantry</li>
+    </recipeUsers>
+    <defaultIngredientFilter>
+      <disallowedSpecialFilters>
+        <li>PP_AllowBlankCores</li>
+      </disallowedSpecialFilters>
+    </defaultIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_WipeCoreRecipeBase">
+    <defName>PP_Wipe_Core_Imago</defName>
+    <label>wipe imago protocore memory</label>
+    <description>Format an imprinted or encrypted Imago protocore back into a factory-blank core. Clears residual Collective encryption along with all saved skills and traits.</description>
+    <jobString>Wiping imago protocore memory.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T2_Imago</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Core_T2_Imago>1</PP_Core_T2_Imago>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_WipeCoreRecipeBase">
+    <defName>PP_Wipe_Core_Animus</defName>
+    <label>wipe animus subcore memory</label>
+    <description>Format an imprinted or encrypted Animus subcore back into a factory-blank subcore. Clears residual Collective encryption along with all saved skills and traits.</description>
+    <jobString>Wiping animus subcore memory.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Core_T3_Animus</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Core_T3_Animus>1</PP_Core_T3_Animus>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_WipeCoreRecipeBase">
+    <defName>PP_Wipe_Core_Persona</defName>
+    <label>wipe AI persona core memory</label>
+    <description>Format an imprinted or encrypted AI persona core back into a dormant blank core. Clears residual Collective encryption along with all saved skills and traits.</description>
+    <jobString>Wiping AI persona core memory.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>AIPersonaCore</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>AIPersonaCore</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <AIPersonaCore>1</AIPersonaCore>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AssemblyRecipeBase">
+    <defName>PP_Upgrade_T2_To_T3</defName>
+    <label>upgrade imago protocore to animus subcore</label>
+    <description>Rebuild an Imago protocore into a full Animus subcore inside a Centurio chassis kit using advanced components and gold. The colonist keeps its saved name, skills, and traits while gaining full Animus capabilities.</description>
+    <jobString>Upgrading imago protocore to animus subcore.</jobString>
+    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <workAmount>15000</workAmount>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Chassis_T3_Animus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Gold</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chassis_T3_Animus</li>
+        <li>PP_Core_T2_Imago</li>
+        <li>ComponentSpacer</li>
+        <li>Gold</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaAssemblyExtension">
+        <pawnKindDef>PP_PawnKind_T3</pawnKindDef>
+        <spawnCount>1</spawnCount>
+        <wastepacksProduced>4</wastepacksProduced>
+        <forcedCoreTier>3</forcedCoreTier>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AssemblyRecipeBase">
+    <defName>PP_Assemble_T4</defName>
+    <label>assemble legatus frame</label>
+    <description>Mount an AI persona core or any lower-tier core inside a Legatus chassis kit. Use the bill filter to pick which core to install; saved identities transfer intact, and only an AI persona core unlocks mechlink control.</description>
+    <jobString>Assembling legatus frame.</jobString>
+    <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
+    <workAmount>20000</workAmount>
+    <skillRequirements>
+      <Crafting>10</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Chassis_T4_Persona</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>AIPersonaCore</li>
+            <li>PP_Core_T3_Animus</li>
+            <li>PP_Core_T2_Imago</li>
+            <li>PP_Core_T1_Sensus</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chassis_T4_Persona</li>
+        <li>AIPersonaCore</li>
+        <li>PP_Core_T3_Animus</li>
+        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T1_Sensus</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaAssemblyExtension">
+        <pawnKindDef>PP_PawnKind_T4</pawnKindDef>
+        <spawnCount>1</spawnCount>
+        <wastepacksProduced>5</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_AssemblyRecipeBase">
+    <defName>PP_Upgrade_T3_To_T4</defName>
+    <label>ascend animus subcore into persona</label>
+    <description>Merge a saved Animus subcore with an AI persona core inside a Legatus chassis kit, moving the colonist's identity into a full AI persona core.</description>
+    <jobString>Ascending animus subcore into persona.</jobString>
+    <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
+    <workAmount>22000</workAmount>
+    <skillRequirements>
+      <Crafting>10</Crafting>
+      <Intellectual>10</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Chassis_T4_Persona</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>AIPersonaCore</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Chassis_T4_Persona</li>
+        <li>PP_Core_T3_Animus</li>
+        <li>AIPersonaCore</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaAssemblyExtension">
+        <pawnKindDef>PP_PawnKind_T4</pawnKindDef>
+        <spawnCount>1</spawnCount>
+        <wastepacksProduced>6</wastepacksProduced>
+        <forcedCoreTier>4</forcedCoreTier>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>PP_Salvage_Persona</defName>
+    <label>salvage persona frame</label>
+    <description>Strip a destroyed or empty mechanical frame down into steel, plasteel, gold, and components scaled to its chassis tier. Foreign Persona wrecks carry anti-tamper core fuses that usually burn out into gold and components during disassembly, leaving only a small chance to recover an intact core.</description>
+    <jobString>Salvaging persona frame.</jobString>
+    <workAmount>600</workAmount>
+    <workSpeedStat>ButcheryMechanoidSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>ButcherMechanoid</effectWorking>
+    <soundWorking>Recipe_ButcherCorpseMechanoid</soundWorking>
+    <interruptIfIngredientIsRotting>false</interruptIfIngredientIsRotting>
+    <uiIconThing>Steel</uiIconThing>
+    <recipeUsers>
+      <li>PP_AssemblyBay</li>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Corpse_PP_Frame_T1_Sensus</li>
+            <li>Corpse_PP_Frame_T2_Imago</li>
+            <li>Corpse_PP_Frame_T3_Animus</li>
+            <li>Corpse_PP_Frame_T4_Persona</li>
+          </thingDefs>
+          <specialFiltersToAllow>
+            <li>AllowCorpsesColonist</li>
+            <li MayRequire="Ludeon.RimWorld.Ideology">AllowCorpsesSlave</li>
+            <li>AllowCorpsesStranger</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechFriendly</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechEnemy</li>
+          </specialFiltersToAllow>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Corpse_PP_Frame_T1_Sensus</li>
+        <li>Corpse_PP_Frame_T2_Imago</li>
+        <li>Corpse_PP_Frame_T3_Animus</li>
+        <li>Corpse_PP_Frame_T4_Persona</li>
+      </thingDefs>
+      <specialFiltersToAllow>
+        <li>AllowCorpsesColonist</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AllowCorpsesSlave</li>
+        <li>AllowCorpsesStranger</li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechFriendly</li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechEnemy</li>
+      </specialFiltersToAllow>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <thingDefs>
+        <li>Corpse_PP_Frame_T1_Sensus</li>
+        <li>Corpse_PP_Frame_T2_Imago</li>
+        <li>Corpse_PP_Frame_T3_Animus</li>
+        <li>Corpse_PP_Frame_T4_Persona</li>
+      </thingDefs>
+      <specialFiltersToAllow>
+        <li>AllowCorpsesColonist</li>
+        <li MayRequire="Ludeon.RimWorld.Ideology">AllowCorpsesSlave</li>
+        <li>AllowCorpsesStranger</li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechFriendly</li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechEnemy</li>
+      </specialFiltersToAllow>
+    </defaultIngredientFilter>
+  </RecipeDef>
+
+</Defs>

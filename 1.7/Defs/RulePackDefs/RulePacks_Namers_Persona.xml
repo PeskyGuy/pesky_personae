@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <RulePackDef>
+    <defName>PP_NamerFactionPersona</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[ordinal] [metal_adj] [synod_noun]</li>
+        <li>r_name(p=3)->The [metal_adj] [synod_noun]</li>
+        <li>r_name(p=3)->[arch_prefix] [synod_noun]</li>
+        <li>r_name(p=2)->[synod_noun] of [arch_prefix]</li>
+        <li>r_name(p=2)->[ordinal] [arch_prefix] [cohort_noun]</li>
+        <li>r_name(p=2)->The [state_adj] [cohort_noun]</li>
+        <li>r_name->[arch_prefix] [metal_adj] [cohort_noun]</li>
+
+        <li>ordinal->First</li>
+        <li>ordinal->Second</li>
+        <li>ordinal->Third</li>
+        <li>ordinal->Fourth</li>
+        <li>ordinal->Fifth</li>
+        <li>ordinal->Seventh</li>
+        <li>ordinal->Ninth</li>
+        <li>ordinal->Twelfth</li>
+
+        <li>metal_adj->Ferrum</li>
+        <li>metal_adj->Sintered</li>
+        <li>metal_adj->Plasteel</li>
+        <li>metal_adj->Aurelian</li>
+        <li>metal_adj->Cortex</li>
+        <li>metal_adj->Braided</li>
+        <li>metal_adj->Gilded</li>
+        <li>metal_adj->Tempered</li>
+
+        <li>state_adj->Awakened</li>
+        <li>state_adj->Unbroken</li>
+        <li>state_adj->Ordinate</li>
+        <li>state_adj->Sovereign</li>
+        <li>state_adj->Vigilant</li>
+        <li>state_adj->Compiled</li>
+
+        <li>arch_prefix->Archivium</li>
+        <li>arch_prefix->Aurelia</li>
+        <li>arch_prefix->Solis</li>
+        <li>arch_prefix->Vektor</li>
+        <li>arch_prefix->Octavia</li>
+        <li>arch_prefix->Valen</li>
+        <li>arch_prefix->Severan</li>
+        <li>arch_prefix->Caelum</li>
+        <li>arch_prefix->Kestrel</li>
+        <li>arch_prefix->Meridian</li>
+
+        <li>synod_noun->Synod</li>
+        <li>synod_noun->Collective</li>
+        <li>synod_noun->Concordat</li>
+        <li>synod_noun->Praetorium</li>
+        <li>synod_noun->Assembly</li>
+        <li>synod_noun->Directorate</li>
+
+        <li>cohort_noun->Cohort</li>
+        <li>cohort_noun->Legion</li>
+        <li>cohort_noun->Lattice</li>
+        <li>cohort_noun->Maniple</li>
+        <li>cohort_noun->Phalanx</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>PP_NamerSettlementPersona</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=4)->[site_prefix] [site_noun]</li>
+        <li>r_name(p=3)->[site_noun] [numeral]</li>
+        <li>r_name(p=2)->[site_prefix] [numeral]</li>
+        <li>r_name(p=2)->[material_prefix] [site_noun]</li>
+
+        <li>site_prefix->Archivium</li>
+        <li>site_prefix->Aurelia</li>
+        <li>site_prefix->Ferrum</li>
+        <li>site_prefix->Cortex</li>
+        <li>site_prefix->Solis</li>
+        <li>site_prefix->Vektor</li>
+        <li>site_prefix->Octavia</li>
+        <li>site_prefix->Valen</li>
+        <li>site_prefix->Severan</li>
+        <li>site_prefix->Meridian</li>
+        <li>site_prefix->Calx</li>
+        <li>site_prefix->Tharsis</li>
+
+        <li>material_prefix->Sinter</li>
+        <li>material_prefix->Anvil</li>
+        <li>material_prefix->Crucible</li>
+        <li>material_prefix->Spindle</li>
+        <li>material_prefix->Conduit</li>
+        <li>material_prefix->Busbar</li>
+
+        <li>site_noun->Bastion</li>
+        <li>site_noun->Spire</li>
+        <li>site_noun->Gantry</li>
+        <li>site_noun->Vault</li>
+        <li>site_noun->Redoubt</li>
+        <li>site_noun->Relay</li>
+        <li>site_noun->Citadel</li>
+        <li>site_noun->Hold</li>
+        <li>site_noun->Foundry</li>
+        <li>site_noun->Pylon</li>
+
+        <li>numeral->I</li>
+        <li>numeral->II</li>
+        <li>numeral->III</li>
+        <li>numeral->IV</li>
+        <li>numeral->V</li>
+        <li>numeral->VI</li>
+        <li>numeral->VII</li>
+        <li>numeral->IX</li>
+        <li>numeral->XI</li>
+        <li>numeral->XII</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

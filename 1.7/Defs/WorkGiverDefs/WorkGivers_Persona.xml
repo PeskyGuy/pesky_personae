@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <WorkGiverDef>
+    <defName>PP_DoBillsChassisGantry</defName>
+    <label>fabricate persona components</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>70</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PP_ChassisGantry</li>
+    </fixedBillGiverDefs>
+    <verb>fabricate at</verb>
+    <gerund>fabricating at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_DoBillsAssemblyBay</defName>
+    <label>assemble personae</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>72</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PP_AssemblyBay</li>
+    </fixedBillGiverDefs>
+    <verb>assemble at</verb>
+    <gerund>assembling at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_DoBillsAutoGestator</defName>
+    <label>load personae auto-gestator</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>74</priorityInType>
+    <fixedBillGiverDefs>
+      <li>PP_PersonaAutoGestator</li>
+    </fixedBillGiverDefs>
+    <verb>load</verb>
+    <gerund>loading</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_RepairPersonaEmergency</defName>
+    <label>repair damaged persona frames urgently</label>
+    <giverClass>PeskyPersonae.Health.WorkGiver_RepairPersonaEmergency</giverClass>
+    <workType>Crafting</workType>
+    <emergency>true</emergency>
+    <priorityInType>125</priorityInType>
+    <verb>repair</verb>
+    <gerund>repairing</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_RepairPersona</defName>
+    <label>repair persona frames</label>
+    <giverClass>PeskyPersonae.Health.WorkGiver_RepairPersona</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>120</priorityInType>
+    <verb>repair</verb>
+    <gerund>repairing</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_CarryDormantPersonaToCharger</defName>
+    <label>carry dormant personae to charger</label>
+    <giverClass>PeskyPersonae.Needs.WorkGiver_CarryDormantPersonaToCharger</giverClass>
+    <workType>Hauling</workType>
+    <emergency>true</emergency>
+    <priorityInType>95</priorityInType>
+    <verb>carry to charger</verb>
+    <gerund>carrying to charger</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_MaintainCogitatorRack</defName>
+    <label>service cogitator racks</label>
+    <giverClass>PeskyPersonae.Archivium.WorkGiver_MaintainCogitatorRack</giverClass>
+    <workType>Smithing</workType>
+    <priorityInType>120</priorityInType>
+    <verb>service</verb>
+    <gerund>servicing</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_CarryToArchiviumUploadPod</defName>
+    <label>carry to archivium upload pod</label>
+    <giverClass>PeskyPersonae.Archivium.WorkGiver_CarryToArchiviumUploadPod</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>90</priorityInType>
+    <verb>carry</verb>
+    <gerund>carrying</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>true</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PP_CarryToNeuralSiphon</defName>
+    <label>carry to neural siphon</label>
+    <giverClass>PeskyPersonae.Archivium.WorkGiver_CarryToNeuralSiphon</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>90</priorityInType>
+    <verb>carry</verb>
+    <gerund>carrying</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+</Defs>

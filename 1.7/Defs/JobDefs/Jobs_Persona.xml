@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <JobDef>
+    <defName>PP_Standby</defName>
+    <driverClass>PeskyPersonae.Performance.JobDriver_PersonaStandby</driverClass>
+    <reportString>in low-power standby.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_RechargeAtPad</defName>
+    <driverClass>PeskyPersonae.Needs.JobDriver_RechargeAtPad</driverClass>
+    <reportString>recharging at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_UsePowerCell</defName>
+    <driverClass>PeskyPersonae.Needs.JobDriver_UsePowerCell</driverClass>
+    <reportString>recharging with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_CarryToCharger</defName>
+    <driverClass>PeskyPersonae.Needs.JobDriver_CarryPersonaToCharger</driverClass>
+    <reportString>carrying TargetA to TargetB.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_RepairPersona</defName>
+    <driverClass>PeskyPersonae.Health.JobDriver_RepairPersona</driverClass>
+    <reportString>repairing TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_RefitAtAssemblyBay</defName>
+    <driverClass>PeskyPersonae.Core.JobDriver_RefitPersonaFrame</driverClass>
+    <reportString>refitting frame at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_MaintainCogitatorRack</defName>
+    <driverClass>PeskyPersonae.Archivium.JobDriver_MaintainCogitatorRack</driverClass>
+    <reportString>servicing TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PP_AssimilateTelemetry</defName>
+    <driverClass>PeskyPersonae.Archivium.JobDriver_AssimilateTelemetry</driverClass>
+    <reportString>assimilating TargetB into TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+</Defs>

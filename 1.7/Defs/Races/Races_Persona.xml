@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Abstract="True" Name="PP_FrameBase" ParentName="Human">
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <statBases>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <Flammability>0</Flammability>
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance MayRequire="Ludeon.RimWorld.Biotech">1</ToxicEnvironmentResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+      <ComfyTemperatureMin>-80</ComfyTemperatureMin>
+      <ComfyTemperatureMax>180</ComfyTemperatureMax>
+    </statBases>
+    <tools Inherit="False">
+      <li>
+        <label>left actuator fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>1.9</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>12</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>right actuator fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.5</power>
+        <cooldownTime>1.9</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+        <surpriseAttack>
+          <extraMeleeDamages>
+            <li>
+              <def>Stun</def>
+              <amount>12</amount>
+            </li>
+          </extraMeleeDamages>
+        </surpriseAttack>
+      </li>
+      <li>
+        <label>chassis headbutt</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>7</power>
+        <cooldownTime>2.0</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+      <intelligence>Humanlike</intelligence>
+      <body>PP_PersonaBody</body>
+      <fleshType>PP_PersonaFlesh</fleshType>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <needsRest>false</needsRest>
+      <alwaysAwake>true</alwaysAwake>
+      <bleedRateFactor>0</bleedRateFactor>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <canBeVacuumBurnt>false</canBeVacuumBurnt>
+      <canBecomeShambler MayRequire="Ludeon.RimWorld.Anomaly">false</canBecomeShambler>
+      <hasMeat>false</hasMeat>
+      <foodType>None</foodType>
+      <lifeExpectancy>2500</lifeExpectancy>
+      <baseBodySize>1.0</baseBodySize>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>HumanlikeBaby</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>HumanlikeChild</def>
+          <minAge>0</minAge>
+        </li>
+        <li MayRequire="Ludeon.RimWorld.Biotech">
+          <def>HumanlikePreTeenager</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>HumanlikeTeenager</def>
+          <minAge>0</minAge>
+        </li>
+        <li>
+          <def>HumanlikeAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+      <lifeStageWorkSettings Inherit="False" />
+      <hediffGiverSets Inherit="False" />
+      <mechWeightClass MayRequire="Ludeon.RimWorld.Biotech">Medium</mechWeightClass>
+    </race>
+    <recipes Inherit="False" />
+    <comps>
+      <li Class="PeskyPersonae.Needs.CompProperties_PersonaFrame" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_FrameBase">
+    <defName>PP_Frame_T1_Sensus</defName>
+    <label>tiro frame</label>
+    <description>A stamped steel Tiro frame built for cheap colony labor. Its thin shell gives light armor and draws little battery power, though exposed buses leave it open to EMP blasts.\n\nIt accepts a Sensus logic disk.</description>
+    <statBases>
+      <MarketValue>1050</MarketValue>
+      <WorkSpeedGlobal>0.75</WorkSpeedGlobal>
+      <MoveSpeed>4.3</MoveSpeed>
+      <PsychicSensitivity>0.25</PsychicSensitivity>
+      <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.60</ArmorRating_Heat>
+    </statBases>
+    <race>
+      <thinkTreeMain>Humanlike</thinkTreeMain>
+      <thinkTreeConstant>HumanlikeConstant</thinkTreeConstant>
+      <renderTree>PP_SimplePersona</renderTree>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>0.80</baseHealthScale>
+    </race>
+    <butcherProducts Inherit="False">
+      <Steel>35</Steel>
+      <Plasteel>5</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </butcherProducts>
+    <modExtensions>
+      <li Class="PeskyPersonae.Core.PersonaTierExtension">
+        <tier>1</tier>
+        <disabledWorkTags>
+          <li>Caring</li>
+          <li>Social</li>
+          <li>Artistic</li>
+          <li>Intellectual</li>
+        </disabledWorkTags>
+        <maxSkillLevel>10</maxSkillLevel>
+        <baselineSkillLevel>4</baselineSkillLevel>
+        <learningFactor>0.35</learningFactor>
+        <moodMode>Disabled</moodMode>
+        <socialMode>None</socialMode>
+        <allowTraits>true</allowTraits>
+        <maxTraits>1</maxTraits>
+        <allowPassions>false</allowPassions>
+        <allowInspirations>false</allowInspirations>
+        <allowMechlink>false</allowMechlink>
+        <preserveCoreOnDeath>false</preserveCoreOnDeath>
+        <empStunMultiplier>1.25</empStunMultiplier>
+        <powerDrainMultiplier>0.85</powerDrainMultiplier>
+        <workScanBackoffTicks>150</workScanBackoffTicks>
+        <apparelScanCooldownTicks>2000</apparelScanCooldownTicks>
+        <skipWorldPawnRetention>true</skipWorldPawnRetention>
+        <useSimpleRenderNodes>true</useSimpleRenderNodes>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_FrameBase">
+    <defName>PP_Frame_T2_Imago</defName>
+    <label>optio frame</label>
+    <description>An alloy Optio frame with overlapping scale plates and grounded power lines. Stronger servos and thicker armor hold up well in workshops or skirmishes.\n\nIts socket accepts an Imago protocore or a Sensus disk.</description>
+    <statBases>
+      <MarketValue>1650</MarketValue>
+      <WorkSpeedGlobal>0.95</WorkSpeedGlobal>
+      <MoveSpeed>4.55</MoveSpeed>
+      <PsychicSensitivity>0.50</PsychicSensitivity>
+      <ArmorRating_Sharp>0.16</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.85</ArmorRating_Heat>
+    </statBases>
+    <race>
+      <thinkTreeMain>Humanlike</thinkTreeMain>
+      <thinkTreeConstant>HumanlikeConstant</thinkTreeConstant>
+      <renderTree>PP_HumanlikePersona</renderTree>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>0.95</baseHealthScale>
+    </race>
+    <butcherProducts Inherit="False">
+      <Steel>40</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </butcherProducts>
+    <modExtensions>
+      <li Class="PeskyPersonae.Core.PersonaTierExtension">
+        <tier>2</tier>
+        <disabledWorkTags>
+          <li>Artistic</li>
+        </disabledWorkTags>
+        <maxSkillLevel>15</maxSkillLevel>
+        <baselineSkillLevel>6</baselineSkillLevel>
+        <learningFactor>0.70</learningFactor>
+        <moodMode>Operational</moodMode>
+        <socialMode>HollowEcho</socialMode>
+        <allowTraits>true</allowTraits>
+        <maxTraits>2</maxTraits>
+        <allowPassions>true</allowPassions>
+        <allowInspirations>false</allowInspirations>
+        <allowMechlink>false</allowMechlink>
+        <preserveCoreOnDeath>true</preserveCoreOnDeath>
+        <empStunMultiplier>1.00</empStunMultiplier>
+        <powerDrainMultiplier>1.00</powerDrainMultiplier>
+        <workScanBackoffTicks>0</workScanBackoffTicks>
+        <apparelScanCooldownTicks>600</apparelScanCooldownTicks>
+        <skipWorldPawnRetention>false</skipWorldPawnRetention>
+        <useSimpleRenderNodes>false</useSimpleRenderNodes>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_FrameBase">
+    <defName>PP_Frame_T3_Animus</defName>
+    <label>centurio frame</label>
+    <description>A banded plasteel Centurio frame with fine hand actuators and braided EMP shielding. Heavy layered plating stops small-arms fire before it reaches internal servos.\n\nIts socket accepts an Animus subcore, an Imago protocore, or a Sensus disk.</description>
+    <statBases>
+      <MarketValue>2900</MarketValue>
+      <WorkSpeedGlobal>1.08</WorkSpeedGlobal>
+      <MoveSpeed>4.8</MoveSpeed>
+      <PsychicSensitivity>0.85</PsychicSensitivity>
+      <ArmorRating_Sharp>0.26</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.10</ArmorRating_Heat>
+    </statBases>
+    <race>
+      <thinkTreeMain>Humanlike</thinkTreeMain>
+      <thinkTreeConstant>HumanlikeConstant</thinkTreeConstant>
+      <renderTree>PP_HumanlikePersona</renderTree>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.10</baseHealthScale>
+    </race>
+    <butcherProducts Inherit="False">
+      <Steel>35</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </butcherProducts>
+    <modExtensions>
+      <li Class="PeskyPersonae.Core.PersonaTierExtension">
+        <tier>3</tier>
+        <disabledWorkTags>None</disabledWorkTags>
+        <maxSkillLevel>20</maxSkillLevel>
+        <baselineSkillLevel>8</baselineSkillLevel>
+        <learningFactor>1.00</learningFactor>
+        <moodMode>Synthetic</moodMode>
+        <socialMode>Full</socialMode>
+        <allowTraits>true</allowTraits>
+        <maxTraits>3</maxTraits>
+        <allowPassions>true</allowPassions>
+        <allowInspirations>false</allowInspirations>
+        <allowMechlink>false</allowMechlink>
+        <preserveCoreOnDeath>true</preserveCoreOnDeath>
+        <empStunMultiplier>0.65</empStunMultiplier>
+        <powerDrainMultiplier>1.20</powerDrainMultiplier>
+        <workScanBackoffTicks>0</workScanBackoffTicks>
+        <apparelScanCooldownTicks>600</apparelScanCooldownTicks>
+        <skipWorldPawnRetention>false</skipWorldPawnRetention>
+        <useSimpleRenderNodes>false</useSimpleRenderNodes>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PP_FrameBase">
+    <defName>PP_Frame_T4_Persona</defName>
+    <label>legatus frame</label>
+    <description>A sculpted plasteel-and-gold Legatus cuirass lined with superconducting Faraday mesh. It has heavy armor, fast actuators, and a high-bandwidth cranial bus.\n\nIt accepts any Persona core. When fitted with an AI persona core, it can also take a mechlink.</description>
+    <statBases>
+      <MarketValue>6300</MarketValue>
+      <WorkSpeedGlobal>1.18</WorkSpeedGlobal>
+      <MoveSpeed>5.0</MoveSpeed>
+      <PsychicSensitivity>1.10</PsychicSensitivity>
+      <ArmorRating_Sharp>0.36</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.26</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.35</ArmorRating_Heat>
+    </statBases>
+    <race>
+      <thinkTreeMain>Humanlike</thinkTreeMain>
+      <thinkTreeConstant>HumanlikeConstant</thinkTreeConstant>
+      <renderTree>PP_HumanlikePersona</renderTree>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.25</baseHealthScale>
+    </race>
+    <butcherProducts Inherit="False">
+      <Plasteel>55</Plasteel>
+      <Gold>20</Gold>
+      <ComponentSpacer>2</ComponentSpacer>
+    </butcherProducts>
+    <modExtensions>
+      <li Class="PeskyPersonae.Core.PersonaTierExtension">
+        <tier>4</tier>
+        <disabledWorkTags>None</disabledWorkTags>
+        <maxSkillLevel>20</maxSkillLevel>
+        <baselineSkillLevel>10</baselineSkillLevel>
+        <learningFactor>1.20</learningFactor>
+        <moodMode>Full</moodMode>
+        <socialMode>Full</socialMode>
+        <allowTraits>true</allowTraits>
+        <maxTraits>4</maxTraits>
+        <allowPassions>true</allowPassions>
+        <allowInspirations>true</allowInspirations>
+        <allowMechlink>true</allowMechlink>
+        <preserveCoreOnDeath>true</preserveCoreOnDeath>
+        <empStunMultiplier>0.35</empStunMultiplier>
+        <powerDrainMultiplier>1.40</powerDrainMultiplier>
+        <workScanBackoffTicks>0</workScanBackoffTicks>
+        <apparelScanCooldownTicks>600</apparelScanCooldownTicks>
+        <skipWorldPawnRetention>false</skipWorldPawnRetention>
+        <useSimpleRenderNodes>false</useSimpleRenderNodes>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

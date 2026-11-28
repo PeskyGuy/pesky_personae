@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThinkTreeDef>
+    <defName>PP_ThinkTree_HumanlikePersonaUrgent</defName>
+    <insertTag>Humanlike_PostDuty</insertTag>
+    <insertPriority>50</insertPriority>
+    <thinkRoot Class="ThinkNode_ConditionalColonist">
+      <subNodes>
+        <li Class="PeskyPersonae.Needs.JobGiver_RechargePersonaPower">
+          <urgentOnly>true</urgentOnly>
+        </li>
+        <li Class="PeskyPersonae.Health.JobGiver_PersonaSelfRepair">
+          <urgentOnly>true</urgentOnly>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>PP_ThinkTree_HumanlikeRecharge</defName>
+    <insertTag>Humanlike_PreMain</insertTag>
+    <insertPriority>50</insertPriority>
+    <thinkRoot Class="ThinkNode_ConditionalColonist">
+      <subNodes>
+        <li Class="PeskyPersonae.Needs.JobGiver_RechargePersonaPower" />
+        <li Class="PeskyPersonae.Health.JobGiver_PersonaSelfRepair" />
+        <li Class="PeskyPersonae.Performance.JobGiver_PersonaManualStandby" />
+        <li Class="PeskyPersonae.Needs.JobGiver_PackPowerCell" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>PP_ThinkTree_HumanlikeStandby</defName>
+    <insertTag>Humanlike_PostMain</insertTag>
+    <insertPriority>50</insertPriority>
+    <thinkRoot Class="ThinkNode_ConditionalColonist">
+      <subNodes>
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="PeskyPersonae.Performance.JobGiver_PersonaStandby" />
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>

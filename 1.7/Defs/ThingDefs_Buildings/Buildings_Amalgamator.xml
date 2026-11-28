@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_Amalgamator</defName>
+    <label>amalgamator</label>
+    <description>A permanent terraforming spire that draws sub-crust heat to supply 1800 W of power. Over 26 days it converts natural ground within a 32.9-tile radius into sterile mechanoid substrate. Tune the spire to synthesize steel, plasteel, uranium, gold, or silver as the ring spreads.\n\nThe process pushes up substrate chunks across the dead crust and creates no toxic wastepacks. EMP blasts temporarily shut the reactor down, and the foundation cannot be uninstalled. Once all usable ground in range is converted, the reactor keeps generating 1800 W while switched on.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <blockLight>false</blockLight>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>1</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(5, 5)</size>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <minifiedDef />
+    <thingCategories Inherit="false" />
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2435</uiOrder>
+    <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Production/Amalgamator/Amalgamator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(6, 9)</drawSize>
+      <drawOffset>(0, 1.8, 1.85)</drawOffset>
+      <shadowData>
+        <volume>(4.4, 2.2, 4.4)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Buildings/Production/Amalgamator/Amalgamator</uiIconPath>
+    <uiIconScale>0.85</uiIconScale>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <WorkToBuild>24000</WorkToBuild>
+      <Flammability>0.1</Flammability>
+      <Beauty>-40</Beauty>
+    </statBases>
+    <costList>
+      <Steel>1200</Steel>
+      <Plasteel>240</Plasteel>
+      <Uranium>80</Uranium>
+      <ComponentIndustrial>24</ComponentIndustrial>
+      <ComponentSpacer>12</ComponentSpacer>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Amalgamation</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-1800</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Stunnable">
+        <useLargeEMPEffecter>true</useLargeEMPEffecter>
+        <affectedDamageDefs>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>13</glowRadius>
+        <glowColor>(255, 145, 90, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>24</heatPerSecond>
+        <heatPushMaxTemperature>65</heatPushMaxTemperature>
+      </li>
+      <li Class="PeskyPersonae.Production.CompProperties_Amalgamator">
+        <radius>32.9</radius>
+        <daysToRadius>26</daysToRadius>
+        <substrateTerrainDef>PP_MechanoidSubstrate</substrateTerrainDef>
+        <wasteChunkDef>PP_Chunk_MechanoidSubstrate</wasteChunkDef>
+        <cellsPerWasteChunk>10</cellsPerWasteChunk>
+        <wastepacksPerBatch>0</wastepacksPerBatch>
+        <exhaustedReactorWastepackIntervalTicks>0</exhaustedReactorWastepackIntervalTicks>
+        <targets>
+          <li>
+            <thingDef>Steel</thingDef>
+            <yieldCount>35</yieldCount>
+            <cellsRequired>10</cellsRequired>
+          </li>
+          <li>
+            <thingDef>Plasteel</thingDef>
+            <yieldCount>12</yieldCount>
+            <cellsRequired>14</cellsRequired>
+          </li>
+          <li>
+            <thingDef>Uranium</thingDef>
+            <yieldCount>10</yieldCount>
+            <cellsRequired>14</cellsRequired>
+          </li>
+          <li>
+            <thingDef>Gold</thingDef>
+            <yieldCount>8</yieldCount>
+            <cellsRequired>18</cellsRequired>
+          </li>
+          <li>
+            <thingDef>Silver</thingDef>
+            <yieldCount>65</yieldCount>
+            <cellsRequired>12</cellsRequired>
+          </li>
+        </targets>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PeskyPersonae.Production.PlaceWorker_ShowAmalgamatorRadius</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Name="PP_PersonaGovernorItemBase" ParentName="BodyPartBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <thingCategories>
+      <li>BodyPartsProsthetic</li>
+    </thingCategories>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.78</drawSize>
+    </graphicData>
+    <tradeTags>
+      <li>TechHediff</li>
+    </tradeTags>
+    <techHediffsTags>
+      <li>Simple</li>
+    </techHediffsTags>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>0.2</Mass>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <unfinishedThingDef>UnfinishedHealthItemProsthetic</unfinishedThingDef>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+      <recipeUsers>
+        <li>PP_ChassisGantry</li>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <displayPriority>345</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef Name="PP_SurgeryInstallGovernorBase" Abstract="True">
+    <workerClass>PeskyPersonae.Health.Recipe_InstallBehavioralGovernor</workerClass>
+    <workAmount>1400</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Repair</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <anesthetize>false</anesthetize>
+    <surgeryOutcomeEffect IsNull="True" />
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_Frame_T1_Sensus</li>
+      <li>PP_Frame_T2_Imago</li>
+      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T4_Persona</li>
+    </recipeUsers>
+    <appliedOnFixedBodyParts>
+      <li>Brain</li>
+    </appliedOnFixedBodyParts>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaSurgeryExtension" />
+    </modExtensions>
+  </RecipeDef>
+
+  <HediffDef Name="PP_GovernorHediffBase" ParentName="ImplantHediffBase" Abstract="True">
+    <defaultLabelColor>(0.58, 0.86, 0.96)</defaultLabelColor>
+    <tags>
+      <li>PersonaBehavioralGovernor</li>
+    </tags>
+  </HediffDef>
+
+  <!-- 1. Logistical Strider Governor -->
+  <HediffDef ParentName="PP_GovernorHediffBase">
+    <defName>PP_Governor_Logistical</defName>
+    <label>logistical strider governor</label>
+    <labelNoun>a logistical strider governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for hauling speed, carry weight, and battery efficiency. Only one behavioral governor can occupy the neural core matrix; installing another ejects this chip intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Logistical</ThingDef>
+      <GeneDef>PP_Gene_Gov_Logistical</GeneDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Governor_Logistical</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_BehavioralGovernor">
+        <moduleGeneDef>PP_Gene_Gov_Logistical</moduleGeneDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaGovernorItemBase">
+    <defName>PP_Governor_Logistical</defName>
+    <label>logistical strider governor</label>
+    <description>A hot-swappable behavioral governor chip for Persona frames. Boosts movement speed, carry capacity, and battery efficiency while reducing learning speed and combat accuracy. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_Governor_Logistical</RecipeDef>
+      <GeneDef>PP_Gene_Gov_Logistical</GeneDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>UI/Icons/Genes/Gene_Gov_Logistical</texPath>
+    </graphicData>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
+    <defName>PP_Install_Governor_Logistical</defName>
+    <label>install logistical strider governor</label>
+    <description>Slot a logistical strider governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Logistical</ThingDef>
+      <GeneDef>PP_Gene_Gov_Logistical</GeneDef>
+    </descriptionHyperlinks>
+    <jobString>Installing logistical strider governor.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Governor_Logistical</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Governor_Logistical</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <addsHediff>PP_Governor_Logistical</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_Governor_Logistical</defName>
+    <label>remove logistical strider governor</label>
+    <description>Remove a logistical strider governor from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Logistical</ThingDef>
+      <HediffDef>PP_Governor_Logistical</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing logistical strider governor.</jobString>
+    <removesHediff>PP_Governor_Logistical</removesHediff>
+  </RecipeDef>
+
+  <!-- 2. Artisan Precision Governor -->
+  <HediffDef ParentName="PP_GovernorHediffBase">
+    <defName>PP_Governor_Artisan</defName>
+    <label>artisan precision governor</label>
+    <labelNoun>an artisan precision governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for workshop labor, manipulation, and skill retention. Installing another behavioral governor ejects this chip intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Artisan</ThingDef>
+      <GeneDef>PP_Gene_Gov_Artisan</GeneDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Governor_Artisan</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_BehavioralGovernor">
+        <moduleGeneDef>PP_Gene_Gov_Artisan</moduleGeneDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaGovernorItemBase">
+    <defName>PP_Governor_Artisan</defName>
+    <label>artisan precision governor</label>
+    <description>A hot-swappable behavioral governor chip for Persona frames. Increases global work speed, manipulation, and skill learning while slowing movement speed and weapon aim. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_Governor_Artisan</RecipeDef>
+      <GeneDef>PP_Gene_Gov_Artisan</GeneDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>UI/Icons/Genes/Gene_Gov_Artisan</texPath>
+    </graphicData>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
+    <defName>PP_Install_Governor_Artisan</defName>
+    <label>install artisan precision governor</label>
+    <description>Slot an artisan precision governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Artisan</ThingDef>
+      <GeneDef>PP_Gene_Gov_Artisan</GeneDef>
+    </descriptionHyperlinks>
+    <jobString>Installing artisan precision governor.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Governor_Artisan</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Governor_Artisan</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <addsHediff>PP_Governor_Artisan</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_Governor_Artisan</defName>
+    <label>remove artisan precision governor</label>
+    <description>Remove an artisan precision governor from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Artisan</ThingDef>
+      <HediffDef>PP_Governor_Artisan</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing artisan precision governor.</jobString>
+    <removesHediff>PP_Governor_Artisan</removesHediff>
+  </RecipeDef>
+
+  <!-- 3. Vanguard Combat Governor -->
+  <HediffDef ParentName="PP_GovernorHediffBase">
+    <defName>PP_Governor_Vanguard</defName>
+    <label>vanguard combat governor</label>
+    <labelNoun>a vanguard combat governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for weapon tracking, melee reflexes, and stagger recovery. Installing another behavioral governor ejects this chip intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Vanguard</ThingDef>
+      <GeneDef>PP_Gene_Gov_Vanguard</GeneDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Governor_Vanguard</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_BehavioralGovernor">
+        <moduleGeneDef>PP_Gene_Gov_Vanguard</moduleGeneDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaGovernorItemBase">
+    <defName>PP_Governor_Vanguard</defName>
+    <label>vanguard combat governor</label>
+    <description>A hot-swappable Spacer combat governor chip for Persona frames. Sharpens aim time, shooting and melee accuracy, and stagger recovery while slowing routine colony labor and increasing battery draw. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_Governor_Vanguard</RecipeDef>
+      <GeneDef>PP_Gene_Gov_Vanguard</GeneDef>
+    </descriptionHyperlinks>
+    <techLevel>Spacer</techLevel>
+    <tradeTags>
+      <li>Bionic</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>UI/Icons/Genes/Gene_Gov_Vanguard</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Augments</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
+    <defName>PP_Install_Governor_Vanguard</defName>
+    <label>install vanguard combat governor</label>
+    <description>Slot a vanguard combat governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Vanguard</ThingDef>
+      <GeneDef>PP_Gene_Gov_Vanguard</GeneDef>
+    </descriptionHyperlinks>
+    <jobString>Installing vanguard combat governor.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Governor_Vanguard</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Governor_Vanguard</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <addsHediff>PP_Governor_Vanguard</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_Governor_Vanguard</defName>
+    <label>remove vanguard combat governor</label>
+    <description>Remove a vanguard combat governor from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Vanguard</ThingDef>
+      <HediffDef>PP_Governor_Vanguard</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing vanguard combat governor.</jobString>
+    <removesHediff>PP_Governor_Vanguard</removesHediff>
+  </RecipeDef>
+
+  <!-- 4. Bastion Aegis Governor -->
+  <HediffDef ParentName="PP_GovernorHediffBase">
+    <defName>PP_Governor_Bastion</defName>
+    <label>bastion aegis governor</label>
+    <labelNoun>a bastion aegis governor</labelNoun>
+    <description>An installed behavioral governor chip that braces actuator stances and halves incoming EMP damage. Installing another behavioral governor ejects this chip intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Bastion</ThingDef>
+      <GeneDef>PP_Gene_Gov_Bastion</GeneDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Governor_Bastion</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <damageFactors>
+          <EMP>0.50</EMP>
+        </damageFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_BehavioralGovernor">
+        <moduleGeneDef>PP_Gene_Gov_Bastion</moduleGeneDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaGovernorItemBase">
+    <defName>PP_Governor_Bastion</defName>
+    <label>bastion aegis governor</label>
+    <description>A hot-swappable Spacer defensive governor chip for Persona frames. Adds sharp and blunt armor and cuts incoming EMP damage in half at the cost of slower movement and work speed. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_Governor_Bastion</RecipeDef>
+      <GeneDef>PP_Gene_Gov_Bastion</GeneDef>
+    </descriptionHyperlinks>
+    <techLevel>Spacer</techLevel>
+    <tradeTags>
+      <li>Bionic</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>UI/Icons/Genes/Gene_Gov_Bastion</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Augments</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
+    <defName>PP_Install_Governor_Bastion</defName>
+    <label>install bastion aegis governor</label>
+    <description>Slot a bastion aegis governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Bastion</ThingDef>
+      <GeneDef>PP_Gene_Gov_Bastion</GeneDef>
+    </descriptionHyperlinks>
+    <jobString>Installing bastion aegis governor.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Governor_Bastion</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Governor_Bastion</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <addsHediff>PP_Governor_Bastion</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_Governor_Bastion</defName>
+    <label>remove bastion aegis governor</label>
+    <description>Remove a bastion aegis governor from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Governor_Bastion</ThingDef>
+      <HediffDef>PP_Governor_Bastion</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing bastion aegis governor.</jobString>
+    <removesHediff>PP_Governor_Bastion</removesHediff>
+  </RecipeDef>
+
+</Defs>

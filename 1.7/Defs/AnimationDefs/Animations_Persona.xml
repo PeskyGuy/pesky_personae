@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <AnimationDef>
+    <defName>PP_Anim_ChassisGantryPrint</defName>
+    <durationTicks>600</durationTicks>
+    <loopMode>Loop</loopMode>
+    <startOnRandomTick>true</startOnRandomTick>
+    <keyframeParts>
+      <li>
+        <key>Root</key>
+        <value>
+          <workerType>AnimationWorker_Keyframes</workerType>
+          <rotationMode>None</rotationMode>
+          <keyframes>
+            <li>
+              <tick>0</tick>
+              <offset>(0.50, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>36</tick>
+              <offset>(0.14, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>40</tick>
+              <offset>(0.19, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>44</tick>
+              <offset>(0.11, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>48</tick>
+              <offset>(0.20, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>52</tick>
+              <offset>(0.13, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>56</tick>
+              <offset>(0.21, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>61</tick>
+              <offset>(0.17, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>69</tick>
+              <offset>(0.17, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>124</tick>
+              <offset>(0.84, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>128</tick>
+              <offset>(0.79, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>132</tick>
+              <offset>(0.89, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>136</tick>
+              <offset>(0.80, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>140</tick>
+              <offset>(0.87, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>145</tick>
+              <offset>(0.82, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>205</tick>
+              <offset>(0.42, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>209</tick>
+              <offset>(0.47, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>213</tick>
+              <offset>(0.39, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>217</tick>
+              <offset>(0.46, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>222</tick>
+              <offset>(0.41, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>280</tick>
+              <offset>(0.91, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>290</tick>
+              <offset>(0.91, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>350</tick>
+              <offset>(0.24, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>354</tick>
+              <offset>(0.30, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>358</tick>
+              <offset>(0.21, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>362</tick>
+              <offset>(0.31, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>366</tick>
+              <offset>(0.22, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>370</tick>
+              <offset>(0.29, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>375</tick>
+              <offset>(0.25, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>435</tick>
+              <offset>(0.68, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>439</tick>
+              <offset>(0.63, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>443</tick>
+              <offset>(0.73, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>447</tick>
+              <offset>(0.64, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>451</tick>
+              <offset>(0.71, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>456</tick>
+              <offset>(0.67, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>515</tick>
+              <offset>(0.09, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>520</tick>
+              <offset>(0.14, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>525</tick>
+              <offset>(0.10, 0, 0)</offset>
+            </li>
+            <li>
+              <tick>600</tick>
+              <offset>(0.50, 0, 0)</offset>
+            </li>
+          </keyframes>
+        </value>
+      </li>
+    </keyframeParts>
+  </AnimationDef>
+
+</Defs>

@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <RecipeDef Abstract="True" Name="PP_GantryRecipeBase">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <recipeUsers>
+      <li>PP_ChassisGantry</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Chassis_T1</defName>
+    <label>fabricate tiro chassis kit</label>
+    <description>Stamp and pack one Tiro chassis kit.</description>
+    <jobString>Fabricating tiro chassis kit.</jobString>
+    <workAmount>6500</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>110</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Chassis_T1_Sensus>1</PP_Chassis_T1_Sensus>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>1</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Chassis_T1_Batch</defName>
+    <label>fabricate tiro chassis kit x3</label>
+    <description>Stamp and pack three Tiro chassis kits at once.</description>
+    <jobString>Batch-fabricating tiro chassis kits.</jobString>
+    <workAmount>18000</workAmount>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>315</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>55</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>11</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Chassis_T1_Sensus>3</PP_Chassis_T1_Sensus>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>3</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Chassis_T2</defName>
+    <label>fabricate optio chassis kit</label>
+    <description>Build one scale-plated alloy Optio chassis kit.</description>
+    <jobString>Fabricating optio chassis kit.</jobString>
+    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <workAmount>9000</workAmount>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>45</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>6</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Chassis_T2_Imago>1</PP_Chassis_T2_Imago>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>2</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Chassis_T3</defName>
+    <label>fabricate centurio chassis kit</label>
+    <description>Build one banded plasteel Centurio chassis kit with braided EMP shielding.</description>
+    <jobString>Fabricating centurio chassis kit.</jobString>
+    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <workAmount>13000</workAmount>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>70</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>5</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Chassis_T3_Animus>1</PP_Chassis_T3_Animus>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>3</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Chassis_T4</defName>
+    <label>fabricate legatus chassis kit</label>
+    <description>Build one sculpted plasteel-and-gold Legatus chassis kit lined with Faraday plating and a mechlink bus.</description>
+    <jobString>Fabricating legatus chassis kit.</jobString>
+    <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
+    <workAmount>18000</workAmount>
+    <skillRequirements>
+      <Crafting>10</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>110</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Gold</li></thingDefs></filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Gold</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Chassis_T4_Persona>1</PP_Chassis_T4_Persona>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>4</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Core_T1</defName>
+    <label>compile sensus disk</label>
+    <description>Compile one Sensus solid-state logic disk.</description>
+    <jobString>Compiling sensus disk.</jobString>
+    <workAmount>5500</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+      <Intellectual>4</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Core_T1_Sensus>1</PP_Core_T1_Sensus>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>1</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Core_T1_Batch</defName>
+    <label>compile sensus disk x3</label>
+    <description>Compile three Sensus solid-state logic disks at once.</description>
+    <jobString>Batch-compiling sensus disks.</jobString>
+    <workAmount>15500</workAmount>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+      <Intellectual>5</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>170</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>70</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>11</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Core_T1_Sensus>3</PP_Core_T1_Sensus>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>3</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Core_T2</defName>
+    <label>compile imago protocore</label>
+    <description>Compile one spherical Imago protocore.</description>
+    <jobString>Compiling imago protocore.</jobString>
+    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <workAmount>9000</workAmount>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+      <Intellectual>6</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Gold</li></thingDefs></filter>
+        <count>12</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Neutroamine</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Gold</li>
+        <li>ComponentIndustrial</li>
+        <li>ComponentSpacer</li>
+        <li>Neutroamine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Core_T2_Imago>1</PP_Core_T2_Imago>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>2</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_Core_T3</defName>
+    <label>compile animus subcore</label>
+    <description>Compile one Animus cognitive subcore.</description>
+    <jobString>Compiling animus subcore.</jobString>
+    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <workAmount>15000</workAmount>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>45</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Gold</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Neutroamine</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Gold</li>
+        <li>ComponentSpacer</li>
+        <li>Neutroamine</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_Core_T3_Animus>1</PP_Core_T3_Animus>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>3</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_RepairKit</defName>
+    <label>make frame repair kit</label>
+    <description>Assemble one mechanical frame repair kit for patching Persona hull wounds.</description>
+    <jobString>Making frame repair kit.</jobString>
+    <workAmount>1200</workAmount>
+    <skillRequirements>
+      <Crafting>3</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_RepairKit>1</PP_RepairKit>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_RepairKit_Substrate</defName>
+    <label>make frame repair kit x2 (substrate)</label>
+    <description>Pack sintered mechanoid substrate blocks with steel welding rods and an industrial component to assemble two frame repair kits.</description>
+    <jobString>Making frame repair kits from substrate.</jobString>
+    <researchPrerequisite>PP_Research_Amalgamation</researchPrerequisite>
+    <workAmount>2000</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>PP_ChassisGantry</li>
+      <li>TableMachining</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Blocks_MechanoidSubstrate</li></thingDefs></filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Blocks_MechanoidSubstrate</li>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_RepairKit>2</PP_RepairKit>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_RepairKit_Batch</defName>
+    <label>make frame repair kit x4</label>
+    <description>Batch-assemble four mechanical frame repair kits.</description>
+    <jobString>Making frame repair kits.</jobString>
+    <workAmount>4200</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>90</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_RepairKit>4</PP_RepairKit>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_PowerCell</defName>
+    <label>make portable power cell</label>
+    <description>Charge and seal one single-use emergency power cell (+50% Persona charge).</description>
+    <jobString>Making portable power cell.</jobString>
+    <workAmount>1000</workAmount>
+    <skillRequirements>
+      <Crafting>3</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Chemfuel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_PowerCell>1</PP_PowerCell>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>1</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_GantryRecipeBase">
+    <defName>PP_Make_PowerCell_Batch</defName>
+    <label>make portable power cell x4</label>
+    <description>Batch-produce four single-use emergency portable power cells.</description>
+    <jobString>Making portable power cells.</jobString>
+    <workAmount>3600</workAmount>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>55</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+        <count>55</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Chemfuel</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <PP_PowerCell>4</PP_PowerCell>
+    </products>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaWasteExtension">
+        <wastepacksProduced>2</wastepacksProduced>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>
