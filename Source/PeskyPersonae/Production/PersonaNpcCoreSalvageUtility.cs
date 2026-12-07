@@ -7,6 +7,16 @@ using Verse;
 
 namespace PeskyPersonae.Production
 {
+    public class PersonaCoreSalvageExtension : DefModExtension
+    {
+        public float liveSurgeryMultiplier = PersonaNpcCoreSalvageUtility.LiveSurgeryMultiplier;
+        public float unresearchedBreakthroughFactor = PersonaNpcCoreSalvageUtility.UnresearchedBreakthroughFactor;
+        public float maxEffectiveChance = PersonaNpcCoreSalvageUtility.MaxEffectiveSalvageChance;
+        public float minCraftingSkillFactor = 0.75f;
+        public float maxCraftingSkillFactor = 1.35f;
+        public int fallbackWorkerCraftingLevel = 8;
+    }
+
     public static class PersonaNpcCoreSalvageUtility
     {
         public const float BaseCorpseSalvageChanceT2 = 0.15f;
@@ -15,6 +25,14 @@ namespace PeskyPersonae.Production
         public const float LiveSurgeryMultiplier = 2.0f;
         public const float UnresearchedBreakthroughFactor = 0.45f;
         public const float MaxEffectiveSalvageChance = 0.65f;
+
+        private static readonly PersonaCoreSalvageExtension FallbackSalvageConfig = new PersonaCoreSalvageExtension();
+
+        public static PersonaCoreSalvageExtension GetConfig(RecipeDef salvageRecipe = null)
+        {
+            RecipeDef resolved = salvageRecipe ?? DefDatabase<RecipeDef>.GetNamedSilentFail("PP_Salvage_Persona");
+            return resolved?.GetModExtension<PersonaCoreSalvageExtension>() ?? FallbackSalvageConfig;
+        }
 
         public static bool IsForeignNpcCore(Pawn pawn, CompPersonaFrame comp = null)
         {
@@ -40,6 +58,13 @@ namespace PeskyPersonae.Production
 
         public static float GetBaseCorpseSalvageChance(int coreTier)
         {
+            ThingDef raceDef = PersonaUtility.GetFrameRaceForTier(coreTier);
+            PersonaTierExtension ext = raceDef?.GetModExtension<PersonaTierExtension>();
+            if (ext != null && ext.baseCorpseCoreSalvageChance > 0f)
+            {
+                return ext.baseCorpseCoreSalvageChance;
+            }
+
             switch (coreTier)
             {
                 case 2:
@@ -55,8 +80,9 @@ namespace PeskyPersonae.Production
 
         public static float ComputeCraftingSkillFactor(int craftingLevel)
         {
+            PersonaCoreSalvageExtension cfg = GetConfig();
             float t = Mathf.Clamp01(craftingLevel / 20f);
-            return Mathf.Lerp(0.75f, 1.35f, t);
+            return Mathf.Lerp(cfg.minCraftingSkillFactor, cfg.maxCraftingSkillFactor, t);
         }
 
         public static bool IsTierCoreResearchUnlocked(int coreTier)
@@ -69,9 +95,9 @@ namespace PeskyPersonae.Production
             switch (coreTier)
             {
                 case 2:
-                    return PersonaDefOf.PP_Research_Imago == null || PersonaDefOf.PP_Research_Imago.IsFinished;
+                    return PersonaDefOf.PP_Research_Emulator == null || PersonaDefOf.PP_Research_Emulator.IsFinished;
                 case 3:
-                    return PersonaDefOf.PP_Research_Animus == null || PersonaDefOf.PP_Research_Animus.IsFinished;
+                    return PersonaDefOf.PP_Research_Subpersona == null || PersonaDefOf.PP_Research_Subpersona.IsFinished;
                 case 4:
                     return PersonaDefOf.PP_Research_Persona == null || PersonaDefOf.PP_Research_Persona.IsFinished;
                 default:
@@ -97,22 +123,44 @@ namespace PeskyPersonae.Production
                 return 0f;
             }
 
-            float mult = isLiveSurgery ? LiveSurgeryMultiplier : 1f;
-            float researchFactor = researchUnlocked ? 1f : UnresearchedBreakthroughFactor;
+            PersonaCoreSalvageExtension cfg = GetConfig();
+            float mult = isLiveSurgery ? cfg.liveSurgeryMultiplier : 1f;
+            float researchFactor = researchUnlocked ? 1f : cfg.unresearchedBreakthroughFactor;
             float skillFactor = ComputeCraftingSkillFactor(craftingLevel);
             float chance = baseChance * mult * researchFactor * skillFactor * settingsMultiplier;
-            return Mathf.Clamp(chance, 0f, MaxEffectiveSalvageChance);
+            return Mathf.Clamp(chance, 0f, cfg.maxEffectiveChance);
         }
 
         public static int GetWorkerCraftingLevel(Pawn worker)
         {
             SkillRecord rec = worker?.skills?.GetSkill(SkillDefOf.Crafting);
-            return rec != null && !rec.TotallyDisabled ? rec.Level : 8;
+            return rec != null && !rec.TotallyDisabled ? rec.Level : GetConfig().fallbackWorkerCraftingLevel;
         }
 
         public static List<ThingDefCountClass> GetBurnedCoreSalvageForTier(int coreTier, float? telemetryRollOverride = null)
         {
             var list = new List<ThingDefCountClass>();
+            ThingDef raceDef = PersonaUtility.GetFrameRaceForTier(coreTier);
+            PersonaTierExtension ext = raceDef?.GetModExtension<PersonaTierExtension>();
+            if (ext?.burnedCoreSalvageProducts != null && ext.burnedCoreSalvageProducts.Count > 0)
+            {
+                for (int i = 0; i < ext.burnedCoreSalvageProducts.Count; i++)
+                {
+                    ThingDefCountClass entry = ext.burnedCoreSalvageProducts[i];
+                    if (entry?.thingDef != null && entry.count > 0)
+                    {
+                        list.Add(new ThingDefCountClass(entry.thingDef, entry.count));
+                    }
+                }
+
+                if (coreTier >= 2 && ext.burnedCoreTelemetryChance > 0f)
+                {
+                    TryAppendTelemetryDrop(list, telemetryTier: coreTier - 1, chance: ext.burnedCoreTelemetryChance, telemetryRollOverride);
+                }
+
+                return list;
+            }
+
             switch (coreTier)
             {
                 case 2:

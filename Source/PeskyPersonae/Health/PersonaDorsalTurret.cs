@@ -14,6 +14,8 @@ namespace PeskyPersonae.Health
         public float angleOffset;
         public bool autoAttack = true;
         public float powerDrainPerBurst = 0.002f;
+        public int activeScanIntervalTicks = HediffComp_PersonaTurret.ActiveScanIntervalTicks;
+        public int peacetimeScanIntervalTicks = HediffComp_PersonaTurret.PeacetimeFallbackScanIntervalTicks;
 
         public HediffCompProperties_PersonaTurret()
         {
@@ -289,7 +291,9 @@ namespace PeskyPersonae.Health
                 && gun != null
                 && AttackVerb?.state != VerbState.Bursting)
             {
-                if (!Props.autoAttack || Pawn == null || !Pawn.IsHashIntervalTick(ActiveScanIntervalTicks))
+                int activeTicks = Props.activeScanIntervalTicks > 0 ? Props.activeScanIntervalTicks : ActiveScanIntervalTicks;
+                int peaceTicks = Props.peacetimeScanIntervalTicks > 0 ? Props.peacetimeScanIntervalTicks : PeacetimeFallbackScanIntervalTicks;
+                if (!Props.autoAttack || Pawn == null || !Pawn.IsHashIntervalTick(activeTicks))
                 {
                     return;
                 }
@@ -297,7 +301,7 @@ namespace PeskyPersonae.Health
                 if (Pawn.Faction == Faction.OfPlayer)
                 {
                     bool hasThreat = MapHasActiveThreatCached(Pawn.Map);
-                    if (!ShouldScanForAutoTarget(hasThreat, Pawn.Drafted, onActiveInterval: true, Pawn.IsHashIntervalTick(PeacetimeFallbackScanIntervalTicks)))
+                    if (!ShouldScanForAutoTarget(hasThreat, Pawn.Drafted, onActiveInterval: true, Pawn.IsHashIntervalTick(peaceTicks)))
                     {
                         return;
                     }

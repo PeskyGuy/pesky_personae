@@ -133,15 +133,15 @@ namespace PeskyPersonae.Core
             switch (defName)
             {
                 case "PP_Gene_Core_T1":
-                case "PP_Core_T1_Sensus":
+                case "PP_Core_T1_Classifier":
                     tier = 1;
                     return true;
                 case "PP_Gene_Core_T2":
-                case "PP_Core_T2_Imago":
+                case "PP_Core_T2_Emulator":
                     tier = 2;
                     return true;
                 case "PP_Gene_Core_T3":
-                case "PP_Core_T3_Animus":
+                case "PP_Core_T3_Subpersona":
                     tier = 3;
                     return true;
                 case "PP_Gene_Core_T4":
@@ -376,11 +376,11 @@ namespace PeskyPersonae.Core
             switch (tier)
             {
                 case 1:
-                    return PersonaDefOf.PP_Frame_T1_Sensus ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T1_Sensus");
+                    return PersonaDefOf.PP_Frame_T1_Classifier ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T1_Classifier");
                 case 2:
-                    return PersonaDefOf.PP_Frame_T2_Imago ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T2_Imago");
+                    return PersonaDefOf.PP_Frame_T2_Emulator ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T2_Emulator");
                 case 3:
-                    return PersonaDefOf.PP_Frame_T3_Animus ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T3_Animus");
+                    return PersonaDefOf.PP_Frame_T3_Subpersona ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T3_Subpersona");
                 case 4:
                     return PersonaDefOf.PP_Frame_T4_Persona ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Frame_T4_Persona");
                 default:
@@ -392,29 +392,29 @@ namespace PeskyPersonae.Core
         {
             switch (tier)
             {
-                case PersonaTierKind.Sensus:
-                    return PersonaDefOf.PP_Core_T1_Sensus;
-                case PersonaTierKind.Imago:
-                    return PersonaDefOf.PP_Core_T2_Imago;
-                case PersonaTierKind.Animus:
-                    return PersonaDefOf.PP_Core_T3_Animus;
+                case PersonaTierKind.Classifier:
+                    return PersonaDefOf.PP_Core_T1_Classifier;
+                case PersonaTierKind.Emulator:
+                    return PersonaDefOf.PP_Core_T2_Emulator;
+                case PersonaTierKind.Subpersona:
+                    return PersonaDefOf.PP_Core_T3_Subpersona;
                 case PersonaTierKind.Persona:
                     return PersonaDefOf.AIPersonaCore;
                 default:
-                    return PersonaDefOf.PP_Core_T1_Sensus;
+                    return PersonaDefOf.PP_Core_T1_Classifier;
             }
         }
 
         public static bool IsSimplePerformanceTier(Pawn pawn)
         {
             return TryGetCoreTierExtension(pawn, out PersonaTierExtension ext)
-                && ext.TierKind <= PersonaTierKind.Sensus;
+                && ext.TierKind <= PersonaTierKind.Classifier;
         }
 
         public static bool ShouldShowSocialTab(PersonaTierExtension ext)
         {
             return ext != null
-                && ext.TierKind >= PersonaTierKind.Animus
+                && ext.TierKind >= PersonaTierKind.Subpersona
                 && ext.socialMode == PersonaSocialMode.Full;
         }
 
@@ -477,7 +477,7 @@ namespace PeskyPersonae.Core
                 return 0;
             }
 
-            if (settings != null && ext.TierKind == PersonaTierKind.Sensus)
+            if (settings != null && settings.t1WorkScanBackoffTicks >= 0 && ext.TierKind == PersonaTierKind.Classifier)
             {
                 return settings.t1WorkScanBackoffTicks;
             }
@@ -492,7 +492,7 @@ namespace PeskyPersonae.Core
                 return 0;
             }
 
-            if (settings != null && ext.TierKind == PersonaTierKind.Sensus)
+            if (settings != null && settings.lowTierApparelCooldownTicks >= 0 && ext.TierKind == PersonaTierKind.Classifier)
             {
                 return settings.lowTierApparelCooldownTicks;
             }

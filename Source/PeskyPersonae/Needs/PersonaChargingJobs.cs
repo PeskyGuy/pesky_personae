@@ -46,7 +46,9 @@ namespace PeskyPersonae.Needs
                 }
 
                 float dist = cell.DistanceTo(pathingPawn.Position);
-                float rateBonus = charger.ChargerExt.chargePerDay > 3f ? 0.75f : 1f;
+                float rateBonus = charger.ChargerExt.distanceScoreFactor > 0f
+                    ? charger.ChargerExt.distanceScoreFactor
+                    : (charger.ChargerExt.chargePerDay > 3f ? 0.75f : 1f);
                 float score = dist * rateBonus;
                 if (score < bestScore)
                 {
@@ -61,6 +63,11 @@ namespace PeskyPersonae.Needs
 
         public static bool IsStandingOnPoweredCharger(Pawn pawn)
         {
+            return IsStandingOnCharger(pawn, requirePowered: true);
+        }
+
+        public static bool IsStandingOnCharger(Pawn pawn, bool requirePowered = true)
+        {
             if (pawn == null || !pawn.Spawned || pawn.Map == null)
             {
                 return false;
@@ -69,7 +76,7 @@ namespace PeskyPersonae.Needs
             List<Thing> things = pawn.Position.GetThingList(pawn.Map);
             for (int i = 0; i < things.Count; i++)
             {
-                if (things[i] is Building_PersonaCharger charger && charger.IsPowered)
+                if (things[i] is Building_PersonaCharger charger && (!requirePowered || charger.IsPowered))
                 {
                     return true;
                 }
@@ -82,7 +89,7 @@ namespace PeskyPersonae.Needs
                 {
                     Building_PersonaCharger dock = chargers[i];
                     if (dock != null
-                        && dock.IsPowered
+                        && (!requirePowered || dock.IsPowered)
                         && dock.def.hasInteractionCell
                         && dock.InteractionCell == pawn.Position)
                     {
@@ -102,11 +109,17 @@ namespace PeskyPersonae.Needs
         public const float FullChargeContinueThreshold = 0.995f;
 
         public bool urgentOnly;
+        public float urgentPriority = 9.7f;
+        public float normalPriority = 9.5f;
+        public int lowPowerStandbyTicks = 240;
 
         public override ThinkNode DeepCopy(bool resolve = true)
         {
             var copy = (JobGiver_RechargePersonaPower)base.DeepCopy(resolve);
             copy.urgentOnly = urgentOnly;
+            copy.urgentPriority = urgentPriority;
+            copy.normalPriority = normalPriority;
+            copy.lowPowerStandbyTicks = lowPowerStandbyTicks;
             return copy;
         }
 
@@ -117,7 +130,8 @@ namespace PeskyPersonae.Needs
                 return false;
             }
 
-            if (power.CurLevel <= Need_PersonaPower.LowPowerThreshold)
+            PersonaPowerNeedExtension cfg = power.Config;
+            if (power.CurLevel <= cfg.lowPowerThreshold)
             {
                 return true;
             }
@@ -129,12 +143,12 @@ namespace PeskyPersonae.Needs
 
             if (PersonaDefOf.PP_RechargeAtPad != null
                 && pawn.CurJobDef == PersonaDefOf.PP_RechargeAtPad
-                && power.CurLevel < FullChargeContinueThreshold)
+                && power.CurLevel < cfg.fullChargeContinueThreshold)
             {
                 return true;
             }
 
-            return power.CurLevel <= RechargeSeekThreshold;
+            return power.CurLevel <= cfg.rechargeSeekThreshold;
         }
 
         public static bool ShouldEnterLowPowerStandby(Pawn pawn, Need_PersonaPower power, bool urgentOnly)
@@ -166,7 +180,7 @@ namespace PeskyPersonae.Needs
                 return true;
             }
 
-            return power.CurLevel <= PowerCellFallbackThreshold
+            return power.CurLevel <= power.Config.powerCellFallbackThreshold
                 && PersonaDefOf.PP_PowerCell != null
                 && PersonaDefOf.PP_UsePowerCell != null
                 && FindPowerCell(pawn) != null;
@@ -180,12 +194,12 @@ namespace PeskyPersonae.Needs
                 return 0f;
             }
 
-            if (power.CurLevel <= Need_PersonaPower.LowPowerThreshold)
+            if (power.CurLevel <= power.Config.lowPowerThreshold)
             {
-                return 9.7f;
+                return urgentPriority;
             }
 
-            return ShouldRechargeNow(pawn, power, urgentOnly) ? 9.5f : 0f;
+            return ShouldRechargeNow(pawn, power, urgentOnly) ? normalPriority : 0f;
         }
 
         protected override Job TryGiveJob(Pawn pawn)
@@ -217,7 +231,7 @@ namespace PeskyPersonae.Needs
                 return JobMaker.MakeJob(PersonaDefOf.PP_RechargeAtPad, charger, cell);
             }
 
-            if (power.CurLevel <= PowerCellFallbackThreshold && PersonaDefOf.PP_PowerCell != null && PersonaDefOf.PP_UsePowerCell != null)
+            if (power.CurLevel <= power.Config.powerCellFallbackThreshold && PersonaDefOf.PP_PowerCell != null && PersonaDefOf.PP_UsePowerCell != null)
             {
                 Thing cellItem = FindPowerCell(pawn);
                 if (cellItem != null)
@@ -231,7 +245,7 @@ namespace PeskyPersonae.Needs
             if (ShouldEnterLowPowerStandby(pawn, power, urgentOnly))
             {
                 Job standbyJob = JobMaker.MakeJob(PersonaDefOf.PP_Standby, pawn.Position);
-                standbyJob.expiryInterval = 240;
+                standbyJob.expiryInterval = lowPowerStandbyTicks > 0 ? lowPowerStandbyTicks : 240;
                 standbyJob.checkOverrideOnExpire = true;
                 return standbyJob;
             }
@@ -268,7 +282,22 @@ namespace PeskyPersonae.Needs
         public const int MaxAutoPackedCells = 1;
         public const float MinPowerToPackCell = 0.50f;
         public const int PackCheckCooldownTicks = 2500;
-        private const float MaxSearchDistance = 40f;
+        private const float DefaultMaxSearchDistance = 40f;
+
+        public int maxAutoPackedCells = -1;
+        public float minPowerToPack = -1f;
+        public int checkCooldownTicks = -1;
+        public float maxSearchDistance = -1f;
+
+        public override ThinkNode DeepCopy(bool resolve = true)
+        {
+            var copy = (JobGiver_PackPowerCell)base.DeepCopy(resolve);
+            copy.maxAutoPackedCells = maxAutoPackedCells;
+            copy.minPowerToPack = minPowerToPack;
+            copy.checkCooldownTicks = checkCooldownTicks;
+            copy.maxSearchDistance = maxSearchDistance;
+            return copy;
+        }
 
         public static int CountCarriedPowerCells(Pawn pawn)
         {
@@ -291,7 +320,7 @@ namespace PeskyPersonae.Needs
             return total;
         }
 
-        public static bool ShouldPackPowerCell(Pawn pawn, Need_PersonaPower power)
+        public static bool ShouldPackPowerCell(Pawn pawn, Need_PersonaPower power, int maxCellsOverride = -1, float minPowerOverride = -1f)
         {
             if (pawn == null
                 || !PersonaUtility.IsPersonaPawn(pawn)
@@ -303,12 +332,21 @@ namespace PeskyPersonae.Needs
                 return false;
             }
 
-            if (power == null || power.CurLevel < MinPowerToPackCell)
+            if (power == null)
             {
                 return false;
             }
 
-            if (pawn.inventory?.innerContainer == null || CountCarriedPowerCells(pawn) >= MaxAutoPackedCells)
+            PersonaPowerNeedExtension cfg = power.Config;
+            float minPower = minPowerOverride >= 0f ? minPowerOverride : cfg.minPowerToPackCell;
+            int maxCells = maxCellsOverride >= 0 ? maxCellsOverride : cfg.maxAutoPackedCells;
+
+            if (power.CurLevel < minPower)
+            {
+                return false;
+            }
+
+            if (pawn.inventory?.innerContainer == null || CountCarriedPowerCells(pawn) >= maxCells)
             {
                 return false;
             }
@@ -324,10 +362,14 @@ namespace PeskyPersonae.Needs
             }
 
             Need_PersonaPower power = pawn.needs?.TryGetNeed<Need_PersonaPower>();
-            if (!ShouldPackPowerCell(pawn, power))
+            if (!ShouldPackPowerCell(pawn, power, maxAutoPackedCells, minPowerToPack))
             {
                 return null;
             }
+
+            PersonaPowerNeedExtension cfg = power.Config;
+            int cooldown = checkCooldownTicks > 0 ? checkCooldownTicks : cfg.packCheckCooldownTicks;
+            float searchDist = maxSearchDistance > 0f ? maxSearchDistance : (cfg.powerCellSearchDistance > 0f ? cfg.powerCellSearchDistance : DefaultMaxSearchDistance);
 
             CompPersonaFrame comp = pawn.TryGetComp<CompPersonaFrame>();
             int now = Find.TickManager?.TicksGame ?? 0;
@@ -338,7 +380,7 @@ namespace PeskyPersonae.Needs
 
             if (comp != null)
             {
-                comp.nextPowerCellPackTick = now + PackCheckCooldownTicks;
+                comp.nextPowerCellPackTick = now + cooldown;
             }
 
             Thing cell = GenClosest.ClosestThingReachable(
@@ -347,7 +389,7 @@ namespace PeskyPersonae.Needs
                 ThingRequest.ForDef(PersonaDefOf.PP_PowerCell),
                 PathEndMode.ClosestTouch,
                 TraverseParms.For(pawn),
-                maxDistance: MaxSearchDistance,
+                maxDistance: searchDist,
                 validator: t => !t.IsForbidden(pawn) && pawn.CanReserve(t, 1, 1));
             if (cell == null)
             {
@@ -364,7 +406,7 @@ namespace PeskyPersonae.Needs
     {
         private const TargetIndex ChargerInd = TargetIndex.A;
         private const TargetIndex CellInd = TargetIndex.B;
-        private const int ChargeBatchTicks = 15;
+        private const int DefaultChargeBatchTicks = 15;
 
         private Building_PersonaCharger Charger => job.GetTarget(ChargerInd).Thing as Building_PersonaCharger;
 
@@ -403,7 +445,10 @@ namespace PeskyPersonae.Needs
             };
             charge.tickAction = () =>
             {
-                if (!pawn.IsHashIntervalTick(ChargeBatchTicks))
+                cachedPower ??= pawn.needs?.TryGetNeed<Need_PersonaPower>();
+                PersonaPowerNeedExtension cfg = cachedPower != null ? cachedPower.Config : Need_PersonaPower.GetConfig();
+                int batchTicks = cfg.chargeBatchTicks > 0 ? cfg.chargeBatchTicks : DefaultChargeBatchTicks;
+                if (!pawn.IsHashIntervalTick(batchTicks))
                 {
                     return;
                 }
@@ -415,14 +460,13 @@ namespace PeskyPersonae.Needs
                     return;
                 }
 
-                cachedPower ??= pawn.needs?.TryGetNeed<Need_PersonaPower>();
-                if (cachedPower == null || cachedPower.CurLevel >= 0.995f)
+                if (cachedPower == null || cachedPower.CurLevel >= cfg.fullChargeContinueThreshold)
                 {
                     ReadyForNextToil();
                     return;
                 }
 
-                charger.ChargePawnTick(pawn, ChargeBatchTicks, cachedPower, cachedComp);
+                charger.ChargePawnTick(pawn, batchTicks, cachedPower, cachedComp);
             };
             charge.AddFinishAction(() =>
             {

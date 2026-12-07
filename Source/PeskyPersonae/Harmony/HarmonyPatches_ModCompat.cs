@@ -126,7 +126,7 @@ namespace PeskyPersonae.HarmonyPatches
         public static bool ShouldSkipLowTierCharacterSystems(Pawn pawn)
         {
             return PersonaUtility.TryGetTierExtension(pawn, out PersonaTierExtension ext)
-                && ext.TierKind <= PersonaTierKind.Imago;
+                && ext.TierKind <= PersonaTierKind.Emulator;
         }
 
         public static int ApplyTraumaAndIntegrityPatches(Harmony harmony, Assembly tiAssembly)

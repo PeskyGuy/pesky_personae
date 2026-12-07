@@ -16,35 +16,76 @@ namespace PeskyPersonae.Production
         TechnicalOperation = 4
     }
 
+    public class PersonaTelemetryExtension : DefModExtension
+    {
+        public int tier = 1;
+        public float requiredActiveWorkTicks = 600000f;
+        public float postAnalysisWorkMultiplier = PersonaTelemetryUtility.DefaultPostAnalysisWorkMultiplier;
+        public float perExtraUnitWorkPenalty = PersonaTelemetryUtility.DefaultPerExtraUnitWorkPenalty;
+        public float rackEngramBonus = 2f;
+        public float hubEngramBonus = 4f;
+        public float uploadDecryptBonus = 10f;
+        public float workingActivityWeight = PersonaTelemetryUtility.WorkingActivityWeight;
+        public float draftedActivityWeight = PersonaTelemetryUtility.DraftedActivityWeight;
+        public int combatRecencyTicks = PersonaTelemetryUtility.CombatRecencyTicks;
+        public float burstHostileKill = 0.04f;
+        public float burstEmpSurvived = 0.035f;
+        public float burstCombatDamage = 0.0175f;
+        public float burstSkillLevelUp = 0.04f;
+        public float burstTechnicalOperation = 0.03f;
+        public int cooldownHostileKill = 300;
+        public int cooldownEmpSurvived = 1200;
+        public int cooldownCombatDamage = 900;
+        public int cooldownSkillLevelUp = 0;
+        public int cooldownTechnicalOperation = 600;
+    }
+
     public static class PersonaTelemetryUtility
     {
-        public const int SensusAnalysisID = 749182401;
-        public const int ImagoAnalysisID = 749182402;
-        public const int AnimusAnalysisID = 749182403;
+        public const int ClassifierAnalysisID = 749182401;
+        public const int EmulatorAnalysisID = 749182402;
+        public const int SubpersonaAnalysisID = 749182403;
         public const int PersonaCoreAnalysisID = 749182404;
 
         // Active work ticks required per tier before a unit can export a telemetry drive.
         // 60,000 ticks = 1 RimWorld day. Active combat duty logs 1.5x faster, plus milestone bursts.
-        public const float SensusRequiredWorkTicks = 240000f;
-        public const float ImagoRequiredWorkTicks = 360000f;
-        public const float AnimusRequiredWorkTicks = 480000f;
-        public const float PersonaRequiredWorkTicks = 600000f;
+        public const float ClassifierRequiredWorkTicks = 600000f;
+        public const float EmulatorRequiredWorkTicks = 840000f;
+        public const float SubpersonaRequiredWorkTicks = 1080000f;
+        public const float PersonaRequiredWorkTicks = 1320000f;
+
+        public const float DefaultPostAnalysisWorkMultiplier = 1.5f;
+        public const float DefaultPerExtraUnitWorkPenalty = 0.35f;
 
         public const float WorkingActivityWeight = 1.0f;
         public const float DraftedActivityWeight = 1.5f;
         public const float TicksPerDay = 60000f;
         public const int CombatRecencyTicks = 2500;
 
+        private static int cachedActivePersonaTick = -1;
+        private static int cachedActivePersonaCount = 1;
+
+        public static PersonaTelemetryExtension GetTelemetryExtension(int coreTier)
+        {
+            return GetTelemetryThingDef(coreTier)?.GetModExtension<PersonaTelemetryExtension>();
+        }
+
         public static float GetRequiredActiveWorkTicks(int coreTier)
         {
+            PersonaTelemetryExtension ext = GetTelemetryExtension(coreTier);
+            if (ext != null && ext.requiredActiveWorkTicks > 0f)
+            {
+                return ext.requiredActiveWorkTicks;
+            }
+
             switch (coreTier)
             {
                 case 1:
-                    return SensusRequiredWorkTicks;
+                    return ClassifierRequiredWorkTicks;
                 case 2:
-                    return ImagoRequiredWorkTicks;
+                    return EmulatorRequiredWorkTicks;
                 case 3:
-                    return AnimusRequiredWorkTicks;
+                    return SubpersonaRequiredWorkTicks;
                 case 4:
                     return PersonaRequiredWorkTicks;
                 default:
@@ -52,19 +93,128 @@ namespace PeskyPersonae.Production
             }
         }
 
+        public static bool IsRepeatTelemetryLogging(int coreTier)
+        {
+            if (coreTier == 4)
+            {
+                return true;
+            }
+
+            if (coreTier < 1 || coreTier > 3 || Current.Game == null)
+            {
+                return false;
+            }
+
+            int analysisId = GetTelemetryAnalysisID(coreTier);
+            if (IsAnalysisCompleteForId(analysisId))
+            {
+                return true;
+            }
+
+            return !AreAnyDependentProjectsUnfinished(coreTier);
+        }
+
+        public static int GetActiveColonyPersonaCount()
+        {
+            if (Current.Game == null || Find.Maps == null)
+            {
+                return 1;
+            }
+
+            int nowTick = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+            if (nowTick >= 0 && nowTick == cachedActivePersonaTick)
+            {
+                return cachedActivePersonaCount;
+            }
+
+            int count = 0;
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                List<Pawn> colonists = maps[m]?.mapPawns?.FreeColonistsSpawned;
+                if (colonists == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    Pawn p = colonists[i];
+                    if (p == null || p.Dead || !PersonaUtility.IsPersonaPawn(p))
+                    {
+                        continue;
+                    }
+
+                    PeskyPersonae.Needs.CompPersonaFrame fc = p.TryGetComp<PeskyPersonae.Needs.CompPersonaFrame>();
+                    if (fc != null && (fc.manualStandby || fc.isInStandby || fc.isPowerDormant))
+                    {
+                        continue;
+                    }
+
+                    count++;
+                }
+            }
+
+            int resolved = Mathf.Max(1, count);
+            if (nowTick >= 0)
+            {
+                cachedActivePersonaTick = nowTick;
+                cachedActivePersonaCount = resolved;
+            }
+
+            return resolved;
+        }
+
+        public static float ComputeRepeatSlowdownFactor(int coreTier, int activePersonaCount, bool isRepeatLogging)
+        {
+            if (!isRepeatLogging || coreTier < 1 || coreTier > 4)
+            {
+                return 1f;
+            }
+
+            PersonaTelemetryExtension ext = GetTelemetryExtension(coreTier);
+            float postMult = coreTier <= 3
+                ? Mathf.Max(1f, ext != null ? ext.postAnalysisWorkMultiplier : DefaultPostAnalysisWorkMultiplier)
+                : 1f;
+            float perExtra = Mathf.Max(0f, ext != null ? ext.perExtraUnitWorkPenalty : DefaultPerExtraUnitWorkPenalty);
+            int extraUnits = Mathf.Max(0, activePersonaCount - 1);
+            return postMult * (1f + (extraUnits * perExtra));
+        }
+
+        public static float GetEffectiveRepeatSlowdownFactor(int coreTier, Pawn pawn = null)
+        {
+            if (pawn == null || Current.Game == null)
+            {
+                return 1f;
+            }
+
+            bool repeat = IsRepeatTelemetryLogging(coreTier);
+            if (!repeat)
+            {
+                return 1f;
+            }
+
+            return ComputeRepeatSlowdownFactor(coreTier, GetActiveColonyPersonaCount(), isRepeatLogging: true);
+        }
+
+        public static float GetEffectiveRequiredActiveWorkTicks(int coreTier, Pawn pawn = null)
+        {
+            return GetRequiredActiveWorkTicks(coreTier) * GetEffectiveRepeatSlowdownFactor(coreTier, pawn);
+        }
+
         public static ThingDef GetTelemetryThingDef(int coreTier)
         {
             switch (coreTier)
             {
                 case 1:
-                    return PersonaDefOf.PP_Telemetry_Sensus
-                        ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Sensus");
+                    return PersonaDefOf.PP_Telemetry_Classifier
+                        ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Classifier");
                 case 2:
-                    return PersonaDefOf.PP_Telemetry_Imago
-                        ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Imago");
+                    return PersonaDefOf.PP_Telemetry_Emulator
+                        ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Emulator");
                 case 3:
-                    return PersonaDefOf.PP_Telemetry_Animus
-                        ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Animus");
+                    return PersonaDefOf.PP_Telemetry_Subpersona
+                        ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Subpersona");
                 case 4:
                     return PersonaDefOf.PP_Telemetry_Persona
                         ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Persona");
@@ -85,11 +235,11 @@ namespace PeskyPersonae.Production
             switch (coreTier)
             {
                 case 1:
-                    return SensusAnalysisID;
+                    return ClassifierAnalysisID;
                 case 2:
-                    return ImagoAnalysisID;
+                    return EmulatorAnalysisID;
                 case 3:
-                    return AnimusAnalysisID;
+                    return SubpersonaAnalysisID;
                 default:
                     return 0;
             }
@@ -225,31 +375,67 @@ namespace PeskyPersonae.Production
                 return 0f;
             }
 
+            PersonaTelemetryExtension ext = GetTelemetryExtension(coreTier);
+            if (ext != null)
+            {
+                switch (kind)
+                {
+                    case TelemetryBurstKind.HostileKill:
+                        return ext.burstHostileKill;
+                    case TelemetryBurstKind.EmpSurvived:
+                        return ext.burstEmpSurvived;
+                    case TelemetryBurstKind.CombatDamageTaken:
+                        return ext.burstCombatDamage;
+                    case TelemetryBurstKind.SkillLevelUp:
+                        return ext.burstSkillLevelUp;
+                    case TelemetryBurstKind.TechnicalOperation:
+                        return ext.burstTechnicalOperation;
+                }
+            }
+
             switch (kind)
             {
                 case TelemetryBurstKind.HostileKill:
                     switch (coreTier)
                     {
-                        case 1: return 0.08f;
-                        case 2: return 0.06f;
-                        case 3: return 0.05f;
-                        default: return 0.04f;
+                        case 1: return 0.04f;
+                        case 2: return 0.03f;
+                        case 3: return 0.025f;
+                        default: return 0.02f;
                     }
                 case TelemetryBurstKind.EmpSurvived:
-                    return 0.07f;
-                case TelemetryBurstKind.CombatDamageTaken:
                     return 0.035f;
+                case TelemetryBurstKind.CombatDamageTaken:
+                    return 0.0175f;
                 case TelemetryBurstKind.SkillLevelUp:
-                    return coreTier <= 2 ? 0.08f : 0.06f;
+                    return coreTier <= 2 ? 0.04f : 0.03f;
                 case TelemetryBurstKind.TechnicalOperation:
-                    return 0.06f;
+                    return 0.03f;
                 default:
                     return 0f;
             }
         }
 
-        public static int GetBurstCooldownTicks(TelemetryBurstKind kind)
+        public static int GetBurstCooldownTicks(TelemetryBurstKind kind, int coreTier = 1)
         {
+            PersonaTelemetryExtension ext = GetTelemetryExtension(coreTier);
+            if (ext != null)
+            {
+                switch (kind)
+                {
+                    case TelemetryBurstKind.HostileKill:
+                        return ext.cooldownHostileKill;
+                    case TelemetryBurstKind.EmpSurvived:
+                        return ext.cooldownEmpSurvived;
+                    case TelemetryBurstKind.CombatDamageTaken:
+                        return ext.cooldownCombatDamage;
+                    case TelemetryBurstKind.SkillLevelUp:
+                        return ext.cooldownSkillLevelUp;
+                    case TelemetryBurstKind.TechnicalOperation:
+                        return ext.cooldownTechnicalOperation;
+                }
+            }
+
             switch (kind)
             {
                 case TelemetryBurstKind.HostileKill:
@@ -267,9 +453,9 @@ namespace PeskyPersonae.Production
             }
         }
 
-        public static float ComputeProgressDelta(int coreTier, float intervalTicks, float activityWeight)
+        public static float ComputeProgressDelta(int coreTier, float intervalTicks, float activityWeight, Pawn pawn = null)
         {
-            float required = GetRequiredActiveWorkTicks(coreTier);
+            float required = GetEffectiveRequiredActiveWorkTicks(coreTier, pawn);
             if (required <= 0f || intervalTicks <= 0f || activityWeight <= 0f)
             {
                 return 0f;
@@ -280,17 +466,12 @@ namespace PeskyPersonae.Production
 
         public static float GetPawnTelemetryMultiplier(Pawn pawn)
         {
-            if (pawn != null && PeskyPersonae.Health.PersonaUtilityBionics.HasTelemetryBlackbox(pawn))
-            {
-                return PeskyPersonae.Health.PersonaUtilityBionics.TelemetryBlackboxMultiplier;
-            }
-
-            return 1f;
+            return pawn != null ? PeskyPersonae.Health.PersonaUtilityBionics.GetEffectiveTelemetryMultiplier(pawn) : 1f;
         }
 
-        public static float ComputeRemainingActiveWorkDays(int coreTier, float currentProgress, float activityWeight)
+        public static float ComputeRemainingActiveWorkDays(int coreTier, float currentProgress, float activityWeight, Pawn pawn = null)
         {
-            float required = GetRequiredActiveWorkTicks(coreTier);
+            float required = GetEffectiveRequiredActiveWorkTicks(coreTier, pawn);
             if (required <= 0f)
             {
                 return 0f;
@@ -329,10 +510,10 @@ namespace PeskyPersonae.Production
             switch (coreTier)
             {
                 case 1:
-                    AddIfNotNull(result, PersonaDefOf.PP_Research_Imago ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Imago"));
+                    AddIfNotNull(result, PersonaDefOf.PP_Research_Emulator ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Emulator"));
                     break;
                 case 2:
-                    AddIfNotNull(result, PersonaDefOf.PP_Research_Animus ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Animus"));
+                    AddIfNotNull(result, PersonaDefOf.PP_Research_Subpersona ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Subpersona"));
                     AddIfNotNull(result, PersonaDefOf.PP_Research_Augments ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Augments"));
                     AddIfNotNull(result, PersonaDefOf.PP_Research_AutoGestation ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_AutoGestation"));
                     break;
@@ -397,9 +578,9 @@ namespace PeskyPersonae.Production
             switch (coreTier)
             {
                 case 1:
-                    return IsProjectUnfinished(PersonaDefOf.PP_Research_Imago ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Imago"));
+                    return IsProjectUnfinished(PersonaDefOf.PP_Research_Emulator ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Emulator"));
                 case 2:
-                    return IsProjectUnfinished(PersonaDefOf.PP_Research_Animus ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Animus"))
+                    return IsProjectUnfinished(PersonaDefOf.PP_Research_Subpersona ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Subpersona"))
                         || IsProjectUnfinished(PersonaDefOf.PP_Research_Augments ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_Augments"))
                         || IsProjectUnfinished(PersonaDefOf.PP_Research_AutoGestation ?? DefDatabase<ResearchProjectDef>.GetNamedSilentFail("PP_Research_AutoGestation"));
                 case 3:

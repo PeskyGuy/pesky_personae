@@ -9,6 +9,13 @@ using Verse;
 
 namespace PeskyPersonae.Health
 {
+    public class PersonaUtilityBionicExtension : DefModExtension
+    {
+        public float telemetryGainMultiplier = 1f;
+        public int archiviumNodeDiscount = 0;
+        public float arcFriendlyPaddingRadius = 1.5f;
+    }
+
     public static class PersonaUtilityBionics
     {
         private static readonly AccessTools.FieldRef<Hediff, float> HediffSeverityField =
@@ -16,6 +23,68 @@ namespace PeskyPersonae.Health
         public const float TicksPerDay = 60000f;
         public const float TelemetryBlackboxMultiplier = 1.50f;
         public const int ArchiviumTransponderNodeDiscount = 1;
+
+        public static float GetEffectiveTelemetryMultiplier(Pawn pawn)
+        {
+            List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0)
+            {
+                return 1f;
+            }
+
+            float mult = 1f;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                HediffDef def = hediffs[i]?.def;
+                if (def == null)
+                {
+                    continue;
+                }
+
+                PersonaUtilityBionicExtension ext = def.GetModExtension<PersonaUtilityBionicExtension>();
+                if (ext != null && ext.telemetryGainMultiplier > 0f && Math.Abs(ext.telemetryGainMultiplier - 1f) > 0.0001f)
+                {
+                    mult *= ext.telemetryGainMultiplier;
+                }
+                else if (def == PersonaDefOf.PP_Implant_TelemetryBlackbox || def.defName == "PP_Implant_TelemetryBlackbox")
+                {
+                    mult *= TelemetryBlackboxMultiplier;
+                }
+            }
+
+            return mult;
+        }
+
+        public static int GetEffectiveArchiviumNodeDiscount(Pawn pawn)
+        {
+            List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0)
+            {
+                return 0;
+            }
+
+            int discount = 0;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                HediffDef def = hediffs[i]?.def;
+                if (def == null)
+                {
+                    continue;
+                }
+
+                PersonaUtilityBionicExtension ext = def.GetModExtension<PersonaUtilityBionicExtension>();
+                if (ext != null && ext.archiviumNodeDiscount != 0)
+                {
+                    discount += ext.archiviumNodeDiscount;
+                }
+                else if (def == PersonaDefOf.PP_Implant_ArchiviumTransponder || def.defName == "PP_Implant_ArchiviumTransponder")
+                {
+                    discount += ArchiviumTransponderNodeDiscount;
+                }
+            }
+
+            return discount;
+        }
 
         public static bool HasInstalledHediff(Pawn pawn, HediffDef targetDef, string fallbackDefName)
         {
@@ -50,12 +119,14 @@ namespace PeskyPersonae.Health
 
         public static bool HasTelemetryBlackbox(Pawn pawn)
         {
-            return HasInstalledHediff(pawn, PersonaDefOf.PP_Implant_TelemetryBlackbox, "PP_Implant_TelemetryBlackbox");
+            return GetEffectiveTelemetryMultiplier(pawn) > 1.0001f
+                || HasInstalledHediff(pawn, PersonaDefOf.PP_Implant_TelemetryBlackbox, "PP_Implant_TelemetryBlackbox");
         }
 
         public static bool HasArchiviumTransponder(Pawn pawn)
         {
-            return HasInstalledHediff(pawn, PersonaDefOf.PP_Implant_ArchiviumTransponder, "PP_Implant_ArchiviumTransponder");
+            return GetEffectiveArchiviumNodeDiscount(pawn) > 0
+                || HasInstalledHediff(pawn, PersonaDefOf.PP_Implant_ArchiviumTransponder, "PP_Implant_ArchiviumTransponder");
         }
 
         public static bool IsActivelyGeneratingKineticPower(Pawn pawn)

@@ -6,6 +6,7 @@ namespace PeskyPersonae.Core
     public class PersonaTierExtension : DefModExtension
     {
         public int tier = 1;
+        public string chassisArmorLabel;
         public WorkTags disabledWorkTags = WorkTags.None;
         public List<string> disallowedWorkTypeDefNames;
         public int maxSkillLevel = 20;
@@ -26,6 +27,10 @@ namespace PeskyPersonae.Core
         public int apparelScanCooldownTicks = 600;
         public bool skipWorldPawnRetention = false;
         public bool useSimpleRenderNodes = false;
+        public float baseCorpseCoreSalvageChance = 0f;
+        public float burnedCoreTelemetryChance = 0f;
+        public List<ThingDefCountClass> burnedCoreSalvageProducts;
+        public List<ThingDefCountClass> reshellSalvageProducts;
 
         public PersonaTierKind TierKind
         {

@@ -2,8 +2,8 @@
 <Defs>
 
   <ThoughtDef>
-    <defName>PP_ImagoOperationalContentment</defName>
-    <workerClass>PeskyPersonae.Needs.ThoughtWorker_ImagoOperationalContentment</workerClass>
+    <defName>PP_EmulatorOperationalContentment</defName>
+    <workerClass>PeskyPersonae.Needs.ThoughtWorker_EmulatorOperationalContentment</workerClass>
     <validWhileDespawned>true</validWhileDespawned>
     <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
     <requiredGenes>
@@ -34,8 +34,8 @@
   </ThoughtDef>
 
   <ThoughtDef>
-    <defName>PP_AnimusOperationalContentment</defName>
-    <workerClass>PeskyPersonae.Needs.ThoughtWorker_AnimusOperationalContentment</workerClass>
+    <defName>PP_SubpersonaOperationalContentment</defName>
+    <workerClass>PeskyPersonae.Needs.ThoughtWorker_SubpersonaOperationalContentment</workerClass>
     <validWhileDespawned>true</validWhileDespawned>
     <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
     <requiredGenes>

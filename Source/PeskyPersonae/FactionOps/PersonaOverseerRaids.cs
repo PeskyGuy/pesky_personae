@@ -9,6 +9,24 @@ using Verse;
 
 namespace PeskyPersonae.FactionOps
 {
+    public class OverseerRaidSpawnOption
+    {
+        public string kindDefName;
+        public float minPoints = 0f;
+        public float weight = 1f;
+    }
+
+    public class PersonaOverseerRaidExtension : DefModExtension
+    {
+        public float minOverseerRaidPoints = PersonaOverseerUtility.MinOverseerRaidPoints;
+        public float secondOverseerThresholdPoints = PersonaOverseerUtility.SecondOverseerThresholdPoints;
+        public float mechanoidBudgetShare = PersonaOverseerUtility.MechanoidBudgetShare;
+        public float auxiliaMechanoidBudgetShare = PersonaOverseerUtility.AuxiliaMechanoidBudgetShare;
+        public float feedbackEmpDamage = PersonaOverseerUtility.FeedbackEmpDamage;
+        public List<OverseerRaidSpawnOption> mechanoidOptions;
+        public List<OverseerRaidSpawnOption> personaCohortOptions;
+    }
+
     public static class PersonaOverseerUtility
     {
         public const float MinOverseerRaidPoints = 900f;
@@ -16,6 +34,16 @@ namespace PeskyPersonae.FactionOps
         public const float MechanoidBudgetShare = 0.65f;
         public const float AuxiliaMechanoidBudgetShare = 0.45f;
         public const float FeedbackEmpDamage = 30f;
+
+        private static readonly PersonaOverseerRaidExtension FallbackRaidConfig = new PersonaOverseerRaidExtension();
+
+        public static PersonaOverseerRaidExtension GetConfig(FactionDef factionDef = null)
+        {
+            FactionDef resolved = factionDef
+                ?? PersonaDefOf.PP_PersonaCollective
+                ?? DefDatabase<FactionDef>.GetNamedSilentFail("PP_PersonaCollective");
+            return resolved?.GetModExtension<PersonaOverseerRaidExtension>() ?? FallbackRaidConfig;
+        }
 
         private static readonly (string KindDefName, float MinPoints, float Weight)[] CombatMechanoidTable =
         {
@@ -71,12 +99,32 @@ namespace PeskyPersonae.FactionOps
 
         public static int ComputeOverseerCountForPoints(float totalPoints)
         {
-            return totalPoints >= SecondOverseerThresholdPoints ? 2 : 1;
+            return totalPoints >= GetConfig().secondOverseerThresholdPoints ? 2 : 1;
         }
 
         public static List<(PawnKindDef Kind, float Weight)> GetEligibleCombatMechanoids(float totalPoints, float remainingBudget)
         {
             var list = new List<(PawnKindDef Kind, float Weight)>();
+            PersonaOverseerRaidExtension cfg = GetConfig();
+            if (cfg.mechanoidOptions != null && cfg.mechanoidOptions.Count > 0)
+            {
+                for (int i = 0; i < cfg.mechanoidOptions.Count; i++)
+                {
+                    OverseerRaidSpawnOption entry = cfg.mechanoidOptions[i];
+                    if (entry == null || string.IsNullOrEmpty(entry.kindDefName) || totalPoints < entry.minPoints)
+                    {
+                        continue;
+                    }
+
+                    PawnKindDef kd = DefDatabase<PawnKindDef>.GetNamedSilentFail(entry.kindDefName);
+                    if (kd != null && kd.combatPower > 0f && kd.combatPower <= remainingBudget)
+                    {
+                        list.Add((kd, entry.weight));
+                    }
+                }
+                return list;
+            }
+
             for (int i = 0; i < CombatMechanoidTable.Length; i++)
             {
                 var entry = CombatMechanoidTable[i];
@@ -98,6 +146,26 @@ namespace PeskyPersonae.FactionOps
         public static List<(PawnKindDef Kind, float Weight)> GetEligiblePersonaEscorts(float totalPoints, float remainingBudget, float minTierCombatPower = 0f)
         {
             var list = new List<(PawnKindDef Kind, float Weight)>();
+            PersonaOverseerRaidExtension cfg = GetConfig();
+            if (cfg.personaCohortOptions != null && cfg.personaCohortOptions.Count > 0)
+            {
+                for (int i = 0; i < cfg.personaCohortOptions.Count; i++)
+                {
+                    OverseerRaidSpawnOption entry = cfg.personaCohortOptions[i];
+                    if (entry == null || string.IsNullOrEmpty(entry.kindDefName) || totalPoints < entry.minPoints)
+                    {
+                        continue;
+                    }
+
+                    PawnKindDef kd = DefDatabase<PawnKindDef>.GetNamedSilentFail(entry.kindDefName);
+                    if (kd != null && kd.combatPower >= minTierCombatPower && kd.combatPower <= remainingBudget)
+                    {
+                        list.Add((kd, entry.weight));
+                    }
+                }
+                return list;
+            }
+
             for (int i = 0; i < PersonaCohortTable.Length; i++)
             {
                 var entry = PersonaCohortTable[i];
@@ -177,7 +245,7 @@ namespace PeskyPersonae.FactionOps
             }
 
             remaining = Mathf.Max(remaining, 150f);
-            float mechBudget = remaining * MechanoidBudgetShare;
+            float mechBudget = remaining * GetConfig(faction?.def).mechanoidBudgetShare;
             float escortBudget = remaining - mechBudget;
 
             int spawnedMechs = SpawnWeightedForce(
@@ -234,7 +302,7 @@ namespace PeskyPersonae.FactionOps
         {
             var outPawns = new List<Pawn>();
             float totalPoints = Mathf.Max(rawPoints, 250f);
-            float mechBudget = totalPoints * AuxiliaMechanoidBudgetShare;
+            float mechBudget = totalPoints * GetConfig(faction?.def).auxiliaMechanoidBudgetShare;
             float personaBudget = totalPoints - mechBudget;
 
             int spawnedMechs = SpawnWeightedForce(

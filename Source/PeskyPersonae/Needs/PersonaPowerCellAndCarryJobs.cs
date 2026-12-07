@@ -11,6 +11,7 @@ namespace PeskyPersonae.Needs
     public class CompProperties_UseEffectRechargePersonaPower : CompProperties_UseEffect
     {
         public float restoreAmount = PersonaProductionMath.PowerCellRestoreAmount;
+        public float maxPowerToUse = 0.98f;
 
         public CompProperties_UseEffectRechargePersonaPower()
         {
@@ -29,8 +30,9 @@ namespace PeskyPersonae.Needs
                 return "PP_PowerCellOnlyPersona".Translate();
             }
 
+            float maxPower = Props != null && Props.maxPowerToUse > 0f ? Props.maxPowerToUse : 0.98f;
             Need_PersonaPower power = p.needs?.TryGetNeed<Need_PersonaPower>();
-            if (power == null || power.CurLevel >= 0.98f)
+            if (power == null || power.CurLevel >= maxPower)
             {
                 return "PP_PowerCellAlreadyFull".Translate();
             }
@@ -56,9 +58,15 @@ namespace PeskyPersonae.Needs
     public class JobDriver_UsePowerCell : JobDriver
     {
         private const TargetIndex CellInd = TargetIndex.A;
-        private const int UseDurationTicks = 90;
+        private const int DefaultUseDurationTicks = 90;
 
         private Thing PowerCell => job.GetTarget(CellInd).Thing;
+
+        private int ResolveUseDurationTicks()
+        {
+            CompProperties_Usable usableProps = PowerCell?.def?.GetCompProperties<CompProperties_Usable>();
+            return usableProps != null && usableProps.useDuration > 0 ? usableProps.useDuration : DefaultUseDurationTicks;
+        }
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
@@ -80,7 +88,7 @@ namespace PeskyPersonae.Needs
         {
             this.FailOn(() => PowerCell == null || PowerCell.Destroyed);
 
-            Toil useCell = Toils_General.Wait(UseDurationTicks)
+            Toil useCell = Toils_General.Wait(ResolveUseDurationTicks())
                 .WithProgressBarToilDelay(CellInd);
 
             yield return Toils_Jump.JumpIf(useCell, () => PowerCell?.ParentHolder == pawn.inventory);
@@ -184,6 +192,29 @@ namespace PeskyPersonae.Needs
             return job;
         }
 
+        public static bool IsPowerDormant(Pawn candidate)
+        {
+            if (candidate == null || candidate.Dead || !PersonaUtility.IsPersonaPawn(candidate))
+            {
+                return false;
+            }
+
+            CompPersonaFrame comp = candidate.TryGetComp<CompPersonaFrame>();
+            if (comp != null && comp.isPowerDormant)
+            {
+                return true;
+            }
+
+            Need_PersonaPower power = candidate.needs?.TryGetNeed<Need_PersonaPower>();
+            if (power != null && power.IsDormant)
+            {
+                return true;
+            }
+
+            return PersonaDefOf.PP_PowerDormancy != null
+                && candidate.health?.hediffSet?.HasHediff(PersonaDefOf.PP_PowerDormancy) == true;
+        }
+
         public static bool NeedsCarryToCharger(Pawn candidate)
         {
             if (candidate == null || candidate.Dead || !candidate.Downed || !PersonaUtility.IsPersonaPawn(candidate))
@@ -191,10 +222,12 @@ namespace PeskyPersonae.Needs
                 return false;
             }
 
-            Need_PersonaPower power = candidate.needs?.TryGetNeed<Need_PersonaPower>();
-            bool dormant = (power != null && power.IsDormant)
-                || (PersonaDefOf.PP_PowerDormancy != null && candidate.health?.hediffSet?.HasHediff(PersonaDefOf.PP_PowerDormancy) == true);
-            return dormant && !PersonaChargerUtility.IsStandingOnPoweredCharger(candidate);
+            if (candidate.InBed() && HealthAIUtility.ShouldHaveSurgeryDoneNow(candidate))
+            {
+                return false;
+            }
+
+            return IsPowerDormant(candidate) && !PersonaChargerUtility.IsStandingOnPoweredCharger(candidate);
         }
     }
 
@@ -232,16 +265,14 @@ namespace PeskyPersonae.Needs
                 return false;
             }
 
-            Need_PersonaPower power = clickedPawn.needs?.TryGetNeed<Need_PersonaPower>();
-            bool dormant = (power != null && power.IsDormant)
-                || (PersonaDefOf.PP_PowerDormancy != null
-                    && clickedPawn.health?.hediffSet?.HasHediff(PersonaDefOf.PP_PowerDormancy) == true);
-            if (dormant)
+            if (WorkGiver_CarryDormantPersonaToCharger.IsPowerDormant(clickedPawn))
             {
                 return true;
             }
 
-            return power != null && power.CurLevel < DownedCarryChargeThreshold;
+            Need_PersonaPower power = clickedPawn.needs?.TryGetNeed<Need_PersonaPower>();
+            float threshold = power != null ? power.Config.downedCarryChargeThreshold : DownedCarryChargeThreshold;
+            return power != null && power.CurLevel < threshold;
         }
 
         protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)

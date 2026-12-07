@@ -2,9 +2,82 @@
 <Defs>
 
   <ThingDef ParentName="BuildingBase">
+    <defName>PP_Scriptorium</defName>
+    <label>scriptorium</label>
+    <description>A compact coordination console built around two Classifier disks. Provides the colony's initial 4 Persona uplink slots and refunds all materials when deconstructed.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_Scriptorium</thingClass>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(3, 3)</size>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2418</uiOrder>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/Scriptorium/Scriptorium</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3, 3)</drawSize>
+      <shadowData>
+        <volume>(2.7, 0.7, 2.6)</volume>
+        <offset>(0, 0, -0.12)</offset>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>75</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>160</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <PP_Core_T1_Classifier>2</PP_Core_T1_Classifier>
+    </costList>
+    <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
+    <researchPrerequisites>
+      <li>PP_Research_Classifier</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(225, 90, 75, 0)</glowColor>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PeskyPersonae.Archivium.PlaceWorker_SingleArchiviumHubOnMap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
     <defName>PP_ProtoArchivium</defName>
     <label>proto-archivium</label>
-    <description>A compact Archivium relay built around two Sensus logic disks. A home colony can run 4 uplink slots on its own; powering a proto-archivium raises the base limit to 8 and holds 40 Engrams, with up to 4 conduit spires anywhere on the map adding +4 uplink and +5 Engram storage each (up to 24 uplink and 60 Engrams). Tier 1 through Tier 3 frames take 1, 2, and 3 uplink slots.\n\nThe hub produces 1.0 Engram a day and can take recorded field telemetry logs for more. You can spend stored Engrams on colony-wide Persona directives, upload pod training, or a counter-EMP pulse fired from the hub and its spires. Deconstructing returns all materials intact.</description>
+    <description>A mid-tier Archivium hub built around two Emulator protocores. Expands colony Persona uplink slots, links conduit spires, stores Engrams for directives, upload pods, and counter-EMP pulses, and refunds all materials when deconstructed.</description>
     <thingClass>PeskyPersonae.Archivium.Building_ProtoArchivium</thingClass>
     <tickerType>Rare</tickerType>
     <altitudeLayer>Building</altitudeLayer>
@@ -36,16 +109,17 @@
       </damageData>
     </graphicData>
     <statBases>
-      <MaxHitPoints>1100</MaxHitPoints>
-      <WorkToBuild>16000</WorkToBuild>
-      <Mass>140</Mass>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Mass>150</Mass>
       <Flammability>0.15</Flammability>
     </statBases>
     <costList>
-      <Steel>320</Steel>
-      <Plasteel>80</Plasteel>
-      <ComponentIndustrial>10</ComponentIndustrial>
-      <PP_Core_T1_Sensus>2</PP_Core_T1_Sensus>
+      <Steel>360</Steel>
+      <Plasteel>120</Plasteel>
+      <Gold>30</Gold>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <PP_Core_T2_Emulator>2</PP_Core_T2_Emulator>
     </costList>
     <resourcesFractionWhenDeconstructed>1</resourcesFractionWhenDeconstructed>
     <researchPrerequisites>
@@ -78,7 +152,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_ArchiviumCore</defName>
     <label>archivium core</label>
-    <description>The central core of a colony's Archivium network, built around an AI persona core. Each map can hold only one proto-archivium or Archivium core. Deconstructing returns all materials and the AI persona core intact.\n\nOn its own, the core gives 18 uplink slots, stores 100 Engrams, and generates 2.0 Engrams per day. Up to 12 powered conduit spires anywhere on the map add +4 uplink and +10 Engram storage each (up to 66 uplink), and up to 6 nearby cogitator racks connect through walls to add +25 storage and steady Engram output each. It doubles upload pod training speed and runs stronger Persona directives, wider counter-EMP pulses, and the Aegis barrier surge.</description>
+    <description>The central monument of a colony's Archivium network, built around an AI persona core. Links with conduit spires and cogitator racks to run high-bandwidth directives, faster skill uploads, wide counter-EMP pulses, and Aegis barrier surges. Refunds all materials on deconstruction.</description>
     <thingClass>PeskyPersonae.Archivium.Building_ArchiviumCore</thingClass>
     <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -168,12 +242,125 @@
       <li>PlaceWorker_ShowFacilitiesConnections</li>
       <li>PeskyPersonae.Archivium.PlaceWorker_SingleArchiviumHubOnMap</li>
     </placeWorkers>
+    <modExtensions>
+      <li Class="PeskyPersonae.Archivium.ArchiviumNetworkConfigExtension">
+        <colonyBaseAutonomousNodes>0</colonyBaseAutonomousNodes>
+        <scriptoriumBaseNodes>4</scriptoriumBaseNodes>
+        <scriptoriumMaxRelays>0</scriptoriumMaxRelays>
+        <uplinkBarColor>(0.878, 0.231, 0.188)</uplinkBarColor>
+        <uplinkBoosterNodes>1</uplinkBoosterNodes>
+        <maxUplinkBoosters>4</maxUplinkBoosters>
+        <protoBaseCapacity>40</protoBaseCapacity>
+        <protoSpireBonusCapacity>5</protoSpireBonusCapacity>
+        <protoPassiveEngramsPerDay>1.0</protoPassiveEngramsPerDay>
+        <corePassiveEngramsPerDay>2.0</corePassiveEngramsPerDay>
+        <baseCoreCapacity>100</baseCoreCapacity>
+        <extraCoreCapacity>50</extraCoreCapacity>
+        <rackBonusCapacity>25</rackBonusCapacity>
+        <conduitSpireBonusCapacity>10</conduitSpireBonusCapacity>
+        <protoArchiviumBaseNodes>8</protoArchiviumBaseNodes>
+        <protoArchiviumMaxRelays>4</protoArchiviumMaxRelays>
+        <archiviumCoreBaseNodes>18</archiviumCoreBaseNodes>
+        <archiviumCoreMaxRelays>12</archiviumCoreMaxRelays>
+        <conduitSpireNodes>4</conduitSpireNodes>
+        <legatusMobileRelayNodes>6</legatusMobileRelayNodes>
+        <maxRacksPerCore>6</maxRacksPerCore>
+        <baseRackSpPerDay>2.2</baseRackSpPerDay>
+        <rackDiminishingSlope>0.50</rackDiminishingSlope>
+        <rackMaintenanceDecayPerDay>0.20</rackMaintenanceDecayPerDay>
+        <rackMaintenanceWorkThreshold>0.65</rackMaintenanceWorkThreshold>
+        <rackMinMaintenanceFactor>0.15</rackMinMaintenanceFactor>
+        <rackOverheatTempC>45</rackOverheatTempC>
+        <rackOverheatFactor>0.50</rackOverheatFactor>
+        <laborOverclockProtoDrainPerDay>1.5</laborOverclockProtoDrainPerDay>
+        <laborOverclockCoreDrainPerDay>3.0</laborOverclockCoreDrainPerDay>
+        <combatAegisProtoDrainPerDay>2.0</combatAegisProtoDrainPerDay>
+        <combatAegisCoreDrainPerDay>4.0</combatAegisCoreDrainPerDay>
+        <uploadPodSpPerDay>12</uploadPodSpPerDay>
+        <uploadPodProtoSpPerDay>6</uploadPodProtoSpPerDay>
+        <decryptDurationTicks>15000</decryptDurationTicks>
+        <siphonDurationTicks>2500</siphonDurationTicks>
+        <siphonBaseEfficiency>0.25</siphonBaseEfficiency>
+        <maxSiphonEfficiency>0.85</maxSiphonEfficiency>
+        <siphonBaseHeatBurst>1800</siphonBaseHeatBurst>
+        <siphonHeatPerSecond>18</siphonHeatPerSecond>
+        <siphonWastepacksEmitted>2</siphonWastepacksEmitted>
+        <siphonSkillScale>0.30</siphonSkillScale>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PP_UplinkBooster</defName>
+    <label>uplink booster</label>
+    <description>A compact 1x1 signal booster that adds +1 Persona uplink slot to an active scriptorium, proto-archivium, or Archivium core. Up to 4 boosters can be active per hub.</description>
+    <thingClass>PeskyPersonae.Archivium.Building_UplinkBooster</thingClass>
+    <tickerType>Rare</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(1, 1)</size>
+    <rotatable>false</rotatable>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2419</uiOrder>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Things/Buildings/Archivium/UplinkBooster/UplinkBooster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1.5)</drawSize>
+      <drawOffset>(0, 0, 0.25)</drawOffset>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Mass>18</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>PP_Research_Classifier</li>
+    </researchPrerequisites>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>75</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
     <defName>PP_ConduitSpire</defName>
     <label>conduit spire</label>
-    <description>A transceiver pylon that extends a powered proto-archivium or Archivium core anywhere on the same map, regardless of distance or walls. Each powered spire adds +4 uplink capacity: a proto-archivium uses up to 4 spires (+5 Engram storage each), and an Archivium core uses up to 12 (+10 Engram storage each). Active spires also relay defensive pulses from the central hub, and colonists can uninstall and move them.</description>
+    <description>A map-wide transceiver pylon that adds uplink slots and Engram storage to an active proto-archivium or Archivium core, and relays defensive pulses.</description>
     <thingClass>PeskyPersonae.Archivium.Building_ConduitSpire</thingClass>
     <tickerType>Rare</tickerType>
     <altitudeLayer>Building</altitudeLayer>
@@ -240,7 +427,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_CogitatorRack</defName>
     <label>cogitator rack</label>
-    <description>A server rack that connects to a nearby Archivium core through walls, up to 6 per core. Each rack adds 25 Engram storage and generates Engrams while powered, though additional racks give diminishing returns. Colonists can uninstall and move it.\n\nRacks dump heavy heat into the room and lose half their output above 45 C. As maintenance drops, a crafter can service the rack with a recorded field telemetry log for bonus Engrams, or with an industrial component.</description>
+    <description>A heat-venting server rack that links through walls to a nearby Archivium core to expand Engram storage and passive output. Crafters service worn racks with a telemetry log or an industrial component.</description>
     <thingClass>PeskyPersonae.Archivium.Building_CogitatorRack</thingClass>
     <tickerType>Rare</tickerType>
     <altitudeLayer>Building</altitudeLayer>
@@ -318,8 +505,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PP_ArchiviumUploadPod</defName>
-    <label>archivium upload pod</label>
-    <description>A neural interface cradle for mechanical Personae. Requires a powered proto-archivium or Archivium core on the network.\n\nWhile a Persona rests inside, the pod spends stored Engrams to raise a chosen skill up to that core's skill cap (twice as fast on an Archivium core). Placed on a Persona with residual Collective encryption, it clears the encryption for free while keeping their skills and feeding bonus Engrams into the pool.</description>
+    <label>upload pod</label>
+    <description>A neural interface cradle connected to the Archivium network. Spends stored Engrams to train a chosen skill on an occupying Persona, or clears residual Collective encryption from captured units for bonus Engrams.</description>
     <thingClass>PeskyPersonae.Archivium.Building_ArchiviumUploadPod</thingClass>
     <containedPawnsSelectable>true</containedPawnsSelectable>
     <tickerType>Normal</tickerType>
@@ -389,7 +576,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_NeuralSiphon</defName>
     <label>neural siphon</label>
-    <description>A brain-scanning vat that strips skills from a living human and stores them as Engrams in the Archivium pool. The scan is always fatal. Each run vents a heavy burst of heat and leaves toxic wastepacks behind.\n\nA standalone siphon captures 25% of the subject's skill value, rising up to 85% with nearby synaptic amplifiers, cryo-stabilizers, and a multi-analyzer.</description>
+    <description>A fatal brain-scanning vat that converts a living human's skills into Archivium Engrams while venting heat and toxic wastepacks.</description>
     <thingClass>PeskyPersonae.Archivium.Building_NeuralSiphon</thingClass>
     <containedPawnsSelectable>true</containedPawnsSelectable>
     <tickerType>Normal</tickerType>
@@ -493,7 +680,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_SynapticAmplifier</defName>
     <label>synaptic amplifier</label>
-    <description>An induction coil built to pair with a nearby neural siphon. Each powered coil raises extraction efficiency by +10% (up to 4) and pushes heat into the room. Colonists can uninstall and move it.</description>
+    <description>A support induction coil that links to a nearby neural siphon to improve Engram extraction while pushing heat into the room.</description>
     <thingClass>Building</thingClass>
     <tickerType>Rare</tickerType>
     <altitudeLayer>Building</altitudeLayer>
@@ -561,12 +748,18 @@
     <placeWorkers>
       <li>PlaceWorker_ShowFacilitiesConnections</li>
     </placeWorkers>
+    <modExtensions>
+      <li Class="PeskyPersonae.Archivium.ArchiviumSiphonFacilityExtension">
+        <efficiencyBonus>0.10</efficiencyBonus>
+        <maxCounted>4</maxCounted>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
     <defName>PP_CryoStabilizer</defName>
     <label>cryo-stabilizer</label>
-    <description>A closed-loop chiller for a nearby neural siphon. Each powered unit raises extraction efficiency by +15% and cuts the siphon's heat burst by 35% (up to 2). Colonists can uninstall and move it.</description>
+    <description>A closed-loop chiller that links to a nearby neural siphon to boost Engram extraction and dampen cycle heat bursts.</description>
     <thingClass>Building</thingClass>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -626,6 +819,13 @@
     <placeWorkers>
       <li>PlaceWorker_ShowFacilitiesConnections</li>
     </placeWorkers>
+    <modExtensions>
+      <li Class="PeskyPersonae.Archivium.ArchiviumSiphonFacilityExtension">
+        <efficiencyBonus>0.15</efficiencyBonus>
+        <heatBurstReduction>0.35</heatBurstReduction>
+        <maxCounted>2</maxCounted>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

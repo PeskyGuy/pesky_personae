@@ -70,11 +70,18 @@
   <PP_RefitBodySection>Body form</PP_RefitBodySection>
   <PP_ReshellCompleted>{0} has been transferred into a new {1}.</PP_ReshellCompleted>
   <PP_CoreUpgradeCompleted>{0}'s core has been upgraded to {1}.</PP_CoreUpgradeCompleted>
+  <PP_ScriptoriumUplinkInspect>Archivium uplink: {0} / {1}</PP_ScriptoriumUplinkInspect>
   <PP_ArchiviumUplinkInspect>Archivium uplink: {0} / {1} ({2} spires)</PP_ArchiviumUplinkInspect>
+  <PP_UplinkGizmoTitle>Uplink</PP_UplinkGizmoTitle>
+  <PP_UplinkGizmoTip>Archivium uplink slots: {0} / {1} used\n{2}\n\nActive Personae reserve uplink slots by core tier (Classifier: 1, Emulator: 2, Sub-persona: 3, AI Persona: 0; Archivium transponder: -1). Unlinked Tier 1 to 3 frames drop to slower fallback routines.</PP_UplinkGizmoTip>
+  <PP_UplinkGizmoSourceLine>Building contribution: {0}</PP_UplinkGizmoSourceLine>
+  <PP_UplinkBoosterActiveInspect>Uplink booster: +1 capacity ({0} / {1} boosters active)</PP_UplinkBoosterActiveInspect>
+  <PP_UplinkBoosterCapReachedInspect>Standby: booster limit reached ({0} / {1} active)</PP_UplinkBoosterCapReachedInspect>
+  <PP_UplinkBoosterNoHubInspect>Requires a powered scriptorium, proto-archivium, or Archivium core on map</PP_UplinkBoosterNoHubInspect>
   <PP_ConduitSpireActiveInspect>Conduit uplink: +4 capacity ({0} / {1} spires active)</PP_ConduitSpireActiveInspect>
   <PP_ConduitSpireCapReachedInspect>Standby: spire limit reached ({0} / {1} active)</PP_ConduitSpireCapReachedInspect>
   <PP_ConduitSpireNoHubInspect>Requires a powered proto-archivium or Archivium core on map</PP_ConduitSpireNoHubInspect>
-  <PP_OnlyOneArchiviumHubPerMap>Only one proto-archivium or Archivium core allowed per map.</PP_OnlyOneArchiviumHubPerMap>
+  <PP_OnlyOneArchiviumHubPerMap>Only one scriptorium, proto-archivium, or Archivium core allowed per map.</PP_OnlyOneArchiviumHubPerMap>
   <PP_UpgradeProtoToCoreGizmo>Upgrade to Archivium core</PP_UpgradeProtoToCoreGizmo>
   <PP_UpgradeProtoToCoreGizmoDesc>Place a 9x9 Archivium core blueprint over this proto-archivium. Its AI persona core transfers into the upgrade, uplink stays online during construction, and frame materials are refunded when finished.</PP_UpgradeProtoToCoreGizmoDesc>
   <PP_UpgradeProtoBlocked>Cannot place 9x9 Archivium core upgrade: {0}</PP_UpgradeProtoBlocked>
@@ -105,10 +112,10 @@
   <PP_CounterPulseFiredMsg>{0} discharged a counter-EMP pulse: {1} Personae cleansed, {2} hostiles struck.</PP_CounterPulseFiredMsg>
   <PP_AegisSurgeFiredMsg>Archivium core surged Aegis barriers onto {0} Personae and struck {1} hostiles.</PP_AegisSurgeFiredMsg>
   <PP_AssimilateTelemetryGizmo>Assimilate telemetry</PP_AssimilateTelemetryGizmo>
-  <PP_AssimilateTelemetryGizmoDesc>Order a colonist to feed a recorded Sensus (+4), Imago (+8), or Animus (+14) telemetry log directly into the Archivium Engram pool.</PP_AssimilateTelemetryGizmoDesc>
+  <PP_AssimilateTelemetryGizmoDesc>Order a colonist to feed a recorded Classifier (+4), Emulator (+8), Sub-persona (+14), or Persona command (+22) log into the Archivium network's Engram pool.</PP_AssimilateTelemetryGizmoDesc>
   <PP_AssimilateMenuWorkerEntry>{0}: assimilate {1} (+{2} Engrams)</PP_AssimilateMenuWorkerEntry>
   <PP_AssimilateFloatMenu>Assimilate {0} (+{1} Engrams)</PP_AssimilateFloatMenu>
-  <PP_TelemetryAssimilatedMsg>{0} assimilated {1} into the Archivium (+{2} Engrams).</PP_TelemetryAssimilatedMsg>
+  <PP_TelemetryAssimilatedMsg>{0} assimilated {1} into the Archivium network (+{2} Engrams).</PP_TelemetryAssimilatedMsg>
   <PP_ArchiviumPoolFullReason>Archivium Engram pool is full</PP_ArchiviumPoolFullReason>
   <PP_NoTelemetryOnMapReason>No unreserved field telemetry logs on map</PP_NoTelemetryOnMapReason>
   <PP_ArchiviumCoreOffline>Offline: no power</PP_ArchiviumCoreOffline>
@@ -131,7 +138,7 @@
   <PP_UploadPodProgressInspect>Uploading {0}: Lv {1}/{2} ({3}, {4} Engrams/lvl)</PP_UploadPodProgressInspect>
   <PP_UploadPodDecryptInspect>Decrypting Collective core: {0} (+{1} Engrams on completion)</PP_UploadPodDecryptInspect>
   <PP_ArchiviumDecryptComplete>{0}'s Collective encryption has been cleared in the upload pod, yielding +{1} Engrams.</PP_ArchiviumDecryptComplete>
-  <PP_EncryptedCoreInspect>Encrypted Collective core: wipe at a gantry/assembly bay for a blank core, or install and decrypt in an upload pod for bonus Engrams.</PP_EncryptedCoreInspect>
+  <PP_EncryptedCoreInspect>Encrypted Collective core: wipe at an assembly bay for a blank core, or install and decrypt in an upload pod for bonus Engrams.</PP_EncryptedCoreInspect>
   <PP_UploadPodPoolEmpty>Paused: Engram pool is empty</PP_UploadPodPoolEmpty>
   <PP_UploadPodTargetInspect>Selected skill: {0}</PP_UploadPodTargetInspect>
   <PP_ArchiviumSiphonComplete>Neural siphon consumed {0}, adding +{1} Engrams to the Archivium ({2} efficiency).</PP_ArchiviumSiphonComplete>

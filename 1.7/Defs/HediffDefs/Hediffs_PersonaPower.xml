@@ -82,14 +82,14 @@
   <HediffDef>
     <defName>PP_ArchiviumUnlinked</defName>
     <label>archivium uplink lost</label>
-    <description>This frame has no active Archivium uplink slot. Local fallback routines slow work and movement until uplink capacity is freed or expanded with a proto-archivium, Archivium core, or conduit spires. Higher-tier cores lose less speed while offline.</description>
+    <description>This frame has no active Archivium uplink slot. Local fallback routines slow work and movement until uplink capacity is freed or expanded with a scriptorium, proto-archivium, Archivium core, or conduit spires. Higher-tier cores lose less speed while offline.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.65, 0.25)</defaultLabelColor>
     <isBad>true</isBad>
     <stages>
       <li>
         <minSeverity>0</minSeverity>
-        <label>sensus fallback</label>
+        <label>classifier fallback</label>
         <capMods>
           <li>
             <capacity>Moving</capacity>
@@ -102,7 +102,7 @@
       </li>
       <li>
         <minSeverity>1.5</minSeverity>
-        <label>imago fallback</label>
+        <label>emulator fallback</label>
         <capMods>
           <li>
             <capacity>Moving</capacity>
@@ -115,7 +115,7 @@
       </li>
       <li>
         <minSeverity>2.5</minSeverity>
-        <label>animus fallback</label>
+        <label>sub-persona fallback</label>
         <capMods>
           <li>
             <capacity>Moving</capacity>

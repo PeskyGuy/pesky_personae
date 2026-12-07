@@ -29,7 +29,7 @@
       <skillRequirements>
         <Crafting>6</Crafting>
       </skillRequirements>
-      <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+      <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
       <recipeUsers>
         <li>PP_ChassisGantry</li>
         <li>FabricationBench</li>
@@ -51,9 +51,9 @@
       <Crafting>5</Crafting>
     </skillRequirements>
     <recipeUsers>
-      <li>PP_Frame_T1_Sensus</li>
-      <li>PP_Frame_T2_Imago</li>
-      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T1_Classifier</li>
+      <li>PP_Frame_T2_Emulator</li>
+      <li>PP_Frame_T3_Subpersona</li>
       <li>PP_Frame_T4_Persona</li>
     </recipeUsers>
     <appliedOnFixedBodyParts>
@@ -71,12 +71,12 @@
     </tags>
   </HediffDef>
 
-  <!-- 1. Logistical Strider Governor -->
+  <!-- 1. Logistical Governor -->
   <HediffDef ParentName="PP_GovernorHediffBase">
     <defName>PP_Governor_Logistical</defName>
-    <label>logistical strider governor</label>
-    <labelNoun>a logistical strider governor</labelNoun>
-    <description>An installed behavioral governor chip tuned for hauling speed, carry weight, and battery efficiency. Only one behavioral governor can occupy the neural core matrix; installing another ejects this chip intact.</description>
+    <label>logistical governor</label>
+    <labelNoun>a logistical governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for hauling and travel.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Logistical</ThingDef>
       <GeneDef>PP_Gene_Gov_Logistical</GeneDef>
@@ -91,8 +91,8 @@
 
   <ThingDef ParentName="PP_PersonaGovernorItemBase">
     <defName>PP_Governor_Logistical</defName>
-    <label>logistical strider governor</label>
-    <description>A hot-swappable behavioral governor chip for Persona frames. Boosts movement speed, carry capacity, and battery efficiency while reducing learning speed and combat accuracy. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <label>logistical governor</label>
+    <description>A hot-swappable behavioral governor chip tuned for hauling, caravans, and battery endurance.</description>
     <descriptionHyperlinks>
       <RecipeDef>PP_Install_Governor_Logistical</RecipeDef>
       <GeneDef>PP_Gene_Gov_Logistical</GeneDef>
@@ -108,13 +108,13 @@
 
   <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
     <defName>PP_Install_Governor_Logistical</defName>
-    <label>install logistical strider governor</label>
-    <description>Slot a logistical strider governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <label>install logistical governor</label>
+    <description>Slot a logistical governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Logistical</ThingDef>
       <GeneDef>PP_Gene_Gov_Logistical</GeneDef>
     </descriptionHyperlinks>
-    <jobString>Installing logistical strider governor.</jobString>
+    <jobString>Installing logistical governor.</jobString>
     <ingredients>
       <li>
         <filter><thingDefs><li>PP_Governor_Logistical</li></thingDefs></filter>
@@ -131,22 +131,22 @@
 
   <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
     <defName>PP_Remove_Governor_Logistical</defName>
-    <label>remove logistical strider governor</label>
-    <description>Remove a logistical strider governor from a Persona frame.</description>
+    <label>remove logistical governor</label>
+    <description>Remove a logistical governor from a Persona frame.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Logistical</ThingDef>
       <HediffDef>PP_Governor_Logistical</HediffDef>
     </descriptionHyperlinks>
-    <jobString>Removing logistical strider governor.</jobString>
+    <jobString>Removing logistical governor.</jobString>
     <removesHediff>PP_Governor_Logistical</removesHediff>
   </RecipeDef>
 
-  <!-- 2. Artisan Precision Governor -->
+  <!-- 2. Artisan Governor -->
   <HediffDef ParentName="PP_GovernorHediffBase">
     <defName>PP_Governor_Artisan</defName>
-    <label>artisan precision governor</label>
-    <labelNoun>an artisan precision governor</labelNoun>
-    <description>An installed behavioral governor chip tuned for workshop labor, manipulation, and skill retention. Installing another behavioral governor ejects this chip intact.</description>
+    <label>artisan governor</label>
+    <labelNoun>an artisan governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for fine motor work and bench fabrication.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Artisan</ThingDef>
       <GeneDef>PP_Gene_Gov_Artisan</GeneDef>
@@ -161,8 +161,8 @@
 
   <ThingDef ParentName="PP_PersonaGovernorItemBase">
     <defName>PP_Governor_Artisan</defName>
-    <label>artisan precision governor</label>
-    <description>A hot-swappable behavioral governor chip for Persona frames. Increases global work speed, manipulation, and skill learning while slowing movement speed and weapon aim. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <label>artisan governor</label>
+    <description>A hot-swappable behavioral governor chip tuned for workshop fabrication and skill retention.</description>
     <descriptionHyperlinks>
       <RecipeDef>PP_Install_Governor_Artisan</RecipeDef>
       <GeneDef>PP_Gene_Gov_Artisan</GeneDef>
@@ -178,13 +178,13 @@
 
   <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
     <defName>PP_Install_Governor_Artisan</defName>
-    <label>install artisan precision governor</label>
-    <description>Slot an artisan precision governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <label>install artisan governor</label>
+    <description>Slot an artisan governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Artisan</ThingDef>
       <GeneDef>PP_Gene_Gov_Artisan</GeneDef>
     </descriptionHyperlinks>
-    <jobString>Installing artisan precision governor.</jobString>
+    <jobString>Installing artisan governor.</jobString>
     <ingredients>
       <li>
         <filter><thingDefs><li>PP_Governor_Artisan</li></thingDefs></filter>
@@ -201,22 +201,22 @@
 
   <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
     <defName>PP_Remove_Governor_Artisan</defName>
-    <label>remove artisan precision governor</label>
-    <description>Remove an artisan precision governor from a Persona frame.</description>
+    <label>remove artisan governor</label>
+    <description>Remove an artisan governor from a Persona frame.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Artisan</ThingDef>
       <HediffDef>PP_Governor_Artisan</HediffDef>
     </descriptionHyperlinks>
-    <jobString>Removing artisan precision governor.</jobString>
+    <jobString>Removing artisan governor.</jobString>
     <removesHediff>PP_Governor_Artisan</removesHediff>
   </RecipeDef>
 
-  <!-- 3. Vanguard Combat Governor -->
+  <!-- 3. Vanguard Governor -->
   <HediffDef ParentName="PP_GovernorHediffBase">
     <defName>PP_Governor_Vanguard</defName>
-    <label>vanguard combat governor</label>
-    <labelNoun>a vanguard combat governor</labelNoun>
-    <description>An installed behavioral governor chip tuned for weapon tracking, melee reflexes, and stagger recovery. Installing another behavioral governor ejects this chip intact.</description>
+    <label>vanguard governor</label>
+    <labelNoun>a vanguard governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for weapon tracking and combat reflexes.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Vanguard</ThingDef>
       <GeneDef>PP_Gene_Gov_Vanguard</GeneDef>
@@ -231,8 +231,8 @@
 
   <ThingDef ParentName="PP_PersonaGovernorItemBase">
     <defName>PP_Governor_Vanguard</defName>
-    <label>vanguard combat governor</label>
-    <description>A hot-swappable Spacer combat governor chip for Persona frames. Sharpens aim time, shooting and melee accuracy, and stagger recovery while slowing routine colony labor and increasing battery draw. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <label>vanguard governor</label>
+    <description>A hot-swappable Spacer combat governor chip tuned for target tracking and recoil recovery.</description>
     <descriptionHyperlinks>
       <RecipeDef>PP_Install_Governor_Vanguard</RecipeDef>
       <GeneDef>PP_Gene_Gov_Vanguard</GeneDef>
@@ -261,13 +261,13 @@
 
   <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
     <defName>PP_Install_Governor_Vanguard</defName>
-    <label>install vanguard combat governor</label>
-    <description>Slot a vanguard combat governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <label>install vanguard governor</label>
+    <description>Slot a vanguard governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Vanguard</ThingDef>
       <GeneDef>PP_Gene_Gov_Vanguard</GeneDef>
     </descriptionHyperlinks>
-    <jobString>Installing vanguard combat governor.</jobString>
+    <jobString>Installing vanguard governor.</jobString>
     <ingredients>
       <li>
         <filter><thingDefs><li>PP_Governor_Vanguard</li></thingDefs></filter>
@@ -284,22 +284,22 @@
 
   <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
     <defName>PP_Remove_Governor_Vanguard</defName>
-    <label>remove vanguard combat governor</label>
-    <description>Remove a vanguard combat governor from a Persona frame.</description>
+    <label>remove vanguard governor</label>
+    <description>Remove a vanguard governor from a Persona frame.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Vanguard</ThingDef>
       <HediffDef>PP_Governor_Vanguard</HediffDef>
     </descriptionHyperlinks>
-    <jobString>Removing vanguard combat governor.</jobString>
+    <jobString>Removing vanguard governor.</jobString>
     <removesHediff>PP_Governor_Vanguard</removesHediff>
   </RecipeDef>
 
-  <!-- 4. Bastion Aegis Governor -->
+  <!-- 4. Bastion Governor -->
   <HediffDef ParentName="PP_GovernorHediffBase">
     <defName>PP_Governor_Bastion</defName>
-    <label>bastion aegis governor</label>
-    <labelNoun>a bastion aegis governor</labelNoun>
-    <description>An installed behavioral governor chip that braces actuator stances and halves incoming EMP damage. Installing another behavioral governor ejects this chip intact.</description>
+    <label>bastion governor</label>
+    <labelNoun>a bastion governor</labelNoun>
+    <description>An installed behavioral governor chip tuned for armored stance bracing and EMP damping.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Bastion</ThingDef>
       <GeneDef>PP_Gene_Gov_Bastion</GeneDef>
@@ -321,8 +321,8 @@
 
   <ThingDef ParentName="PP_PersonaGovernorItemBase">
     <defName>PP_Governor_Bastion</defName>
-    <label>bastion aegis governor</label>
-    <description>A hot-swappable Spacer defensive governor chip for Persona frames. Adds sharp and blunt armor and cuts incoming EMP damage in half at the cost of slower movement and work speed. Installing a new governor automatically ejects any previous governor chip intact.</description>
+    <label>bastion governor</label>
+    <description>A hot-swappable Spacer defensive governor chip that braces joint servos under fire and damps EMP spikes.</description>
     <descriptionHyperlinks>
       <RecipeDef>PP_Install_Governor_Bastion</RecipeDef>
       <GeneDef>PP_Gene_Gov_Bastion</GeneDef>
@@ -351,13 +351,13 @@
 
   <RecipeDef ParentName="PP_SurgeryInstallGovernorBase">
     <defName>PP_Install_Governor_Bastion</defName>
-    <label>install bastion aegis governor</label>
-    <description>Slot a bastion aegis governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
+    <label>install bastion governor</label>
+    <description>Slot a bastion governor into a Persona's neural core matrix. Any previously installed behavioral governor is ejected intact.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Bastion</ThingDef>
       <GeneDef>PP_Gene_Gov_Bastion</GeneDef>
     </descriptionHyperlinks>
-    <jobString>Installing bastion aegis governor.</jobString>
+    <jobString>Installing bastion governor.</jobString>
     <ingredients>
       <li>
         <filter><thingDefs><li>PP_Governor_Bastion</li></thingDefs></filter>
@@ -374,13 +374,13 @@
 
   <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
     <defName>PP_Remove_Governor_Bastion</defName>
-    <label>remove bastion aegis governor</label>
-    <description>Remove a bastion aegis governor from a Persona frame.</description>
+    <label>remove bastion governor</label>
+    <description>Remove a bastion governor from a Persona frame.</description>
     <descriptionHyperlinks>
       <ThingDef>PP_Governor_Bastion</ThingDef>
       <HediffDef>PP_Governor_Bastion</HediffDef>
     </descriptionHyperlinks>
-    <jobString>Removing bastion aegis governor.</jobString>
+    <jobString>Removing bastion governor.</jobString>
     <removesHediff>PP_Governor_Bastion</removesHediff>
   </RecipeDef>
 

@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Mod-unique persona bionics -->
+
+  <!-- Kinetic Dynamo -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_KineticDynamo</defName>
+    <label>kinetic dynamo</label>
+    <labelNoun>a kinetic dynamo</labelNoun>
+    <description>An installed pelvic flywheel generator that harvests battery charge from walking and melee motion.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_KineticDynamo</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_KineticDynamo</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_KineticDynamo">
+        <chargePerDay>0.14</chargePerDay>
+        <tickInterval>250</tickInterval>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_KineticDynamo</defName>
+    <label>kinetic dynamo</label>
+    <description>A regenerative hip-joint flywheel generator that converts walking and melee motion into internal battery charge.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_KineticDynamo</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.4</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_KineticDynamo</defName>
+    <label>install kinetic dynamo</label>
+    <description>Install a kinetic dynamo into a Persona pelvic chassis.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_KineticDynamo</ThingDef>
+      <HediffDef>PP_Implant_KineticDynamo</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing kinetic dynamo.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_KineticDynamo</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_KineticDynamo</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Pelvis</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_KineticDynamo</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_KineticDynamo</defName>
+    <label>remove kinetic dynamo</label>
+    <description>Remove an installed kinetic dynamo from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_KineticDynamo</ThingDef>
+      <HediffDef>PP_Implant_KineticDynamo</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing kinetic dynamo.</jobString>
+    <removesHediff>PP_Implant_KineticDynamo</removesHediff>
+  </RecipeDef>
+
+  <!-- Autorepair Welders -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_AutorepairWelders</defName>
+    <label>autorepair welders</label>
+    <labelNoun>autorepair welders</labelNoun>
+    <description>Installed micro-welding armatures that mend hull wounds using battery reserves. Destroyed parts still require replacement prostheses.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_AutorepairWelders</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_AutorepairWelders</spawnThingOnRemoved>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_AutorepairWelders">
+        <healPerDay>32</healPerDay>
+        <batteryPerHp>0.002</batteryPerHp>
+        <minBatteryReserve>0.20</minBatteryReserve>
+        <tickInterval>250</tickInterval>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_AutorepairWelders</defName>
+    <label>autorepair welders</label>
+    <description>Self-guiding arc welders and solder feeders that mend mechanical frame wounds from internal battery reserves without repair kits.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_AutorepairWelders</RecipeDef>
+      <ThingDef>PP_RepairKit</ThingDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <PP_RepairKit>3</PP_RepairKit>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.8</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_AutorepairWelders</defName>
+    <label>install autorepair welders</label>
+    <description>Mount autorepair welders inside a Persona core housing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_AutorepairWelders</ThingDef>
+      <HediffDef>PP_Implant_AutorepairWelders</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing autorepair welders.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_AutorepairWelders</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_AutorepairWelders</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoreHousing</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_AutorepairWelders</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_AutorepairWelders</defName>
+    <label>remove autorepair welders</label>
+    <description>Remove installed autorepair welders from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_AutorepairWelders</ThingDef>
+      <HediffDef>PP_Implant_AutorepairWelders</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing autorepair welders.</jobString>
+    <removesHediff>PP_Implant_AutorepairWelders</removesHediff>
+  </RecipeDef>
+
+  <!-- Telemetry Blackbox -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_TelemetryBlackbox</defName>
+    <label>telemetry blackbox</label>
+    <labelNoun>a telemetry blackbox</labelNoun>
+    <description>An installed cranial flight recorder that accelerates field telemetry logging.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_TelemetryBlackbox</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_TelemetryBlackbox</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <GlobalLearningFactor>0.08</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaUtilityBionicExtension">
+        <telemetryGainMultiplier>1.50</telemetryGainMultiplier>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_TelemetryBlackbox</defName>
+    <label>telemetry blackbox</label>
+    <description>A dedicated sensor-bus flight recorder for Persona cranial housings that speeds up field telemetry collection.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_TelemetryBlackbox</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>15</Plasteel>
+      <Gold>1</Gold>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <Mass>0.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_TelemetryBlackbox</defName>
+    <label>install telemetry blackbox</label>
+    <description>Mount a telemetry blackbox inside a Persona armored cranium.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_TelemetryBlackbox</ThingDef>
+      <HediffDef>PP_Implant_TelemetryBlackbox</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing telemetry blackbox.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_TelemetryBlackbox</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_TelemetryBlackbox</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Skull</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_TelemetryBlackbox</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_TelemetryBlackbox</defName>
+    <label>remove telemetry blackbox</label>
+    <description>Remove an installed telemetry blackbox from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_TelemetryBlackbox</ThingDef>
+      <HediffDef>PP_Implant_TelemetryBlackbox</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing telemetry blackbox.</jobString>
+    <removesHediff>PP_Implant_TelemetryBlackbox</removesHediff>
+  </RecipeDef>
+
+  <!-- Uplink Transponder -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArchiviumTransponder</defName>
+    <label>uplink transponder</label>
+    <labelNoun>an uplink transponder</labelNoun>
+    <description>An installed packet-compression transceiver that reduces Archivium uplink load.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArchiviumTransponder</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArchiviumTransponder</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.06</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaUtilityBionicExtension">
+        <archiviumNodeDiscount>1</archiviumNodeDiscount>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUtilityToolItemBase">
+    <defName>PP_Implant_ArchiviumTransponder</defName>
+    <label>uplink transponder</label>
+    <description>A multiplexed transceiver module for Persona core housings that compresses Archivium uplink traffic.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ArchiviumTransponder</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Gold>2</Gold>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>0.6</Mass>
+    </statBases>
+    <recipeMaker>
+      <researchPrerequisite>PP_Research_ProtoArchivium</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArchiviumTransponder</defName>
+    <label>install uplink transponder</label>
+    <description>Mount an uplink transponder inside a Persona core housing.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArchiviumTransponder</ThingDef>
+      <HediffDef>PP_Implant_ArchiviumTransponder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing uplink transponder.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArchiviumTransponder</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArchiviumTransponder</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoreHousing</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArchiviumTransponder</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArchiviumTransponder</defName>
+    <label>remove uplink transponder</label>
+    <description>Remove an installed uplink transponder from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArchiviumTransponder</ThingDef>
+      <HediffDef>PP_Implant_ArchiviumTransponder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing uplink transponder.</jobString>
+    <removesHediff>PP_Implant_ArchiviumTransponder</removesHediff>
+  </RecipeDef>
+
+  <!-- Arc Discharge Coil -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArcDischargeCoil</defName>
+    <label>arc discharge coil</label>
+    <labelNoun>an arc discharge coil</labelNoun>
+    <description>An installed sternum induction coil that vents stored battery power as a close-range EMP pulse without stunning friendly pawns.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArcDischargeCoil</ThingDef>
+      <AbilityDef>PP_Ability_ArcDischarge</AbilityDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArcDischargeCoil</spawnThingOnRemoved>
+    <abilities>
+      <li>PP_Ability_ArcDischarge</li>
+    </abilities>
+    <stages>
+      <li>
+        <damageFactors>
+          <EMP>0.75</EMP>
+        </damageFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArcDischargeCoil</defName>
+    <label>arc discharge coil</label>
+    <description>A sternum-mounted EMP projector and surge arrestor for Persona frames.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_ArcDischargeCoil</RecipeDef>
+      <AbilityDef>PP_Ability_ArcDischarge</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <Gold>2</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.7</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArcDischargeCoil</defName>
+    <label>install arc discharge coil</label>
+    <description>Bolt an arc discharge coil onto a Persona sternum mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArcDischargeCoil</ThingDef>
+      <HediffDef>PP_Implant_ArcDischargeCoil</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing arc discharge coil.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArcDischargeCoil</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArcDischargeCoil</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Sternum</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArcDischargeCoil</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArcDischargeCoil</defName>
+    <label>remove arc discharge coil</label>
+    <description>Remove an installed arc discharge coil from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArcDischargeCoil</ThingDef>
+      <HediffDef>PP_Implant_ArcDischargeCoil</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing arc discharge coil.</jobString>
+    <removesHediff>PP_Implant_ArcDischargeCoil</removesHediff>
+  </RecipeDef>
+
+</Defs>

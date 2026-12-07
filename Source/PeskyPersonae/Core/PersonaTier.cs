@@ -4,9 +4,9 @@ namespace PeskyPersonae.Core
 {
     public enum PersonaTierKind
     {
-        Sensus = 1,
-        Imago = 2,
-        Animus = 3,
+        Classifier = 1,
+        Emulator = 2,
+        Subpersona = 3,
         Persona = 4
     }
 
@@ -98,8 +98,8 @@ namespace PeskyPersonae.Core
         private static readonly PersonaTierSpec[] Specs =
         {
             new PersonaTierSpec(
-                PersonaTierKind.Sensus,
-                "Sensus Core",
+                PersonaTierKind.Classifier,
+                "Classifier Core",
                 baselineSkillLevel: 4,
                 maxSkillLevel: 10,
                 learningFactor: 0.35f,
@@ -119,8 +119,8 @@ namespace PeskyPersonae.Core
                 defaultWorkScanBackoffTicks: 150,
                 WorkTags.Caring | WorkTags.Social | WorkTags.Artistic | WorkTags.Intellectual),
             new PersonaTierSpec(
-                PersonaTierKind.Imago,
-                "Imago Core",
+                PersonaTierKind.Emulator,
+                "Emulator Core",
                 baselineSkillLevel: 6,
                 maxSkillLevel: 15,
                 learningFactor: 0.70f,
@@ -140,8 +140,8 @@ namespace PeskyPersonae.Core
                 defaultWorkScanBackoffTicks: 0,
                 WorkTags.Artistic),
             new PersonaTierSpec(
-                PersonaTierKind.Animus,
-                "Animus Core",
+                PersonaTierKind.Subpersona,
+                "Sub-persona Core",
                 baselineSkillLevel: 8,
                 maxSkillLevel: 20,
                 learningFactor: 1.00f,
@@ -202,7 +202,7 @@ namespace PeskyPersonae.Core
         {
             if (ext == null)
             {
-                return GetDefaultSpec(PersonaTierKind.Sensus).BaselineSkillLevel;
+                return GetDefaultSpec(PersonaTierKind.Classifier).BaselineSkillLevel;
             }
 
             int raw = ext.baselineSkillLevel >= 0
@@ -221,13 +221,17 @@ namespace PeskyPersonae.Core
             return rawLevel > upper ? upper : rawLevel;
         }
 
-        public static float ComputePowerDrainPerTick(float baseDrainPerTick, float tierMultiplier, bool inStandby)
+        public static float ComputePowerDrainPerTick(
+            float baseDrainPerTick,
+            float tierMultiplier,
+            bool inStandby,
+            float standbyMultiplier = 0.25f)
         {
             if (baseDrainPerTick <= 0f || tierMultiplier <= 0f)
             {
                 return 0f;
             }
-            float activityScale = inStandby ? 0.25f : 1f;
+            float activityScale = inStandby ? standbyMultiplier : 1f;
             return baseDrainPerTick * tierMultiplier * activityScale;
         }
 
@@ -238,6 +242,13 @@ namespace PeskyPersonae.Core
 
         public static string GetChassisArmorName(int tier)
         {
+            ThingDef raceDef = PersonaUtility.GetFrameRaceForTier(tier);
+            PersonaTierExtension ext = raceDef?.GetModExtension<PersonaTierExtension>();
+            if (!string.IsNullOrEmpty(ext?.chassisArmorLabel))
+            {
+                return ext.chassisArmorLabel;
+            }
+
             switch (tier)
             {
                 case 1:
@@ -255,18 +266,25 @@ namespace PeskyPersonae.Core
 
         public static string GetCoreDisplayName(int tier)
         {
+            int clamped = tier < 1 ? 1 : (tier > 4 ? 4 : tier);
+            ThingDef coreDef = PersonaUtility.GetCoreDefForTier((PersonaTierKind)clamped);
+            if (!string.IsNullOrEmpty(coreDef?.label))
+            {
+                return coreDef.label;
+            }
+
             switch (tier)
             {
                 case 1:
-                    return "Sensus disk";
+                    return "Classifier disk";
                 case 2:
-                    return "Imago protocore";
+                    return "Emulator protocore";
                 case 3:
-                    return "Animus subcore";
+                    return "Sub-persona core";
                 case 4:
                     return "AI persona core";
                 default:
-                    return "Sensus disk";
+                    return "Classifier disk";
             }
         }
     }

@@ -29,7 +29,7 @@ namespace PeskyPersonae.Core
                 "Generate Biotech toxic wastepacks during fabrication and charging",
                 ref Settings.generateWastepacks);
             listing.CheckboxLabeled(
-                "Collapse Tier 1 (Sensus) units in top colonist bar",
+                "Collapse Tier 1 (Classifier) units in top colonist bar",
                 ref Settings.collapseLowTierColonistBar);
 
             listing.Gap(8f);

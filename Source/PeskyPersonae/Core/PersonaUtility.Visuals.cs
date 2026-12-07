@@ -230,16 +230,16 @@ namespace PeskyPersonae.Core
         {
             switch (tier)
             {
-                case PersonaTierKind.Sensus:
-                    return "PP_Backstory_Sensus";
-                case PersonaTierKind.Imago:
-                    return "PP_Backstory_Imago";
-                case PersonaTierKind.Animus:
-                    return "PP_Backstory_Animus";
+                case PersonaTierKind.Classifier:
+                    return "PP_Backstory_Classifier";
+                case PersonaTierKind.Emulator:
+                    return "PP_Backstory_Emulator";
+                case PersonaTierKind.Subpersona:
+                    return "PP_Backstory_Subpersona";
                 case PersonaTierKind.Persona:
                     return "PP_Backstory_Persona";
                 default:
-                    return "PP_Backstory_Sensus";
+                    return "PP_Backstory_Classifier";
             }
         }
 
@@ -247,16 +247,16 @@ namespace PeskyPersonae.Core
         {
             switch (tier)
             {
-                case PersonaTierKind.Sensus:
-                    return PersonaDefOf.PP_BS_Colony_Adult_Sensus ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Sensus");
-                case PersonaTierKind.Imago:
-                    return PersonaDefOf.PP_BS_Colony_Adult_Imago ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Imago");
-                case PersonaTierKind.Animus:
-                    return PersonaDefOf.PP_BS_Colony_Adult_Animus ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Animus");
+                case PersonaTierKind.Classifier:
+                    return PersonaDefOf.PP_BS_Colony_Adult_Classifier ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Classifier");
+                case PersonaTierKind.Emulator:
+                    return PersonaDefOf.PP_BS_Colony_Adult_Emulator ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Emulator");
+                case PersonaTierKind.Subpersona:
+                    return PersonaDefOf.PP_BS_Colony_Adult_Subpersona ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Subpersona");
                 case PersonaTierKind.Persona:
                     return PersonaDefOf.PP_BS_Colony_Adult_Persona ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Persona");
                 default:
-                    return PersonaDefOf.PP_BS_Colony_Adult_Sensus ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Sensus");
+                    return PersonaDefOf.PP_BS_Colony_Adult_Classifier ?? DefDatabase<BackstoryDef>.GetNamedSilentFail("PP_BS_Colony_Adult_Classifier");
             }
         }
 

@@ -113,7 +113,7 @@ namespace PeskyPersonae.Production
                 if (Mouse.IsOver(overRect))
                 {
                     Widgets.DrawHighlight(overRect);
-                    float remDays = PersonaTelemetryUtility.ComputeRemainingActiveWorkDays(coreTier, progress, weight);
+                    float remDays = PersonaTelemetryUtility.ComputeRemainingActiveWorkDays(coreTier, progress, weight, pawn);
                     string remText = ready
                         ? "0h"
                         : Mathf.CeilToInt(remDays * PersonaTelemetryUtility.TicksPerDay).ToStringTicksToPeriod(allowSeconds: false, shortForm: true);

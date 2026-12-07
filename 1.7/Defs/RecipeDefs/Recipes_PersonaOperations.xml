@@ -16,8 +16,8 @@
     <anesthetize>false</anesthetize>
     <surgeryOutcomeEffect IsNull="True" />
     <recipeUsers>
-      <li>PP_Frame_T2_Imago</li>
-      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T2_Emulator</li>
+      <li>PP_Frame_T3_Subpersona</li>
       <li>PP_Frame_T4_Persona</li>
     </recipeUsers>
     <modExtensions>
@@ -46,24 +46,24 @@
     <description>Move this Persona into a new Optio chassis without extracting its core. Keeps all skills, traits, gear, and implants, clears old frame damage, and salvages materials from the old body.</description>
     <workerClass>PeskyPersonae.Production.RecipeWorker_ReshellPersona</workerClass>
     <jobString>Re-shelling into optio frame.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <workAmount>4000</workAmount>
     <skillRequirements>
       <Crafting>6</Crafting>
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Chassis_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Chassis_T2_Emulator</li></thingDefs></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Chassis_T2_Imago</li>
+        <li>PP_Chassis_T2_Emulator</li>
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers>
-      <li>PP_Frame_T1_Sensus</li>
+      <li>PP_Frame_T1_Classifier</li>
     </recipeUsers>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaReshellExtension">
@@ -78,25 +78,25 @@
     <description>Move this Persona into a new Centurio chassis without extracting its core. Keeps all skills, traits, gear, and implants, clears old frame damage, and salvages materials from the old body.</description>
     <workerClass>PeskyPersonae.Production.RecipeWorker_ReshellPersona</workerClass>
     <jobString>Re-shelling into centurio frame.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <workAmount>5500</workAmount>
     <skillRequirements>
       <Crafting>8</Crafting>
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Chassis_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Chassis_T3_Subpersona</li></thingDefs></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Chassis_T3_Animus</li>
+        <li>PP_Chassis_T3_Subpersona</li>
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers>
-      <li>PP_Frame_T1_Sensus</li>
-      <li>PP_Frame_T2_Imago</li>
+      <li>PP_Frame_T1_Classifier</li>
+      <li>PP_Frame_T2_Emulator</li>
     </recipeUsers>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaReshellExtension">
@@ -128,9 +128,9 @@
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers>
-      <li>PP_Frame_T1_Sensus</li>
-      <li>PP_Frame_T2_Imago</li>
-      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T1_Classifier</li>
+      <li>PP_Frame_T2_Emulator</li>
+      <li>PP_Frame_T3_Subpersona</li>
     </recipeUsers>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaReshellExtension">
@@ -141,29 +141,29 @@
 
   <RecipeDef ParentName="PP_PersonaUpgradeSurgeryBase">
     <defName>PP_UpgradeCore_T1_To_T2</defName>
-    <label>upgrade sensus disk to imago protocore</label>
-    <description>Upgrade this unit's Sensus disk to an Imago protocore in place. Raises the skill cap to 15, enables passions and core recovery, and unlocks more work types. Requires an Optio frame or better.</description>
+    <label>upgrade classifier disk to emulator protocore</label>
+    <description>Upgrade this unit's Classifier disk to an Emulator protocore in place. Raises the skill cap to 15, enables passions and core recovery, and unlocks speech, medical, and research work. Requires an Optio frame or better.</description>
     <workerClass>PeskyPersonae.Production.RecipeWorker_UpgradePersonaCore</workerClass>
-    <jobString>Upgrading sensus disk to imago protocore.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <jobString>Upgrading classifier disk to emulator protocore.</jobString>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <workAmount>4500</workAmount>
     <skillRequirements>
       <Crafting>6</Crafting>
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T2_Emulator</li></thingDefs></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T2_Emulator</li>
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers>
-      <li>PP_Frame_T2_Imago</li>
-      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T2_Emulator</li>
+      <li>PP_Frame_T3_Subpersona</li>
       <li>PP_Frame_T4_Persona</li>
     </recipeUsers>
     <modExtensions>
@@ -176,11 +176,11 @@
 
   <RecipeDef ParentName="PP_PersonaUpgradeSurgeryBase">
     <defName>PP_UpgradeCore_T2_To_T3</defName>
-    <label>upgrade imago protocore to animus subcore</label>
-    <description>Upgrade this Persona's Imago protocore into an Animus subcore in place. Unlocks all work types, uncapped skills, and full social relationships. Requires a Centurio frame or better.</description>
+    <label>upgrade emulator protocore to sub-persona core</label>
+    <description>Upgrade this Persona's Emulator protocore into a Sub-persona core in place. Unlocks all work types, uncapped skills, and full social relationships. Requires a Centurio frame or better.</description>
     <workerClass>PeskyPersonae.Production.RecipeWorker_UpgradePersonaCore</workerClass>
-    <jobString>Upgrading imago protocore to animus subcore.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <jobString>Upgrading emulator protocore to sub-persona core.</jobString>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <workAmount>6500</workAmount>
     <skillRequirements>
       <Crafting>8</Crafting>
@@ -202,7 +202,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <recipeUsers>
-      <li>PP_Frame_T3_Animus</li>
+      <li>PP_Frame_T3_Subpersona</li>
       <li>PP_Frame_T4_Persona</li>
     </recipeUsers>
     <modExtensions>
@@ -215,10 +215,10 @@
 
   <RecipeDef ParentName="PP_PersonaUpgradeSurgeryBase">
     <defName>PP_UpgradeCore_T3_To_T4</defName>
-    <label>ascend animus subcore to AI persona core</label>
-    <description>Merge an AI persona core into this Animus subcore in place, keeping its identity while unlocking fast learning, inspirations, and mechlink use. Requires a Legatus frame.</description>
+    <label>ascend sub-persona core to AI persona core</label>
+    <description>Merge an AI persona core into this Sub-persona core in place, keeping its identity while unlocking fast learning, inspirations, and mechlink use. Requires a Legatus frame.</description>
     <workerClass>PeskyPersonae.Production.RecipeWorker_UpgradePersonaCore</workerClass>
-    <jobString>Ascending animus subcore to AI persona core.</jobString>
+    <jobString>Ascending sub-persona core to AI persona core.</jobString>
     <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
     <workAmount>9000</workAmount>
     <skillRequirements>

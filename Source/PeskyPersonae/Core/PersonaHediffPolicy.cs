@@ -5,9 +5,34 @@ using Verse;
 
 namespace PeskyPersonae.Core
 {
+    public class PersonaAllowedHediffExtension : DefModExtension
+    {
+    }
+
+    public class PersonaHediffPolicyExtension : DefModExtension
+    {
+        public List<string> allowedHediffPrefixes;
+        public List<string> mechanitorHediffs;
+        public List<string> blockedBiologicalHediffs;
+        public List<string> blockedBiologicalSubstrings;
+    }
+
     public static class PersonaHediffPolicy
     {
-        private static readonly HashSet<string> MechanitorHediffDefNames = new HashSet<string>(StringComparer.Ordinal)
+        private static readonly string[] DefaultAllowedPrefixes = { "PP_" };
+
+        private static readonly string[] DefaultBlockedSubstrings =
+        {
+            "Tolerance",
+            "Addiction",
+            "Luciferium",
+            "Hangover",
+            "Pregnant",
+            "Postpartum",
+            "Scar"
+        };
+
+        private static readonly HashSet<string> DefaultMechanitorHediffDefNames = new HashSet<string>(StringComparer.Ordinal)
         {
             "MechlinkImplant",
             "BandNode",
@@ -18,7 +43,7 @@ namespace PeskyPersonae.Core
             "MechRepairerImplant"
         };
 
-        private static readonly HashSet<string> BlockedBiologicalDefNames = new HashSet<string>(StringComparer.Ordinal)
+        private static readonly HashSet<string> DefaultBlockedBiologicalDefNames = new HashSet<string>(StringComparer.Ordinal)
         {
             "BloodLoss",
             "Hypothermia",
@@ -94,6 +119,56 @@ namespace PeskyPersonae.Core
             "Metalblood"
         };
 
+        private static PersonaHediffPolicyExtension GetPolicyExtension()
+        {
+            GeneDef gene = PersonaDefOf.PP_Gene_MechanicalPhysiology
+                ?? DefDatabase<GeneDef>.GetNamedSilentFail("PP_Gene_MechanicalPhysiology");
+            return gene?.GetModExtension<PersonaHediffPolicyExtension>();
+        }
+
+        public static bool IsAllowedMechanicalHediffDef(HediffDef def)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+
+            if (def.HasModExtension<PersonaAllowedHediffExtension>())
+            {
+                return true;
+            }
+
+            string defName = def.defName;
+            if (string.IsNullOrEmpty(defName))
+            {
+                return false;
+            }
+
+            PersonaHediffPolicyExtension ext = GetPolicyExtension();
+            if (ext?.allowedHediffPrefixes != null && ext.allowedHediffPrefixes.Count > 0)
+            {
+                for (int i = 0; i < ext.allowedHediffPrefixes.Count; i++)
+                {
+                    string prefix = ext.allowedHediffPrefixes[i];
+                    if (!string.IsNullOrEmpty(prefix) && defName.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            for (int i = 0; i < DefaultAllowedPrefixes.Length; i++)
+            {
+                if (defName.StartsWith(DefaultAllowedPrefixes[i], StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public static bool IsMechanitorHediff(Hediff hediff)
         {
             if (hediff == null)
@@ -127,8 +202,20 @@ namespace PeskyPersonae.Core
                 return false;
             }
 
-            return MechanitorHediffDefNames.Contains(defName)
-                || defName.IndexOf("Mechlink", StringComparison.OrdinalIgnoreCase) >= 0;
+            PersonaHediffPolicyExtension ext = GetPolicyExtension();
+            if (ext?.mechanitorHediffs != null && ext.mechanitorHediffs.Count > 0)
+            {
+                if (ext.mechanitorHediffs.Contains(defName))
+                {
+                    return true;
+                }
+            }
+            else if (DefaultMechanitorHediffDefNames.Contains(defName))
+            {
+                return true;
+            }
+
+            return defName.IndexOf("Mechlink", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         public static bool IsBiologicalHediff(Hediff hediff)
@@ -140,7 +227,7 @@ namespace PeskyPersonae.Core
             }
 
             string defName = def.defName ?? string.Empty;
-            if (defName.StartsWith("PP_", StringComparison.Ordinal) || IsMechanitorHediff(hediff))
+            if (IsAllowedMechanicalHediffDef(def) || IsMechanitorHediff(hediff))
             {
                 return false;
             }
@@ -177,20 +264,38 @@ namespace PeskyPersonae.Core
                 return true;
             }
 
-            if (BlockedBiologicalDefNames.Contains(defName))
+            PersonaHediffPolicyExtension ext = GetPolicyExtension();
+            if (ext?.blockedBiologicalHediffs != null && ext.blockedBiologicalHediffs.Count > 0)
+            {
+                if (ext.blockedBiologicalHediffs.Contains(defName))
+                {
+                    return true;
+                }
+            }
+            else if (DefaultBlockedBiologicalDefNames.Contains(defName))
             {
                 return true;
             }
 
-            if (defName.IndexOf("Tolerance", StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Addiction", StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Luciferium", StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Hangover", StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Pregnant", StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Postpartum", StringComparison.OrdinalIgnoreCase) >= 0
-                || defName.IndexOf("Scar", StringComparison.OrdinalIgnoreCase) >= 0)
+            if (ext?.blockedBiologicalSubstrings != null && ext.blockedBiologicalSubstrings.Count > 0)
             {
-                return true;
+                for (int i = 0; i < ext.blockedBiologicalSubstrings.Count; i++)
+                {
+                    string sub = ext.blockedBiologicalSubstrings[i];
+                    if (!string.IsNullOrEmpty(sub) && defName.IndexOf(sub, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            for (int i = 0; i < DefaultBlockedSubstrings.Length; i++)
+            {
+                if (defName.IndexOf(DefaultBlockedSubstrings[i], StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
             }
 
             return false;
@@ -203,8 +308,7 @@ namespace PeskyPersonae.Core
                 return true;
             }
 
-            string defName = hediff.def.defName ?? string.Empty;
-            if (defName.StartsWith("PP_", StringComparison.Ordinal))
+            if (IsAllowedMechanicalHediffDef(hediff.def))
             {
                 return true;
             }
@@ -244,8 +348,7 @@ namespace PeskyPersonae.Core
                 return false;
             }
 
-            string defName = hediff.def.defName ?? string.Empty;
-            if (defName.StartsWith("PP_", StringComparison.Ordinal) || IsMechanitorHediff(hediff))
+            if (IsAllowedMechanicalHediffDef(hediff.def) || IsMechanitorHediff(hediff))
             {
                 return false;
             }

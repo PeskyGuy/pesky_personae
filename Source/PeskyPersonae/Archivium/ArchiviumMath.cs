@@ -13,11 +13,77 @@ namespace PeskyPersonae.Archivium
         CombatAegis = 2
     }
 
+    public class ArchiviumSiphonFacilityExtension : DefModExtension
+    {
+        public float efficiencyBonus = 0f;
+        public float heatBurstReduction = 0f;
+        public int maxCounted = 4;
+    }
+
+    public class ArchiviumNetworkConfigExtension : DefModExtension
+    {
+        public int colonyBaseAutonomousNodes = ArchiviumMath.ColonyBaseAutonomousNodes;
+        public int scriptoriumBaseNodes = ArchiviumMath.ScriptoriumBaseNodes;
+        public int scriptoriumMaxRelays = ArchiviumMath.ScriptoriumMaxRelays;
+        public Color uplinkBarColor = ArchiviumMath.DefaultUplinkBarColor;
+        public int uplinkBoosterNodes = ArchiviumMath.UplinkBoosterNodes;
+        public int maxUplinkBoosters = ArchiviumMath.MaxUplinkBoosters;
+        public float protoBaseCapacity = ArchiviumMath.ProtoBaseCapacity;
+        public float protoSpireBonusCapacity = ArchiviumMath.ProtoSpireBonusCapacity;
+        public float protoPassiveEngramsPerDay = ArchiviumMath.ProtoPassiveEngramsPerDay;
+        public float corePassiveEngramsPerDay = ArchiviumMath.CorePassiveEngramsPerDay;
+        public float baseCoreCapacity = ArchiviumMath.BaseCoreCapacity;
+        public float extraCoreCapacity = ArchiviumMath.ExtraCoreCapacity;
+        public float rackBonusCapacity = ArchiviumMath.RackBonusCapacity;
+        public float conduitSpireBonusCapacity = ArchiviumMath.ConduitSpireBonusCapacity;
+        public int protoArchiviumBaseNodes = ArchiviumMath.ProtoArchiviumBaseNodes;
+        public int protoArchiviumMaxRelays = ArchiviumMath.ProtoArchiviumMaxRelays;
+        public int archiviumCoreBaseNodes = ArchiviumMath.ArchiviumCoreBaseNodes;
+        public int archiviumCoreMaxRelays = ArchiviumMath.ArchiviumCoreMaxRelays;
+        public int conduitSpireNodes = ArchiviumMath.ConduitSpireNodes;
+        public int legatusMobileRelayNodes = ArchiviumMath.LegatusMobileRelayNodes;
+        public int maxRacksPerCore = ArchiviumMath.MaxRacksPerCore;
+        public float baseRackSpPerDay = ArchiviumMath.BaseRackSpPerDay;
+        public float rackDiminishingSlope = ArchiviumMath.RackDiminishingSlope;
+        public float rackMaintenanceDecayPerDay = ArchiviumMath.RackMaintenanceDecayPerDay;
+        public float rackMaintenanceWorkThreshold = ArchiviumMath.RackMaintenanceWorkThreshold;
+        public float rackMinMaintenanceFactor = ArchiviumMath.RackMinMaintenanceFactor;
+        public float rackOverheatTempC = ArchiviumMath.RackOverheatTempC;
+        public float rackOverheatFactor = ArchiviumMath.RackOverheatFactor;
+        public float laborOverclockProtoDrainPerDay = ArchiviumMath.LaborOverclockProtoDrainPerDay;
+        public float laborOverclockCoreDrainPerDay = ArchiviumMath.LaborOverclockCoreDrainPerDay;
+        public float combatAegisProtoDrainPerDay = ArchiviumMath.CombatAegisProtoDrainPerDay;
+        public float combatAegisCoreDrainPerDay = ArchiviumMath.CombatAegisCoreDrainPerDay;
+        public float uploadPodSpPerDay = ArchiviumMath.UploadPodSpPerDay;
+        public float uploadPodProtoSpPerDay = ArchiviumMath.UploadPodProtoSpPerDay;
+        public int decryptDurationTicks = ArchiviumMath.DecryptDurationTicks;
+        public int siphonDurationTicks = ArchiviumMath.SiphonDurationTicks;
+        public float siphonBaseEfficiency = ArchiviumMath.SiphonBaseEfficiency;
+        public float maxSiphonEfficiency = ArchiviumMath.MaxSiphonEfficiency;
+        public float siphonBaseHeatBurst = ArchiviumMath.SiphonBaseHeatBurst;
+        public float siphonHeatPerSecond = 18f;
+        public int siphonWastepacksEmitted = 2;
+        public float siphonSkillScale = ArchiviumMath.SiphonSkillScale;
+    }
+
     public static class ArchiviumMath
     {
         public const float TicksPerDay = 60000f;
+        private static readonly ArchiviumNetworkConfigExtension FallbackConfig = new ArchiviumNetworkConfigExtension();
 
-        public const int ColonyBaseAutonomousNodes = 4;
+        public static ArchiviumNetworkConfigExtension GetConfig()
+        {
+            ThingDef coreDef = PeskyPersonae.Core.PersonaDefOf.PP_ArchiviumCore
+                ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_ArchiviumCore");
+            return coreDef?.GetModExtension<ArchiviumNetworkConfigExtension>() ?? FallbackConfig;
+        }
+
+        public const int ColonyBaseAutonomousNodes = 0;
+        public const int ScriptoriumBaseNodes = 4;
+        public const int ScriptoriumMaxRelays = 0;
+        public const int UplinkBoosterNodes = 1;
+        public const int MaxUplinkBoosters = 4;
+        public static readonly Color DefaultUplinkBarColor = new Color(0.878f, 0.231f, 0.188f);
 
         public const float ProtoBaseCapacity = 40f;
         public const float ProtoSpireBonusCapacity = 5f;
@@ -114,10 +180,11 @@ namespace PeskyPersonae.Archivium
                 return 0f;
             }
 
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
             int extraCores = Math.Max(0, activeCoreCount - 1);
             int racks = Math.Max(0, activeRackCount);
-            int relays = Math.Min(Math.Max(0, activeRelayCount), activeCoreCount * ArchiviumCoreMaxRelays);
-            return BaseCoreCapacity + (extraCores * ExtraCoreCapacity) + (racks * RackBonusCapacity) + (relays * ConduitSpireBonusCapacity);
+            int relays = Math.Min(Math.Max(0, activeRelayCount), activeCoreCount * cfg.archiviumCoreMaxRelays);
+            return cfg.baseCoreCapacity + (extraCores * cfg.extraCoreCapacity) + (racks * cfg.rackBonusCapacity) + (relays * cfg.conduitSpireBonusCapacity);
         }
 
         public static float ComputeNetworkMaxCapacity(
@@ -127,13 +194,14 @@ namespace PeskyPersonae.Archivium
             int coreRelays,
             int protoRelays)
         {
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
             float total = activeCoreCount > 0
                 ? ComputeMaxCapacity(activeCoreCount, activeRackCount, coreRelays)
                 : 0f;
             if (activeProtoCount > 0)
             {
-                int cappedProtoRelays = Math.Min(Math.Max(0, protoRelays), activeProtoCount * ProtoArchiviumMaxRelays);
-                total += (activeProtoCount * ProtoBaseCapacity) + (cappedProtoRelays * ProtoSpireBonusCapacity);
+                int cappedProtoRelays = Math.Min(Math.Max(0, protoRelays), activeProtoCount * cfg.protoArchiviumMaxRelays);
+                total += (activeProtoCount * cfg.protoBaseCapacity) + (cappedProtoRelays * cfg.protoSpireBonusCapacity);
             }
 
             return total;
@@ -146,23 +214,25 @@ namespace PeskyPersonae.Archivium
                 return hubNodeCap;
             }
 
-            return hasPlayerHomeMap ? ColonyBaseAutonomousNodes : 0;
+            return hasPlayerHomeMap ? GetConfig().colonyBaseAutonomousNodes : 0;
         }
 
         public static float ComputeHubPassiveEngramsPerDay(int activeCoreCount, int activeProtoCount)
         {
-            return (Math.Max(0, activeCoreCount) * CorePassiveEngramsPerDay)
-                + (Math.Max(0, activeProtoCount) * ProtoPassiveEngramsPerDay);
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
+            return (Math.Max(0, activeCoreCount) * cfg.corePassiveEngramsPerDay)
+                + (Math.Max(0, activeProtoCount) * cfg.protoPassiveEngramsPerDay);
         }
 
         public static float GetDirectiveDrainPerDay(ArchiviumDirectiveMode mode, bool hasArchiviumCore)
         {
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
             switch (mode)
             {
                 case ArchiviumDirectiveMode.LaborOverclock:
-                    return hasArchiviumCore ? LaborOverclockCoreDrainPerDay : LaborOverclockProtoDrainPerDay;
+                    return hasArchiviumCore ? cfg.laborOverclockCoreDrainPerDay : cfg.laborOverclockProtoDrainPerDay;
                 case ArchiviumDirectiveMode.CombatAegis:
-                    return hasArchiviumCore ? CombatAegisCoreDrainPerDay : CombatAegisProtoDrainPerDay;
+                    return hasArchiviumCore ? cfg.combatAegisCoreDrainPerDay : cfg.combatAegisProtoDrainPerDay;
                 default:
                     return 0f;
             }
@@ -170,6 +240,12 @@ namespace PeskyPersonae.Archivium
 
         public static float GetHubAssimilateEngrams(ThingDef itemDef)
         {
+            PeskyPersonae.Production.PersonaTelemetryExtension ext = itemDef?.GetModExtension<PeskyPersonae.Production.PersonaTelemetryExtension>();
+            if (ext != null && ext.hubEngramBonus > 0f)
+            {
+                return ext.hubEngramBonus;
+            }
+
             string dn = itemDef?.defName;
             if (string.IsNullOrEmpty(dn))
             {
@@ -178,11 +254,11 @@ namespace PeskyPersonae.Archivium
 
             switch (dn)
             {
-                case "PP_Telemetry_Sensus":
+                case "PP_Telemetry_Classifier":
                     return HubAssimilateEngramsT1;
-                case "PP_Telemetry_Imago":
+                case "PP_Telemetry_Emulator":
                     return HubAssimilateEngramsT2;
-                case "PP_Telemetry_Animus":
+                case "PP_Telemetry_Subpersona":
                     return HubAssimilateEngramsT3;
                 case "PP_Telemetry_Persona":
                     return HubAssimilateEngramsT4;
@@ -193,11 +269,18 @@ namespace PeskyPersonae.Archivium
 
         public static float GetUploadPodSpPerDay(bool hasActiveCore)
         {
-            return hasActiveCore ? UploadPodSpPerDay : UploadPodProtoSpPerDay;
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
+            return hasActiveCore ? cfg.uploadPodSpPerDay : cfg.uploadPodProtoSpPerDay;
         }
 
         public static float GetDecryptBonusEngrams(int coreTier)
         {
+            PeskyPersonae.Production.PersonaTelemetryExtension ext = PeskyPersonae.Production.PersonaTelemetryUtility.GetTelemetryExtension(coreTier - 1);
+            if (ext != null && ext.uploadDecryptBonus > 0f)
+            {
+                return ext.uploadDecryptBonus;
+            }
+
             switch (coreTier)
             {
                 case 2:
@@ -234,27 +317,64 @@ namespace PeskyPersonae.Archivium
                 return baseCost;
             }
 
-            return Math.Max(0, baseCost - PeskyPersonae.Health.PersonaUtilityBionics.ArchiviumTransponderNodeDiscount);
+            HediffDef transponderDef = PeskyPersonae.Core.PersonaDefOf.PP_Implant_ArchiviumTransponder
+                ?? DefDatabase<HediffDef>.GetNamedSilentFail("PP_Implant_ArchiviumTransponder");
+            int discount = transponderDef?.GetModExtension<PeskyPersonae.Health.PersonaUtilityBionicExtension>()?.archiviumNodeDiscount
+                ?? PeskyPersonae.Health.PersonaUtilityBionics.ArchiviumTransponderNodeDiscount;
+            return Math.Max(0, baseCost - Math.Max(0, discount));
         }
 
         public static int ComputeHubNodeCapacity(bool hasArchiviumCore, bool hasProtoArchivium, int poweredLinkedRelays)
         {
+            return ComputeHubNodeCapacity(hasArchiviumCore, hasProtoArchivium, hasScriptorium: false, poweredLinkedRelays);
+        }
+
+        public static int ComputeHubNodeCapacity(
+            bool hasArchiviumCore,
+            bool hasProtoArchivium,
+            bool hasScriptorium,
+            int poweredLinkedRelays,
+            int poweredBoosters = 0)
+        {
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
             int relays = Math.Max(0, poweredLinkedRelays);
+            int boosterBonus = Math.Min(Math.Max(0, poweredBoosters), Math.Max(0, cfg.maxUplinkBoosters)) * Math.Max(0, cfg.uplinkBoosterNodes);
             if (hasArchiviumCore)
             {
-                return ArchiviumCoreBaseNodes + (Math.Min(relays, ArchiviumCoreMaxRelays) * ConduitSpireNodes);
+                return cfg.archiviumCoreBaseNodes + (Math.Min(relays, cfg.archiviumCoreMaxRelays) * cfg.conduitSpireNodes) + boosterBonus;
             }
 
             if (hasProtoArchivium)
             {
-                return ProtoArchiviumBaseNodes + (Math.Min(relays, ProtoArchiviumMaxRelays) * ConduitSpireNodes);
+                return cfg.protoArchiviumBaseNodes + (Math.Min(relays, cfg.protoArchiviumMaxRelays) * cfg.conduitSpireNodes) + boosterBonus;
+            }
+
+            if (hasScriptorium)
+            {
+                return cfg.scriptoriumBaseNodes + (Math.Min(relays, cfg.scriptoriumMaxRelays) * cfg.conduitSpireNodes) + boosterBonus;
             }
 
             return 0;
         }
 
+        public static float ComputeUplinkBarFill(int usedNodes, int totalNodes)
+        {
+            if (totalNodes <= 0)
+            {
+                return 0f;
+            }
+
+            return Mathf.Clamp01((float)Math.Max(0, usedNodes) / totalNodes);
+        }
+
         public static float GetTelemetryBonusSkillPoints(ThingDef itemDef)
         {
+            PeskyPersonae.Production.PersonaTelemetryExtension ext = itemDef?.GetModExtension<PeskyPersonae.Production.PersonaTelemetryExtension>();
+            if (ext != null && ext.rackEngramBonus > 0f)
+            {
+                return ext.rackEngramBonus;
+            }
+
             string dn = itemDef?.defName;
             if (string.IsNullOrEmpty(dn))
             {
@@ -263,11 +383,11 @@ namespace PeskyPersonae.Archivium
 
             switch (dn)
             {
-                case "PP_Telemetry_Sensus":
+                case "PP_Telemetry_Classifier":
                     return TelemetryBonusSpT1;
-                case "PP_Telemetry_Imago":
+                case "PP_Telemetry_Emulator":
                     return TelemetryBonusSpT2;
-                case "PP_Telemetry_Animus":
+                case "PP_Telemetry_Subpersona":
                     return TelemetryBonusSpT3;
                 case "PP_Telemetry_Persona":
                     return TelemetryBonusSpT4;
@@ -279,23 +399,24 @@ namespace PeskyPersonae.Archivium
         public static float ComputeRackDiminishingFactor(int rankIndex)
         {
             int rank = rankIndex < 0 ? 0 : rankIndex;
-            return 1f / (1f + (RackDiminishingSlope * rank));
+            return 1f / (1f + (GetConfig().rackDiminishingSlope * rank));
         }
 
         public static float ComputeRackMaintenanceFactor(float maintenance)
         {
             float clamped = Mathf.Clamp01(maintenance);
-            return Mathf.Lerp(RackMinMaintenanceFactor, 1f, clamped);
+            return Mathf.Lerp(GetConfig().rackMinMaintenanceFactor, 1f, clamped);
         }
 
         public static float ComputeRackSpPerDay(int rankIndex, float maintenance, bool overheated)
         {
-            float rate = BaseRackSpPerDay
+            ArchiviumNetworkConfigExtension cfg = GetConfig();
+            float rate = cfg.baseRackSpPerDay
                 * ComputeRackDiminishingFactor(rankIndex)
                 * ComputeRackMaintenanceFactor(maintenance);
             if (overheated)
             {
-                rate *= RackOverheatFactor;
+                rate *= cfg.rackOverheatFactor;
             }
 
             return rate;

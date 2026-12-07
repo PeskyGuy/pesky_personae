@@ -9,6 +9,20 @@ namespace PeskyPersonae.Performance
 {
     public class JobGiver_PersonaManualStandby : ThinkNode_JobGiver
     {
+        public int expiryTicks = 600;
+
+        public JobGiver_PersonaManualStandby()
+        {
+            priority = 9.4f;
+        }
+
+        public override ThinkNode DeepCopy(bool resolve = true)
+        {
+            var copy = (JobGiver_PersonaManualStandby)base.DeepCopy(resolve);
+            copy.expiryTicks = expiryTicks;
+            return copy;
+        }
+
         public override float GetPriority(Pawn pawn)
         {
             if (pawn == null || pawn.Dead || pawn.Downed || pawn.Drafted)
@@ -17,7 +31,7 @@ namespace PeskyPersonae.Performance
             }
 
             CompPersonaFrame comp = pawn.TryGetComp<CompPersonaFrame>();
-            return comp != null && comp.manualStandby ? 9.4f : 0f;
+            return comp != null && comp.manualStandby ? priority : 0f;
         }
 
         protected override Job TryGiveJob(Pawn pawn)
@@ -34,7 +48,7 @@ namespace PeskyPersonae.Performance
             }
 
             Job job = JobMaker.MakeJob(PersonaDefOf.PP_Standby, pawn.Position);
-            job.expiryInterval = 600;
+            job.expiryInterval = expiryTicks > 0 ? expiryTicks : 600;
             job.checkOverrideOnExpire = true;
             return job;
         }
@@ -42,8 +56,18 @@ namespace PeskyPersonae.Performance
 
     public class JobGiver_PersonaStandby : ThinkNode_JobGiver
     {
-        private const float IdleTopOffThreshold = 0.95f;
-        private const float IdleJoyThreshold = 0.90f;
+        public float idleTopOffThreshold = 0.95f;
+        public float idleJoyThreshold = 0.90f;
+        public int standbyTicks = 240;
+
+        public override ThinkNode DeepCopy(bool resolve = true)
+        {
+            var copy = (JobGiver_PersonaStandby)base.DeepCopy(resolve);
+            copy.idleTopOffThreshold = idleTopOffThreshold;
+            copy.idleJoyThreshold = idleJoyThreshold;
+            copy.standbyTicks = standbyTicks;
+            return copy;
+        }
 
         protected override Job TryGiveJob(Pawn pawn)
         {
@@ -56,14 +80,14 @@ namespace PeskyPersonae.Performance
                 return null;
             }
 
-            if (pawn.needs?.joy != null && pawn.needs.joy.CurLevelPercentage < IdleJoyThreshold)
+            if (pawn.needs?.joy != null && pawn.needs.joy.CurLevelPercentage < idleJoyThreshold)
             {
                 return null;
             }
 
             Need_PersonaPower power = pawn.needs?.TryGetNeed<Need_PersonaPower>();
             if (power != null
-                && power.CurLevel < IdleTopOffThreshold
+                && power.CurLevel < idleTopOffThreshold
                 && PersonaDefOf.PP_RechargeAtPad != null
                 && PersonaChargerUtility.TryFindChargerFor(pawn, pawn, out Building_PersonaCharger charger, out IntVec3 cell))
             {
@@ -71,7 +95,7 @@ namespace PeskyPersonae.Performance
             }
 
             Job job = JobMaker.MakeJob(PersonaDefOf.PP_Standby, pawn.Position);
-            job.expiryInterval = 240;
+            job.expiryInterval = standbyTicks > 0 ? standbyTicks : 240;
             return job;
         }
     }
@@ -87,7 +111,8 @@ namespace PeskyPersonae.Performance
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            Toil standby = Toils_General.Wait(240);
+            int waitTicks = job != null && job.expiryInterval > 0 ? job.expiryInterval : 240;
+            Toil standby = Toils_General.Wait(waitTicks);
             standby.initAction = () =>
             {
                 CompPersonaFrame comp = pawn.TryGetComp<CompPersonaFrame>();

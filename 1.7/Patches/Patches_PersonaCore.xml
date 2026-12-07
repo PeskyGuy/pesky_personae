@@ -6,9 +6,9 @@
     <match Class="PatchOperationAdd">
       <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh"]/fixedIngredientFilter/disallowedThingDefs</xpath>
       <value>
-        <li>Corpse_PP_Frame_T1_Sensus</li>
-        <li>Corpse_PP_Frame_T2_Imago</li>
-        <li>Corpse_PP_Frame_T3_Animus</li>
+        <li>Corpse_PP_Frame_T1_Classifier</li>
+        <li>Corpse_PP_Frame_T2_Emulator</li>
+        <li>Corpse_PP_Frame_T3_Subpersona</li>
         <li>Corpse_PP_Frame_T4_Persona</li>
       </value>
     </match>
@@ -16,9 +16,9 @@
       <xpath>Defs/RecipeDef[defName="ButcherCorpseFlesh"]/fixedIngredientFilter</xpath>
       <value>
         <disallowedThingDefs>
-          <li>Corpse_PP_Frame_T1_Sensus</li>
-          <li>Corpse_PP_Frame_T2_Imago</li>
-          <li>Corpse_PP_Frame_T3_Animus</li>
+          <li>Corpse_PP_Frame_T1_Classifier</li>
+          <li>Corpse_PP_Frame_T2_Emulator</li>
+          <li>Corpse_PP_Frame_T3_Subpersona</li>
           <li>Corpse_PP_Frame_T4_Persona</li>
         </disallowedThingDefs>
       </value>
@@ -109,6 +109,52 @@
         <nullifyingGenes>
           <li MayRequire="Ludeon.RimWorld.Biotech">PP_Gene_MechanicalPhysiology</li>
         </nullifyingGenes>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Suppress sleep and shared-bed thoughts (WantToSleepWithSpouseOrLover, SharedBed, Slept*, SleepDisturbed, SleepSuppressor) via vanilla nullifyingGenes -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[(defName="WantToSleepWithSpouseOrLover" or defName="SharedBed" or defName="SleepDisturbed" or defName="SleptOutside" or defName="SleptOnGround" or defName="SleptInCold" or defName="SleptInHeat" or defName="SleptInBedroom" or defName="SleptInBarracks" or defName="SleptInRoomWithSlave" or defName="SleepSuppressor") and nullifyingGenes]/nullifyingGenes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThoughtDef[(defName="WantToSleepWithSpouseOrLover" or defName="SharedBed" or defName="SleepDisturbed" or defName="SleptOutside" or defName="SleptOnGround" or defName="SleptInCold" or defName="SleptInHeat" or defName="SleptInBedroom" or defName="SleptInBarracks" or defName="SleptInRoomWithSlave" or defName="SleepSuppressor") and nullifyingGenes]/nullifyingGenes</xpath>
+      <value>
+        <li MayRequire="Ludeon.RimWorld.Biotech">PP_Gene_MechanicalPhysiology</li>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[(defName="WantToSleepWithSpouseOrLover" or defName="SharedBed" or defName="SleepDisturbed" or defName="SleptOutside" or defName="SleptOnGround" or defName="SleptInCold" or defName="SleptInHeat" or defName="SleptInBedroom" or defName="SleptInBarracks" or defName="SleptInRoomWithSlave" or defName="SleepSuppressor") and not(nullifyingGenes)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThoughtDef[(defName="WantToSleepWithSpouseOrLover" or defName="SharedBed" or defName="SleepDisturbed" or defName="SleptOutside" or defName="SleptOnGround" or defName="SleptInCold" or defName="SleptInHeat" or defName="SleptInBedroom" or defName="SleptInBarracks" or defName="SleptInRoomWithSlave" or defName="SleepSuppressor") and not(nullifyingGenes)]</xpath>
+      <value>
+        <nullifyingGenes>
+          <li MayRequire="Ludeon.RimWorld.Biotech">PP_Gene_MechanicalPhysiology</li>
+        </nullifyingGenes>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Keep PP_Blocks_MechanoidSubstrate exclusive to Collective traders rather than generic ResourcesRaw/StoneBlocks stock generators -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef/stockGenerators/li[@Class="StockGenerator_Category" and (categoryDef="ResourcesRaw" or categoryDef="StoneBlocks") and excludedThingDefs]/excludedThingDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef/stockGenerators/li[@Class="StockGenerator_Category" and (categoryDef="ResourcesRaw" or categoryDef="StoneBlocks") and excludedThingDefs]/excludedThingDefs</xpath>
+      <value>
+        <li>PP_Blocks_MechanoidSubstrate</li>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TraderKindDef/stockGenerators/li[@Class="StockGenerator_Category" and (categoryDef="ResourcesRaw" or categoryDef="StoneBlocks") and not(excludedThingDefs)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TraderKindDef/stockGenerators/li[@Class="StockGenerator_Category" and (categoryDef="ResourcesRaw" or categoryDef="StoneBlocks") and not(excludedThingDefs)]</xpath>
+      <value>
+        <excludedThingDefs>
+          <li>PP_Blocks_MechanoidSubstrate</li>
+        </excludedThingDefs>
       </value>
     </match>
   </Operation>

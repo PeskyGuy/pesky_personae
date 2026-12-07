@@ -10,8 +10,29 @@
     <minIntelligence>Humanlike</minIntelligence>
     <onlyIfCausedByGene>true</onlyIfCausedByGene>
     <listPriority>950</listPriority>
+    <fallPerDay>0.62</fallPerDay>
     <major>true</major>
     <showForCaravanMembers>true</showForCaravanMembers>
+    <modExtensions>
+      <li Class="PeskyPersonae.Needs.PersonaPowerNeedExtension">
+        <lowPowerThreshold>0.15</lowPowerThreshold>
+        <lowPowerClearThreshold>0.20</lowPowerClearThreshold>
+        <dormancyThreshold>0.001</dormancyThreshold>
+        <dormancyClearThreshold>0.05</dormancyClearThreshold>
+        <standbyDrainMultiplier>0.25</standbyDrainMultiplier>
+        <rechargeSeekThreshold>0.30</rechargeSeekThreshold>
+        <powerCellFallbackThreshold>0.25</powerCellFallbackThreshold>
+        <fullChargeContinueThreshold>0.995</fullChargeContinueThreshold>
+        <downedCarryChargeThreshold>0.95</downedCarryChargeThreshold>
+        <jobOverrideCooldownTicks>600</jobOverrideCooldownTicks>
+        <minEnergyUsageFactor>0.10</minEnergyUsageFactor>
+        <maxAutoPackedCells>1</maxAutoPackedCells>
+        <minPowerToPackCell>0.50</minPowerToPackCell>
+        <packCheckCooldownTicks>2500</packCheckCooldownTicks>
+        <powerCellSearchDistance>40</powerCellSearchDistance>
+        <chargeBatchTicks>15</chargeBatchTicks>
+      </li>
+    </modExtensions>
   </NeedDef>
 
 </Defs>

@@ -61,25 +61,44 @@ namespace PeskyPersonae.WD2Compat
         }
     }
 
+    public class PersonaFactoryConfigExtension : DefModExtension
+    {
+        public int maxPersonaTier = PersonaWD2Math.MaxFactoryPersonaTier;
+        public int productionStepTicks = 2500;
+        public float t1SkillPerExtraUnit = 15f;
+        public float t2SkillPerExtraUnit = 25f;
+        public float t3SkillPerExtraUnit = 40f;
+    }
+
     public static class PersonaWD2Math
     {
         public const int MaxFactoryPersonaTier = 3;
         public const int TicksPerDay = 60000;
 
+        private static readonly PersonaFactoryConfigExtension FallbackFactoryConfig = new PersonaFactoryConfigExtension();
+
+        public static PersonaFactoryConfigExtension GetFactoryConfig(WorldObjectDef factoryDef = null)
+        {
+            WorldObjectDef resolved = factoryDef ?? DefDatabase<WorldObjectDef>.GetNamedSilentFail("PP_WD_Outpost_PersonaFactory");
+            return resolved?.GetModExtension<PersonaFactoryConfigExtension>() ?? FallbackFactoryConfig;
+        }
+
         public static int ClampFactoryTier(int tier, int maxUnlockedTier)
         {
-            int max = Mathf.Clamp(maxUnlockedTier, 1, MaxFactoryPersonaTier);
+            int maxCap = Math.Max(1, GetFactoryConfig().maxPersonaTier);
+            int max = Mathf.Clamp(maxUnlockedTier, 1, maxCap);
             return Mathf.Clamp(tier, 1, max);
         }
 
         public static int ComputeFactoryPersonaCount(int tier, float craftingSkillSum, float outputMultiplier)
         {
-            int clampedTier = Mathf.Clamp(tier, 1, MaxFactoryPersonaTier);
+            PersonaFactoryConfigExtension cfg = GetFactoryConfig();
+            int clampedTier = Mathf.Clamp(tier, 1, Math.Max(1, cfg.maxPersonaTier));
             float skillPerExtraUnit = clampedTier switch
             {
-                1 => 15f,
-                2 => 25f,
-                _ => 40f
+                1 => cfg.t1SkillPerExtraUnit > 0f ? cfg.t1SkillPerExtraUnit : 15f,
+                2 => cfg.t2SkillPerExtraUnit > 0f ? cfg.t2SkillPerExtraUnit : 25f,
+                _ => cfg.t3SkillPerExtraUnit > 0f ? cfg.t3SkillPerExtraUnit : 40f
             };
 
             float safeSkill = craftingSkillSum > 0f ? craftingSkillSum : 0f;
@@ -105,9 +124,9 @@ namespace PeskyPersonae.WD2Compat
         {
             return Mathf.Clamp(tier, 1, MaxFactoryPersonaTier) switch
             {
-                2 => "T2 Imago",
-                3 => "T3 Animus",
-                _ => "T1 Sensus"
+                2 => "T2 Emulator",
+                3 => "T3 Sub-persona",
+                _ => "T1 Classifier"
             };
         }
 

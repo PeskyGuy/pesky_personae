@@ -8,9 +8,9 @@ namespace PeskyPersonae.Core
     {
         public static ThingDef AIPersonaCore;
 
-        public static ThingDef PP_Frame_T1_Sensus;
-        public static ThingDef PP_Frame_T2_Imago;
-        public static ThingDef PP_Frame_T3_Animus;
+        public static ThingDef PP_Frame_T1_Classifier;
+        public static ThingDef PP_Frame_T2_Emulator;
+        public static ThingDef PP_Frame_T3_Subpersona;
         public static ThingDef PP_Frame_T4_Persona;
 
         public static PawnKindDef PP_PawnKind_T1;
@@ -39,31 +39,32 @@ namespace PeskyPersonae.Core
         public static HeadTypeDef PP_Head_Mili;
         public static HeadTypeDef PP_Head_Sentry;
 
-        public static ThingDef PP_Chassis_T1_Sensus;
-        public static ThingDef PP_Chassis_T2_Imago;
-        public static ThingDef PP_Chassis_T3_Animus;
+        public static ThingDef PP_Chassis_T1_Classifier;
+        public static ThingDef PP_Chassis_T2_Emulator;
+        public static ThingDef PP_Chassis_T3_Subpersona;
         public static ThingDef PP_Chassis_T4_Persona;
 
-        public static ThingDef PP_Core_T1_Sensus;
-        public static ThingDef PP_Core_T2_Imago;
-        public static ThingDef PP_Core_T3_Animus;
+        public static ThingDef PP_Core_T1_Classifier;
+        public static ThingDef PP_Core_T2_Emulator;
+        public static ThingDef PP_Core_T3_Subpersona;
 
         public static ThingDef PP_RepairKit;
         public static ThingDef PP_PowerCell;
 
-        public static ThingDef PP_Telemetry_Sensus;
-        public static ThingDef PP_Telemetry_Imago;
-        public static ThingDef PP_Telemetry_Animus;
+        public static ThingDef PP_Telemetry_Classifier;
+        public static ThingDef PP_Telemetry_Emulator;
+        public static ThingDef PP_Telemetry_Subpersona;
         public static ThingDef PP_Telemetry_Persona;
 
         public static SpecialThingFilterDef PP_AllowImprintedCores;
         public static SpecialThingFilterDef PP_AllowBlankCores;
 
+        public static ResearchProjectDef PP_Research_Classifier;
         public static ResearchProjectDef PP_Research_ProtoArchivium;
-        public static ResearchProjectDef PP_Research_Imago;
+        public static ResearchProjectDef PP_Research_Emulator;
         public static ResearchProjectDef PP_Research_Augments;
         public static ResearchProjectDef PP_Research_AutoGestation;
-        public static ResearchProjectDef PP_Research_Animus;
+        public static ResearchProjectDef PP_Research_Subpersona;
         public static ResearchProjectDef PP_Research_Amalgamation;
         public static ResearchProjectDef PP_Research_Archivium;
         public static ResearchProjectDef PP_Research_Persona;
@@ -126,6 +127,8 @@ namespace PeskyPersonae.Core
         public static RecipeDef PP_Make_RepairKit_Substrate;
         public static BiomeDef PP_Biome_MechanoidSubstrate;
 
+        public static ThingDef PP_Scriptorium;
+        public static ThingDef PP_UplinkBooster;
         public static ThingDef PP_ProtoArchivium;
         public static ThingDef PP_ConduitSpire;
         public static ThingDef PP_ArchiviumCore;
@@ -171,9 +174,9 @@ namespace PeskyPersonae.Core
         public static ThoughtDef PP_Thought_CollectiveEncryption;
 
         public static BackstoryDef PP_BS_Colony_Childhood;
-        public static BackstoryDef PP_BS_Colony_Adult_Sensus;
-        public static BackstoryDef PP_BS_Colony_Adult_Imago;
-        public static BackstoryDef PP_BS_Colony_Adult_Animus;
+        public static BackstoryDef PP_BS_Colony_Adult_Classifier;
+        public static BackstoryDef PP_BS_Colony_Adult_Emulator;
+        public static BackstoryDef PP_BS_Colony_Adult_Subpersona;
         public static BackstoryDef PP_BS_Colony_Adult_Persona;
 
         [MayRequireBiotech]

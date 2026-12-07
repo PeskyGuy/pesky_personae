@@ -38,15 +38,15 @@
         <countRange>8~22</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T1_Sensus</thingDef>
+        <thingDef>PP_Chassis_T1_Classifier</thingDef>
         <countRange>1~3</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T2_Imago</thingDef>
+        <thingDef>PP_Chassis_T2_Emulator</thingDef>
         <countRange>0~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T1_Sensus</thingDef>
+        <thingDef>PP_Core_T1_Classifier</thingDef>
         <countRange>1~3</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
@@ -87,15 +87,15 @@
         <countRange>10~24</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T2_Imago</thingDef>
+        <thingDef>PP_Chassis_T2_Emulator</thingDef>
         <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T3_Animus</thingDef>
+        <thingDef>PP_Chassis_T3_Subpersona</thingDef>
         <countRange>0~1</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T2_Imago</thingDef>
+        <thingDef>PP_Core_T2_Emulator</thingDef>
         <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_Category">
@@ -134,23 +134,23 @@
         <countRange>4~10</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Sensus</thingDef>
+        <thingDef>PP_Telemetry_Classifier</thingDef>
         <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Imago</thingDef>
+        <thingDef>PP_Telemetry_Emulator</thingDef>
         <countRange>0~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Animus</thingDef>
+        <thingDef>PP_Telemetry_Subpersona</thingDef>
         <countRange>0~1</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T2_Imago</thingDef>
+        <thingDef>PP_Core_T2_Emulator</thingDef>
         <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T3_Animus</thingDef>
+        <thingDef>PP_Core_T3_Subpersona</thingDef>
         <countRange>0~1</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
@@ -205,7 +205,7 @@
         <countRange>2~6</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Sensus</thingDef>
+        <thingDef>PP_Telemetry_Classifier</thingDef>
         <countRange>0~1</countRange>
       </li>
     </stockGenerators>
@@ -256,39 +256,39 @@
         <countRange>14~32</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T1_Sensus</thingDef>
+        <thingDef>PP_Chassis_T1_Classifier</thingDef>
         <countRange>2~4</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T2_Imago</thingDef>
+        <thingDef>PP_Chassis_T2_Emulator</thingDef>
         <countRange>1~3</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Chassis_T3_Animus</thingDef>
+        <thingDef>PP_Chassis_T3_Subpersona</thingDef>
         <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T1_Sensus</thingDef>
+        <thingDef>PP_Core_T1_Classifier</thingDef>
         <countRange>2~4</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T2_Imago</thingDef>
+        <thingDef>PP_Core_T2_Emulator</thingDef>
         <countRange>1~3</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Core_T3_Animus</thingDef>
+        <thingDef>PP_Core_T3_Subpersona</thingDef>
         <countRange>0~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Sensus</thingDef>
+        <thingDef>PP_Telemetry_Classifier</thingDef>
         <countRange>1~3</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Imago</thingDef>
+        <thingDef>PP_Telemetry_Emulator</thingDef>
         <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>PP_Telemetry_Animus</thingDef>
+        <thingDef>PP_Telemetry_Subpersona</thingDef>
         <countRange>0~1</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">

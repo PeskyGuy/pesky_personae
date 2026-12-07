@@ -37,7 +37,7 @@
 
   <WorkGiverDef>
     <defName>PP_DoBillsAutoGestator</defName>
-    <label>load personae auto-gestator</label>
+    <label>load auto-gestator</label>
     <giverClass>WorkGiver_DoBill</giverClass>
     <workType>Smithing</workType>
     <priorityInType>74</priorityInType>
@@ -55,7 +55,7 @@
 
   <WorkGiverDef>
     <defName>PP_RepairPersonaEmergency</defName>
-    <label>repair damaged persona frames urgently</label>
+    <label>urgently repair persona frames</label>
     <giverClass>PeskyPersonae.Health.WorkGiver_RepairPersonaEmergency</giverClass>
     <workType>Crafting</workType>
     <emergency>true</emergency>

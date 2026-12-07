@@ -9,6 +9,26 @@ using Verse.AI;
 
 namespace PeskyPersonae.Needs
 {
+    public class PersonaPowerNeedExtension : DefModExtension
+    {
+        public float lowPowerThreshold = Need_PersonaPower.LowPowerThreshold;
+        public float lowPowerClearThreshold = 0.20f;
+        public float dormancyThreshold = Need_PersonaPower.DormancyThreshold;
+        public float dormancyClearThreshold = 0.05f;
+        public float standbyDrainMultiplier = 0.25f;
+        public float rechargeSeekThreshold = JobGiver_RechargePersonaPower.RechargeSeekThreshold;
+        public float powerCellFallbackThreshold = JobGiver_RechargePersonaPower.PowerCellFallbackThreshold;
+        public float fullChargeContinueThreshold = JobGiver_RechargePersonaPower.FullChargeContinueThreshold;
+        public float downedCarryChargeThreshold = FloatMenuOptionProvider_CarryPersonaToCharger.DownedCarryChargeThreshold;
+        public int jobOverrideCooldownTicks = 600;
+        public float minEnergyUsageFactor = 0.1f;
+        public int maxAutoPackedCells = JobGiver_PackPowerCell.MaxAutoPackedCells;
+        public float minPowerToPackCell = JobGiver_PackPowerCell.MinPowerToPackCell;
+        public int packCheckCooldownTicks = JobGiver_PackPowerCell.PackCheckCooldownTicks;
+        public float powerCellSearchDistance = 40f;
+        public int chargeBatchTicks = 15;
+    }
+
     public class Need_PersonaPower : Need
     {
         public const float BaseFallPerDay = 0.62f;
@@ -16,10 +36,14 @@ namespace PeskyPersonae.Needs
         public const float DormancyThreshold = 0.001f;
         private const float NeedIntervalTicks = 150f;
         private const float TicksPerDay = 60000f;
-        private const float LowPowerClearThreshold = 0.20f;
-        private const int JobOverrideCooldownTicks = 600;
+        private const float DefaultLowPowerClearThreshold = 0.20f;
+        private const int DefaultJobOverrideCooldownTicks = 600;
+
+        private static readonly PersonaPowerNeedExtension FallbackConfig = new PersonaPowerNeedExtension();
 
         private CompPersonaFrame cachedFrameComp;
+        private NeedDef cachedConfigDef;
+        private PersonaPowerNeedExtension cachedConfig;
         private bool powerHediffStateChecked;
         private bool hasActivePowerHediff;
         private bool wasBelowSeekThreshold;
@@ -30,6 +54,31 @@ namespace PeskyPersonae.Needs
         {
             threshPercents = new System.Collections.Generic.List<float> { LowPowerThreshold };
         }
+
+        public static PersonaPowerNeedExtension GetConfig(NeedDef needDef = null)
+        {
+            NeedDef resolved = needDef ?? PersonaDefOf.PP_Need_Power ?? DefDatabase<NeedDef>.GetNamedSilentFail("PP_Need_Power");
+            return resolved?.GetModExtension<PersonaPowerNeedExtension>() ?? FallbackConfig;
+        }
+
+        public PersonaPowerNeedExtension Config
+        {
+            get
+            {
+                if (cachedConfig == null || cachedConfigDef != def)
+                {
+                    cachedConfigDef = def;
+                    cachedConfig = GetConfig(def);
+                }
+                return cachedConfig;
+            }
+        }
+
+        public float EffectiveFallPerDay => (def != null && def.fallPerDay > 0f) ? def.fallPerDay : BaseFallPerDay;
+
+        public float EffectiveLowPowerThreshold => Config.lowPowerThreshold;
+
+        public float EffectiveDormancyThreshold => Config.dormancyThreshold;
 
         public override float MaxLevel => 1f;
 
@@ -51,9 +100,9 @@ namespace PeskyPersonae.Needs
             }
         }
 
-        public bool IsLowPower => CurLevel <= LowPowerThreshold;
+        public bool IsLowPower => CurLevel <= EffectiveLowPowerThreshold;
 
-        public bool IsDormant => CurLevel <= DormancyThreshold;
+        public bool IsDormant => CurLevel <= EffectiveDormancyThreshold;
 
         public override void SetInitialLevel()
         {
@@ -67,12 +116,18 @@ namespace PeskyPersonae.Needs
                 return;
             }
 
+            PersonaPowerNeedExtension cfg = Config;
+            if (threshPercents != null && threshPercents.Count == 1)
+            {
+                threshPercents[0] = cfg.lowPowerThreshold;
+            }
+
             CompPersonaFrame comp = GetFrameComp();
             bool inStandby = comp != null && (comp.isInStandby || comp.manualStandby);
             float tierMultiplier = GetEffectiveDrainMultiplier();
 
-            float basePerTick = BaseFallPerDay / TicksPerDay;
-            float drain = PersonaTierMetrics.ComputePowerDrainPerTick(basePerTick, tierMultiplier, inStandby) * NeedIntervalTicks;
+            float basePerTick = EffectiveFallPerDay / TicksPerDay;
+            float drain = PersonaTierMetrics.ComputePowerDrainPerTick(basePerTick, tierMultiplier, inStandby, cfg.standbyDrainMultiplier) * NeedIntervalTicks;
             CurLevel = Math.Max(0f, CurLevel - drain);
 
             if (comp != null && pawn != null && pawn.Spawned && !pawn.Dead && !pawn.Downed && pawn.Faction == Faction.OfPlayer)
@@ -80,7 +135,7 @@ namespace PeskyPersonae.Needs
                 comp.AccumulateFieldTelemetry(NeedIntervalTicks, inStandby, IsDormant);
             }
 
-            if (CurLevel <= LowPowerThreshold && pawn != null && !pawn.Spawned && pawn.IsCaravanMember())
+            if (CurLevel <= cfg.lowPowerThreshold && pawn != null && !pawn.Spawned && pawn.IsCaravanMember())
             {
                 TryConsumeCarriedPowerCell();
             }
@@ -188,7 +243,8 @@ namespace PeskyPersonae.Needs
                 return false;
             }
 
-            bool belowSeek = power.CurLevel <= JobGiver_RechargePersonaPower.RechargeSeekThreshold;
+            PersonaPowerNeedExtension cfg = power.Config;
+            bool belowSeek = power.CurLevel <= cfg.rechargeSeekThreshold;
             if (belowSeek && hasRechargeOption)
             {
                 return true;
@@ -207,8 +263,9 @@ namespace PeskyPersonae.Needs
 
         private void TryInterruptForUrgentPersonaNeeds()
         {
-            bool belowSeek = CurLevel <= JobGiver_RechargePersonaPower.RechargeSeekThreshold;
-            bool isLow = CurLevel <= LowPowerThreshold;
+            PersonaPowerNeedExtension cfg = Config;
+            bool belowSeek = CurLevel <= cfg.rechargeSeekThreshold;
+            bool isLow = CurLevel <= cfg.lowPowerThreshold;
             bool crossedDown = (belowSeek && !wasBelowSeekThreshold) || (isLow && !wasLowPower);
             wasBelowSeekThreshold = belowSeek;
             wasLowPower = isLow;
@@ -224,16 +281,17 @@ namespace PeskyPersonae.Needs
                 return;
             }
 
+            int cooldown = cfg.jobOverrideCooldownTicks > 0 ? cfg.jobOverrideCooldownTicks : DefaultJobOverrideCooldownTicks;
             bool hasRechargeOption = belowSeek && JobGiver_RechargePersonaPower.HasAvailableRechargeOption(pawn, this);
             bool needSelfRepair = !hasRechargeOption && JobGiver_PersonaSelfRepair.ShouldInterruptCurrentJobForSelfRepair(pawn);
             if (ShouldTriggerJobOverride(pawn, this, hasRechargeOption, needSelfRepair))
             {
-                nextJobOverrideCheckTick = now + JobOverrideCooldownTicks;
+                nextJobOverrideCheckTick = now + cooldown;
                 pawn.jobs.CheckForJobOverride();
             }
             else if (belowSeek)
             {
-                nextJobOverrideCheckTick = now + JobOverrideCooldownTicks;
+                nextJobOverrideCheckTick = now + cooldown;
             }
         }
 
@@ -244,7 +302,7 @@ namespace PeskyPersonae.Needs
                 : 1f;
             if (pawn != null && pawn.Spawned && StatDefOf.MechEnergyUsageFactor != null)
             {
-                tierMult *= Math.Max(0.1f, pawn.GetStatValue(StatDefOf.MechEnergyUsageFactor));
+                tierMult *= Math.Max(Config.minEnergyUsageFactor, pawn.GetStatValue(StatDefOf.MechEnergyUsageFactor));
             }
             return tierMult;
         }
@@ -256,8 +314,10 @@ namespace PeskyPersonae.Needs
                 return;
             }
 
+            PersonaPowerNeedExtension cfg = Config;
+            float lowClear = cfg.lowPowerClearThreshold > 0f ? cfg.lowPowerClearThreshold : DefaultLowPowerClearThreshold;
             float level = CurLevel;
-            if (powerHediffStateChecked && !hasActivePowerHediff && level > LowPowerClearThreshold)
+            if (powerHediffStateChecked && !hasActivePowerHediff && level > lowClear)
             {
                 if (comp != null)
                 {
@@ -266,11 +326,11 @@ namespace PeskyPersonae.Needs
                 return;
             }
 
-            bool dormant = level <= DormancyThreshold;
-            bool lowPower = level <= LowPowerThreshold;
+            bool dormant = level <= cfg.dormancyThreshold;
+            bool lowPower = level <= cfg.lowPowerThreshold;
 
-            bool hasDormancy = SyncHediff(PersonaDefOf.PP_PowerDormancy, dormant, clearBelow: 0.05f);
-            bool hasLow = SyncHediff(PersonaDefOf.PP_LowPower, lowPower && !dormant, clearBelow: LowPowerClearThreshold);
+            bool hasDormancy = SyncHediff(PersonaDefOf.PP_PowerDormancy, dormant, clearBelow: cfg.dormancyClearThreshold);
+            bool hasLow = SyncHediff(PersonaDefOf.PP_LowPower, lowPower && !dormant, clearBelow: lowClear);
             hasActivePowerHediff = hasDormancy || hasLow;
             powerHediffStateChecked = true;
 
@@ -284,7 +344,9 @@ namespace PeskyPersonae.Needs
         {
             float tierMult = GetEffectiveDrainMultiplier();
             CompPersonaFrame comp = GetFrameComp();
-            string mode = (comp != null && comp.isInStandby) ? "Standby (0.25x)" : "Active (1.0x)";
+            string mode = (comp != null && comp.isInStandby)
+                ? $"Standby ({Config.standbyDrainMultiplier:0.##}x)"
+                : "Active (1.0x)";
             return $"{LabelCap}: {CurLevelPercentage.ToStringPercent()}\n{def.description}\n\nDrain multiplier: {tierMult:0.##}x ({mode})";
         }
 

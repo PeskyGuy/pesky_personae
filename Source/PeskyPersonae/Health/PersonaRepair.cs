@@ -46,8 +46,9 @@ namespace PeskyPersonae.Health
                 return true;
             }
 
+            PersonaRepairKitExtension cfg = PersonaProductionMath.GetRepairConfig();
             SummaryHealthHandler summary = pawn.health?.summaryHealth;
-            if (summary != null && pawn.RaceProps?.body != null && summary.SummaryHealthPercent <= UrgentRepairHealthThreshold)
+            if (summary != null && pawn.RaceProps?.body != null && summary.SummaryHealthPercent <= cfg.urgentHealthThreshold)
             {
                 return true;
             }
@@ -64,7 +65,7 @@ namespace PeskyPersonae.Health
                 if (hediffs[i] is Hediff_Injury injury && injury.Severity > 0f)
                 {
                     totalInjury += injury.Severity;
-                    if (totalInjury >= UrgentRepairInjuryDamageThreshold)
+                    if (totalInjury >= cfg.urgentInjuryDamageThreshold)
                     {
                         return true;
                     }
@@ -446,11 +447,15 @@ namespace PeskyPersonae.Health
     public class JobGiver_PersonaSelfRepair : ThinkNode_JobGiver
     {
         public bool urgentOnly;
+        public float urgentPriority = 9.55f;
+        public float normalPriority = 9.2f;
 
         public override ThinkNode DeepCopy(bool resolve = true)
         {
             var copy = (JobGiver_PersonaSelfRepair)base.DeepCopy(resolve);
             copy.urgentOnly = urgentOnly;
+            copy.urgentPriority = urgentPriority;
+            copy.normalPriority = normalPriority;
             return copy;
         }
 
@@ -463,10 +468,10 @@ namespace PeskyPersonae.Health
 
             if (PersonaRepairUtility.NeedsUrgentMechanicalRepair(pawn))
             {
-                return 9.55f;
+                return urgentPriority;
             }
 
-            return urgentOnly ? 0f : 9.2f;
+            return urgentOnly ? 0f : normalPriority;
         }
 
         public static bool ShouldInterruptCurrentJobForSelfRepair(Pawn pawn)
@@ -590,7 +595,8 @@ namespace PeskyPersonae.Health
                     pawn.rotationTracker.FaceTarget(target);
                 }
 
-                pawn.skills?.Learn(SkillDefOf.Crafting, 0.05f);
+                PersonaRepairKitExtension cfg = PersonaProductionMath.GetRepairConfig();
+                pawn.skills?.Learn(SkillDefOf.Crafting, cfg.craftingXpPerTick);
 
                 if (PersonaRepairUtility.GetFirstRepairableInjury(target) != null)
                 {
@@ -603,7 +609,7 @@ namespace PeskyPersonae.Health
                             return;
                         }
 
-                        comp.repairMaterialCredit += PersonaProductionMath.RepairKitHpBudget;
+                        comp.repairMaterialCredit += cfg.hpBudget;
                     }
 
                     if (PersonaRepairUtility.ApplyInjuryRepairTick(target, pawn, hasRepairKit: true))

@@ -5,6 +5,7 @@ using HarmonyLib;
 using PeskyPersonae.Core;
 using PeskyPersonae.Health;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using Verse.AI;
 
@@ -318,6 +319,72 @@ namespace PeskyPersonae.HarmonyPatches
                 {
                     __result = true;
                 }
+            }
+        }
+
+        [HarmonyPatch(typeof(ThoughtWorker_WantToSleepWithSpouseOrLover), "CurrentStateInternal")]
+        public static class Patch_ThoughtWorker_WantToSleepWithSpouseOrLover
+        {
+            public static void Postfix(Pawn p, ref ThoughtState __result)
+            {
+                if (!__result.Active || p == null)
+                {
+                    return;
+                }
+
+                if (PersonaUtility.HasMechanicalPhysiology(p))
+                {
+                    __result = ThoughtState.Inactive;
+                    return;
+                }
+
+                List<DirectPawnRelation> partners = LovePartnerRelationUtility.ExistingLovePartners(p, allowDead: false);
+                if (partners.NullOrEmpty())
+                {
+                    return;
+                }
+
+                bool isSlave = p.IsSlaveOfColony;
+                for (int i = 0; i < partners.Count; i++)
+                {
+                    Pawn other = partners[i]?.otherPawn;
+                    if (other == null
+                        || !other.IsColonist
+                        || other.IsWorldPawn()
+                        || other.relations == null
+                        || !other.relations.everSeenByPlayer
+                        || isSlave != other.IsSlaveOfColony)
+                    {
+                        continue;
+                    }
+
+                    if (PersonaUtility.HasMechanicalPhysiology(other)
+                        || other.RaceProps?.needsRest == false
+                        || other.needs?.rest == null)
+                    {
+                        continue;
+                    }
+
+                    if (p.ownership?.OwnedBed != null && p.ownership.OwnedBed == other.ownership?.OwnedBed)
+                    {
+                        return;
+                    }
+
+                    if (p.ownership?.OwnedRoom != null && p.ownership.OwnedRoom == other.ownership?.OwnedRoom)
+                    {
+                        return;
+                    }
+
+                    HistoryEventDef evtDef = partners[i].def == PawnRelationDefOf.Spouse
+                        ? HistoryEventDefOf.SharedBed_Spouse
+                        : HistoryEventDefOf.SharedBed_NonSpouse;
+                    if (new HistoryEvent(evtDef, p.Named(HistoryEventArgsNames.Doer)).DoerWillingToDo())
+                    {
+                        return;
+                    }
+                }
+
+                __result = ThoughtState.Inactive;
             }
         }
     }

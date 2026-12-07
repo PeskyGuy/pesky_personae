@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Persona mechanitor augments -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_InductionConduit</defName>
+    <label>induction conduit</label>
+    <labelNoun>an induction conduit</labelNoun>
+    <description>An installed induction conduit for beaming battery charge to friendly mechanoids.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_InductionConduit</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_InductionConduit</spawnThingOnRemoved>
+    <tags>
+      <li>PersonaMechInduction</li>
+    </tags>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_TransferMechEnergy</abilityDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_InductionConduit</defName>
+    <label>induction conduit</label>
+    <description>A high-output transfer coil for mechanitor Personae that beams battery charge into friendly mechanoids.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_InductionConduit</RecipeDef>
+      <AbilityDef>PP_Ability_TransferMechEnergy</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Gold>5</Gold>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>2.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_InductionConduit</defName>
+    <label>install induction conduit</label>
+    <description>Install an induction conduit into a mechanitor Persona's thoracic frame.</description>
+    <workerClass>PeskyPersonae.Health.Recipe_InstallPersonaMechanitorImplant</workerClass>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_InductionConduit</ThingDef>
+      <HediffDef>PP_Implant_InductionConduit</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing induction conduit.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_InductionConduit</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_InductionConduit</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_InductionConduit</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaMechInduction</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_InductionConduit</defName>
+    <label>remove induction conduit</label>
+    <description>Remove an induction conduit from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_InductionConduit</ThingDef>
+      <HediffDef>PP_Implant_InductionConduit</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing induction conduit.</jobString>
+    <removesHediff>PP_Implant_InductionConduit</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_BandwidthArray</defName>
+    <label>bandwidth array</label>
+    <labelNoun>a bandwidth array</labelNoun>
+    <description>An installed mechband transceiver array.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_BandwidthArray</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_BandwidthArray</spawnThingOnRemoved>
+    <tags>
+      <li>PersonaBandwidthArray</li>
+    </tags>
+    <stages>
+      <li>
+        <statOffsets>
+          <MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">4</MechBandwidth>
+          <MechControlGroups MayRequire="Ludeon.RimWorld.Biotech">1</MechControlGroups>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.30</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_BandwidthArray</defName>
+    <label>bandwidth array</label>
+    <description>An internal mechband transceiver for mechanitor Personae.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_BandwidthArray</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <Gold>10</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>3</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_BandwidthArray</defName>
+    <label>install bandwidth array</label>
+    <description>Install a bandwidth array into a mechanitor Persona's core housing.</description>
+    <workerClass>PeskyPersonae.Health.Recipe_InstallPersonaMechanitorImplant</workerClass>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BandwidthArray</ThingDef>
+      <HediffDef>PP_Implant_BandwidthArray</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing bandwidth array.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_BandwidthArray</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_BandwidthArray</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CoreHousing</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_BandwidthArray</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaBandwidthArray</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_BandwidthArray</defName>
+    <label>remove bandwidth array</label>
+    <description>Remove a bandwidth array from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_BandwidthArray</ThingDef>
+      <HediffDef>PP_Implant_BandwidthArray</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing bandwidth array.</jobString>
+    <removesHediff>PP_Implant_BandwidthArray</removesHediff>
+  </RecipeDef>
+
+  <HediffDef>
+    <defName>PP_Hediff_MechOverclock</defName>
+    <label>overclocked</label>
+    <description>Temporarily pushed past normal operating limits by a Persona command pulse.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.85, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.25</MoveSpeed>
+          <WorkSpeedGlobal>1.25</WorkSpeedGlobal>
+          <AimingDelayFactor>0.80</AimingDelayFactor>
+          <RangedCooldownFactor>0.80</RangedCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_MechOverclock</defName>
+    <label>overclock transmitter</label>
+    <labelNoun>an overclock transmitter</labelNoun>
+    <description>An installed command transmitter that broadcasts short-range overclock pulses to friendly mechanoids.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_MechOverclock</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_MechOverclock</spawnThingOnRemoved>
+    <tags>
+      <li>PersonaMechOverclock</li>
+    </tags>
+    <comps>
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_MechOverclock</abilityDef>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_MechOverclock</defName>
+    <label>overclock transmitter</label>
+    <description>A short-range command transmitter for mechanitor Personae that broadcasts an overclock pulse to nearby friendly mechanoids.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_MechOverclock</RecipeDef>
+      <AbilityDef>PP_Ability_MechOverclock</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Gold>5</Gold>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>1.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_MechOverclock</defName>
+    <label>install overclock transmitter</label>
+    <description>Install an overclock transmitter into a mechanitor Persona's armored cranium.</description>
+    <workerClass>PeskyPersonae.Health.Recipe_InstallPersonaMechanitorImplant</workerClass>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_MechOverclock</ThingDef>
+      <HediffDef>PP_Implant_MechOverclock</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing overclock transmitter.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_MechOverclock</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_MechOverclock</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Skull</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_MechOverclock</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaMechOverclock</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_MechOverclock</defName>
+    <label>remove overclock transmitter</label>
+    <description>Remove an overclock transmitter from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_MechOverclock</ThingDef>
+      <HediffDef>PP_Implant_MechOverclock</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing overclock transmitter.</jobString>
+    <removesHediff>PP_Implant_MechOverclock</removesHediff>
+  </RecipeDef>
+
+</Defs>

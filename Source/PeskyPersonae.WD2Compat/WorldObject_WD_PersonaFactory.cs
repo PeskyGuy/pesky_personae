@@ -11,7 +11,7 @@ namespace PeskyPersonae.WD2Compat
 {
     /// <summary>
     /// World Domination 2.0 outpost that periodically manufactures mechanical Persona colonists.
-    /// Produces T1 Sensus at baseline and unlocks T2 Imago and T3 Animus via outpost upgrades.
+    /// Produces T1 Classifier at baseline and unlocks T2 Emulator and T3 Sub-persona via outpost upgrades.
     /// </summary>
     public class WorldObject_WD_PersonaFactory : WorldObject_WD_Outpost
     {
@@ -102,9 +102,15 @@ namespace PeskyPersonae.WD2Compat
                 return;
             }
 
+            int stepTicks = PersonaWD2Math.GetFactoryConfig(def).productionStepTicks;
+            if (stepTicks <= 0)
+            {
+                stepTicks = ProductionStepTicks;
+            }
+
             int ticksGame = Find.TickManager?.TicksGame ?? 0;
             int offset = (ID ^ (ID >> 8)) & 0x7FF;
-            if ((ticksGame + offset) % ProductionStepTicks != 0)
+            if ((ticksGame + offset) % stepTicks != 0)
             {
                 return;
             }
@@ -114,7 +120,7 @@ namespace PeskyPersonae.WD2Compat
                 return;
             }
 
-            factoryTicksLeft -= ProductionStepTicks;
+            factoryTicksLeft -= stepTicks;
             if (factoryTicksLeft <= 0)
             {
                 if (TryProducePersonaeBatch())
@@ -123,7 +129,7 @@ namespace PeskyPersonae.WD2Compat
                 }
                 else
                 {
-                    factoryTicksLeft = ProductionStepTicks;
+                    factoryTicksLeft = stepTicks;
                 }
             }
         }

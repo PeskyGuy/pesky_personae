@@ -4,7 +4,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_SubstrateConduitWall</defName>
     <label>substrate conduit wall</label>
-    <description>A heavy wall of sintered substrate blocks built around an insulated power busbar. Supports roofs and carries colony power without short-circuiting. Resistant to fire, explosives, and breaching tools.</description>
+    <description>A heavy wall of sintered substrate blocks built around an insulated power busbar that carries colony power.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <noRightClickDraftAttack>true</noRightClickDraftAttack>
@@ -123,8 +123,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PP_SubstrateBarricade</defName>
-    <label>substrate blast barricade</label>
-    <description>Sloped blast-deflecting cover built from interlocking sintered substrate blocks. Gives stronger protection against gunfire and explosions than standard barricades and never catches fire.</description>
+    <label>substrate barricade</label>
+    <description>Sloped blast-deflecting cover built from interlocking sintered substrate blocks.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <altitudeLayer>Building</altitudeLayer>

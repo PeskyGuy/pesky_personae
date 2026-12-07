@@ -37,9 +37,13 @@ namespace PeskyPersonae.Archivium
 
         public int ActiveProtoCount { get; private set; }
 
+        public int ActiveScriptoriumCount { get; private set; }
+
         public int ActiveRackCount { get; private set; }
 
         public int ActiveRelayCount { get; private set; }
+
+        public int ActiveBoosterCount { get; private set; }
 
         public int TotalNodeCapacity { get; private set; }
 
@@ -48,6 +52,8 @@ namespace PeskyPersonae.Archivium
         public bool HasActiveCore => ActiveCoreCount > 0;
 
         public bool HasAnyActiveHub => ActiveCoreCount > 0 || ActiveProtoCount > 0;
+
+        public bool HasAnyUplinkHub => HasAnyActiveHub || ActiveScriptoriumCount > 0;
 
         public static GameComponent_Archivium Current => Verse.Current.Game?.GetComponent<GameComponent_Archivium>();
 
@@ -185,6 +191,44 @@ namespace PeskyPersonae.Archivium
             for (int i = 0; i < spires.Count; i++)
             {
                 Thing t = spires[i];
+                if (t == null || !t.Spawned || t.Faction != faction)
+                {
+                    continue;
+                }
+
+                CompPowerTrader power = t.TryGetComp<CompPowerTrader>();
+                if (power == null || power.PowerOn)
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        public static int CountPoweredUplinkBoostersOnMap(Map map, Faction faction)
+        {
+            if (map?.listerThings == null)
+            {
+                return 0;
+            }
+
+            ThingDef boosterDef = PersonaDefOf.PP_UplinkBooster ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_UplinkBooster");
+            if (boosterDef == null)
+            {
+                return 0;
+            }
+
+            List<Thing> boosters = map.listerThings.ThingsOfDef(boosterDef);
+            if (boosters == null || boosters.Count == 0)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            for (int i = 0; i < boosters.Count; i++)
+            {
+                Thing t = boosters[i];
                 if (t == null || !t.Spawned || t.Faction != faction)
                 {
                     continue;
@@ -552,15 +596,18 @@ namespace PeskyPersonae.Archivium
 
             int coreCount = 0;
             int protoCount = 0;
+            int scriptoriumCount = 0;
             int coreLinkedRelays = 0;
             int protoLinkedRelays = 0;
             int activeRelaysTotal = 0;
+            int activeBoostersTotal = 0;
             int totalHomeNodeCap = 0;
             bool hasPlayerHomeMap = false;
 
             List<Map> maps = Find.Maps;
             ThingDef coreDef = PersonaDefOf.PP_ArchiviumCore ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_ArchiviumCore");
             ThingDef protoDef = PersonaDefOf.PP_ProtoArchivium ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_ProtoArchivium");
+            ThingDef scriptoriumDef = PersonaDefOf.PP_Scriptorium ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Scriptorium");
             Faction playerFaction = Verse.Current.Game != null ? Faction.OfPlayerSilentFail : null;
 
             var hubbedMapIds = new HashSet<int>();
@@ -582,6 +629,7 @@ namespace PeskyPersonae.Archivium
 
                     bool mapHasCore = false;
                     bool mapHasProto = false;
+                    bool mapHasScriptorium = false;
 
                     if (coreDef != null)
                     {
@@ -636,30 +684,56 @@ namespace PeskyPersonae.Archivium
                         }
                     }
 
-                    if (mapHasCore || mapHasProto)
+                    if (!mapHasCore && !mapHasProto && scriptoriumDef != null)
+                    {
+                        List<Thing> scriptoria = map.listerThings.ThingsOfDef(scriptoriumDef);
+                        for (int i = 0; i < scriptoria.Count; i++)
+                        {
+                            if (!(scriptoria[i] is Building_Scriptorium scriptorium)
+                                || !scriptorium.Spawned
+                                || scriptorium.Faction != playerFaction
+                                || !scriptorium.IsPowered)
+                            {
+                                continue;
+                            }
+
+                            scriptoriumCount++;
+                            mapHasScriptorium = true;
+                        }
+                    }
+
+                    if (mapHasCore || mapHasProto || mapHasScriptorium)
                     {
                         int rawSpires = CountPoweredConduitSpiresOnMap(map, playerFaction);
-                        int maxSpires = mapHasCore ? ArchiviumMath.ArchiviumCoreMaxRelays : ArchiviumMath.ProtoArchiviumMaxRelays;
+                        int maxSpires = mapHasCore
+                            ? ArchiviumMath.ArchiviumCoreMaxRelays
+                            : (mapHasProto ? ArchiviumMath.ProtoArchiviumMaxRelays : ArchiviumMath.GetConfig().scriptoriumMaxRelays);
                         int usedSpires = Math.Min(rawSpires, maxSpires);
                         activeRelaysTotal += usedSpires;
+                        int rawBoosters = CountPoweredUplinkBoostersOnMap(map, playerFaction);
+                        int maxBoosters = ArchiviumMath.GetConfig().maxUplinkBoosters;
+                        int usedBoosters = Math.Min(rawBoosters, maxBoosters);
+                        activeBoostersTotal += usedBoosters;
                         if (mapHasCore)
                         {
                             coreLinkedRelays += usedSpires;
                         }
-                        else
+                        else if (mapHasProto)
                         {
                             protoLinkedRelays += usedSpires;
                         }
 
                         hubbedMapIds.Add(map.uniqueID);
-                        totalHomeNodeCap += ArchiviumMath.ComputeHubNodeCapacity(mapHasCore, mapHasProto, usedSpires);
+                        totalHomeNodeCap += ArchiviumMath.ComputeHubNodeCapacity(mapHasCore, mapHasProto, mapHasScriptorium, usedSpires, usedBoosters);
                     }
                 }
             }
 
             ActiveCoreCount = coreCount;
             ActiveProtoCount = protoCount;
+            ActiveScriptoriumCount = scriptoriumCount;
             ActiveRelayCount = activeRelaysTotal;
+            ActiveBoosterCount = activeBoostersTotal;
 
             int maxAllowedRacks = coreCount * ArchiviumMath.MaxRacksPerCore;
             if (activeRacksBuffer.Count > maxAllowedRacks)

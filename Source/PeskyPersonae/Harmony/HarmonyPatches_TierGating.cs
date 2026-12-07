@@ -162,7 +162,7 @@ namespace PeskyPersonae.HarmonyPatches
                 }
 
                 HediffDef hediff = __instance?.Props?.hediffDef;
-                if (hediff != null && (hediff.defName == null || !hediff.defName.StartsWith("PP_", StringComparison.Ordinal)))
+                if (hediff != null && !PersonaHediffPolicy.IsAllowedMechanicalHediffDef(hediff))
                 {
                     __result = new AcceptanceReport("PP_OrganicImplantRestricted".Translate());
                 }

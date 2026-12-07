@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Upgraded ultratech limbs & internal chassis modules -->
+
+  <!-- Sovereign Arm -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_SovereignArm</defName>
+    <label>sovereign arm</label>
+    <labelNoun>a sovereign arm</labelNoun>
+    <description>An installed commander-grade arm driven by gold-bus myomer bundles.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_SovereignArm</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_SovereignArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeCooldownFactor>0.92</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sovereign fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>15.5</power>
+            <cooldownTime>1.75</cooldownTime>
+            <armorPenetration>0.30</armorPenetration>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_SovereignArm</defName>
+    <label>sovereign arm</label>
+    <description>A high-output ultratech replacement arm built for commander-grade Persona frames.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_SovereignArm</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <Gold>3</Gold>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>4.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_SovereignArm</defName>
+    <label>install sovereign arm</label>
+    <description>Install a sovereign arm onto a Persona shoulder mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SovereignArm</ThingDef>
+      <HediffDef>PP_Implant_SovereignArm</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing sovereign arm.</jobString>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_SovereignArm</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_SovereignArm</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Shoulder</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_SovereignArm</addsHediff>
+  </RecipeDef>
+
+  <!-- Sovereign Leg -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_SovereignLeg</defName>
+    <label>sovereign leg</label>
+    <labelNoun>a sovereign leg</labelNoun>
+    <description>An installed commander-grade leg with magnetic knee dampers.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_SovereignLeg</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_SovereignLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.50</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.25</MoveSpeed>
+          <CarryingCapacity>18</CarryingCapacity>
+        </statOffsets>
+        <statFactors>
+          <StaggerDurationFactor>0.85</StaggerDurationFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_SovereignLeg</defName>
+    <label>sovereign leg</label>
+    <description>A high-output ultratech suspension leg built for commander-grade Persona frames.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_SovereignLeg</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <Gold>3</Gold>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>6.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_SovereignLeg</defName>
+    <label>install sovereign leg</label>
+    <description>Install a sovereign leg onto a Persona leg mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SovereignLeg</ThingDef>
+      <HediffDef>PP_Implant_SovereignLeg</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing sovereign leg.</jobString>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_SovereignLeg</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_SovereignLeg</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Leg</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_SovereignLeg</addsHediff>
+  </RecipeDef>
+
+  <!-- Zero-Point Microcell -->
+  <HediffDef ParentName="AddedBodyPartBase">
+    <defName>PP_Implant_ZeroPointCapacitor</defName>
+    <label>zero-point microcell</label>
+    <labelNoun>a zero-point microcell</labelNoun>
+    <description>An installed vacuum-state power core for Persona frames.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ZeroPointCapacitor</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ZeroPointCapacitor</spawnThingOnRemoved>
+    <addedPartProps>
+      <solid>true</solid>
+      <partEfficiency>1.45</partEfficiency>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statFactors>
+          <MechEnergyUsageFactor>0.65</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_ZeroPointCapacitor</defName>
+    <label>zero-point microcell</label>
+    <description>A sealed uranium-and-gold ultratech power core for Persona thoracic housings.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ZeroPointCapacitor</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <Uranium>20</Uranium>
+      <Gold>3</Gold>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>3.0</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallPartBase">
+    <defName>PP_Install_ZeroPointCapacitor</defName>
+    <label>install zero-point microcell</label>
+    <description>Install a zero-point microcell into a Persona capacitor core bay.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ZeroPointCapacitor</ThingDef>
+      <HediffDef>PP_Implant_ZeroPointCapacitor</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing zero-point microcell.</jobString>
+    <skillRequirements>
+      <Crafting>9</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ZeroPointCapacitor</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ZeroPointCapacitor</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_CapacitorCore</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ZeroPointCapacitor</addsHediff>
+  </RecipeDef>
+
+  <!-- Substrate Bulkhead -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_SubstrateBulkhead</defName>
+    <label>substrate bulkhead</label>
+    <labelNoun>a substrate bulkhead</labelNoun>
+    <description>An installed internal ribcage liner pressed from sintered mechanoid substrate.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SubstrateBulkhead</ThingDef>
+      <ThingDef>PP_Blocks_MechanoidSubstrate</ThingDef>
+    </descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_SubstrateBulkhead</spawnThingOnRemoved>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.18</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.45</ArmorRating_Heat>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.92</IncomingDamageFactor>
+        </statFactors>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.06</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaUltratechImplantItemBase">
+    <defName>PP_Implant_SubstrateBulkhead</defName>
+    <label>substrate bulkhead</label>
+    <description>Internal thoracic baffling forged from sintered mechanoid substrate and plasteel without occupying clothing layers.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_SubstrateBulkhead</RecipeDef>
+      <ThingDef>PP_Blocks_MechanoidSubstrate</ThingDef>
+    </descriptionHyperlinks>
+    <costList>
+      <PP_Blocks_MechanoidSubstrate>45</PP_Blocks_MechanoidSubstrate>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <WorkToMake>26000</WorkToMake>
+      <Mass>4.0</Mass>
+    </statBases>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>PP_Research_Amalgamation</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_SubstrateBulkhead</defName>
+    <label>install substrate bulkhead</label>
+    <description>Laminate a substrate bulkhead inside a Persona thoracic plating cavity.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SubstrateBulkhead</ThingDef>
+      <HediffDef>PP_Implant_SubstrateBulkhead</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing substrate bulkhead.</jobString>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_SubstrateBulkhead</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_SubstrateBulkhead</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Ribcage</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_SubstrateBulkhead</addsHediff>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_SubstrateBulkhead</defName>
+    <label>remove substrate bulkhead</label>
+    <description>Remove an installed substrate bulkhead from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_SubstrateBulkhead</ThingDef>
+      <HediffDef>PP_Implant_SubstrateBulkhead</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing substrate bulkhead.</jobString>
+    <removesHediff>PP_Implant_SubstrateBulkhead</removesHediff>
+  </RecipeDef>
+
+</Defs>

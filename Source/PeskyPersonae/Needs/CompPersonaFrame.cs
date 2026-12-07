@@ -272,7 +272,7 @@ namespace PeskyPersonae.Needs
                 inStandby,
                 isDormant,
                 activelyEngaged) * PersonaTelemetryUtility.GetPawnTelemetryMultiplier(pawn);
-            float delta = PersonaTelemetryUtility.ComputeProgressDelta(coreTier, intervalTicks, weight);
+            float delta = PersonaTelemetryUtility.ComputeProgressDelta(coreTier, intervalTicks, weight, pawn);
             if (delta <= 0f)
             {
                 return false;
@@ -311,7 +311,8 @@ namespace PeskyPersonae.Needs
                 return false;
             }
 
-            float gain = PersonaTelemetryUtility.GetBurstProgressGain(kind, coreTier)
+            float slowdown = PersonaTelemetryUtility.GetEffectiveRepeatSlowdownFactor(coreTier, pawn);
+            float gain = (PersonaTelemetryUtility.GetBurstProgressGain(kind, coreTier) / slowdown)
                 * PersonaTelemetryUtility.GetPawnTelemetryMultiplier(pawn);
             if (gain <= 0f)
             {
@@ -551,8 +552,8 @@ namespace PeskyPersonae.Needs
             bool inStandbyNow = isInStandby || manualStandby;
             float weight = PersonaTelemetryUtility.ComputeActivityWeight(pawn.CurJobDef, pawn.Drafted, inStandbyNow, isPowerDormant)
                 * PersonaTelemetryUtility.GetPawnTelemetryMultiplier(pawn);
-            float requiredDays = PersonaTelemetryUtility.GetRequiredActiveWorkTicks(coreTier) / PersonaTelemetryUtility.TicksPerDay;
-            float remDays = PersonaTelemetryUtility.ComputeRemainingActiveWorkDays(coreTier, clamped, weight);
+            float requiredDays = PersonaTelemetryUtility.GetEffectiveRequiredActiveWorkTicks(coreTier, pawn) / PersonaTelemetryUtility.TicksPerDay;
+            float remDays = PersonaTelemetryUtility.ComputeRemainingActiveWorkDays(coreTier, clamped, weight, pawn);
             string remText = clamped >= 1f
                 ? "0h"
                 : Mathf.CeilToInt(remDays * PersonaTelemetryUtility.TicksPerDay).ToStringTicksToPeriod(allowSeconds: false, shortForm: true);
@@ -671,7 +672,7 @@ namespace PeskyPersonae.Needs
             PersonaTierKind effectiveCore = PersonaUtility.TryGetCoreTierExtension(pawn, out PersonaTierExtension coreExt)
                 ? coreExt.TierKind
                 : chassisExt.TierKind;
-            if (effectiveCore <= PersonaTierKind.Sensus)
+            if (effectiveCore <= PersonaTierKind.Classifier)
             {
                 if (PersonaDefOf.Bald != null)
                 {

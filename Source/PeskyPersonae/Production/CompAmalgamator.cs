@@ -50,10 +50,15 @@ namespace PeskyPersonae.Production
         public float radius = 7.9f;
         public float daysToRadius = 10f;
         public TerrainDef substrateTerrainDef;
+        public ThingDef substrateRockDef;
         public ThingDef wasteChunkDef;
         public int cellsPerWasteChunk = 6;
         public int wastepacksPerBatch = 2;
         public int exhaustedReactorWastepackIntervalTicks = 30000;
+        public int rareTickInterval = 250;
+        public Color progressRingColor = new Color(0.95f, 0.62f, 0.25f);
+        public Color exhaustedOverlayColor = new Color(0.92f, 0.28f, 0.16f);
+        public float exhaustedOverlayOpacity = 0.42f;
         public List<AmalgamatorTargetOption> targets = new List<AmalgamatorTargetOption>();
 
         public CompProperties_Amalgamator()
@@ -637,7 +642,7 @@ namespace PeskyPersonae.Production
                 float cur = CurrentRadius;
                 if (cur > 0.5f && cur < Props.radius - 0.1f)
                 {
-                    GenDraw.DrawRadiusRing(parent.Position, cur, new Color(0.95f, 0.62f, 0.25f));
+                    GenDraw.DrawRadiusRing(parent.Position, cur, Props.progressRingColor);
                 }
             }
         }

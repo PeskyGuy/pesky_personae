@@ -12,7 +12,7 @@
             <li>ComponentIndustrial</li>
             <li>PP_RepairKit</li>
             <li>PP_PowerCell</li>
-            <li>PP_Telemetry_Sensus</li>
+            <li>PP_Telemetry_Classifier</li>
             <li>PP_Part_StandardArm</li>
             <li>PP_Part_StandardLeg</li>
           </thingDefs>
@@ -24,7 +24,7 @@
   <FactionDef ParentName="FactionBase">
     <defName>PP_PersonaCollective</defName>
     <label>persona collective</label>
-    <description>Autonomous cohorts of mechanical Personae governed from fortified Archivium vaults. Awakened AI persona cores rule as Legatus commanders over Centurio shock officers and massed ranks of Optio and Tiro frames.\n\nEach collective claims territory around heavy gantries and raids neighboring settlements for plasteel and intact cores. Outsiders face disciplined firing lines unless they bring enough leverage to trade.</description>
+    <description>Autonomous cohorts of mechanical Personae governed from fortified Archivium vaults. Awakened AI persona cores rule as Legatus commanders over Sub-persona shock officers and massed ranks of Emulator and Classifier frames.\n\nEach collective claims territory around heavy gantries and raids neighboring settlements for plasteel and intact cores. Outsiders face disciplined firing lines unless they bring enough leverage to trade.</description>
     <pawnSingular>persona</pawnSingular>
     <pawnsPlural>personae</pawnsPlural>
     <listOrderPriority>35</listOrderPriority>
@@ -74,9 +74,9 @@
     <backstoryFilters>
       <li>
         <categories>
-          <li>PP_Backstory_Sensus</li>
-          <li>PP_Backstory_Imago</li>
-          <li>PP_Backstory_Animus</li>
+          <li>PP_Backstory_Classifier</li>
+          <li>PP_Backstory_Emulator</li>
+          <li>PP_Backstory_Subpersona</li>
           <li>PP_Backstory_Persona</li>
         </categories>
       </li>
@@ -351,6 +351,41 @@
         </options>
       </li>
     </pawnGroupMakers>
+    <modExtensions>
+      <li Class="PeskyPersonae.FactionOps.PersonaOverseerRaidExtension">
+        <minOverseerRaidPoints>900</minOverseerRaidPoints>
+        <secondOverseerThresholdPoints>3800</secondOverseerThresholdPoints>
+        <mechanoidBudgetShare>0.65</mechanoidBudgetShare>
+        <auxiliaMechanoidBudgetShare>0.45</auxiliaMechanoidBudgetShare>
+        <feedbackEmpDamage>30</feedbackEmpDamage>
+        <mechanoidOptions>
+          <li><kindDefName>Mech_Militor</kindDefName><minPoints>0</minPoints><weight>8</weight></li>
+          <li><kindDefName>Mech_Scorcher</kindDefName><minPoints>0</minPoints><weight>5</weight></li>
+          <li><kindDefName>Mech_Scyther</kindDefName><minPoints>350</minPoints><weight>6</weight></li>
+          <li><kindDefName>Mech_Pikeman</kindDefName><minPoints>350</minPoints><weight>5</weight></li>
+          <li><kindDefName>Mech_Lancer</kindDefName><minPoints>600</minPoints><weight>5</weight></li>
+          <li><kindDefName>Mech_Tesseron</kindDefName><minPoints>800</minPoints><weight>4</weight></li>
+          <li><kindDefName>Mech_Legionary</kindDefName><minPoints>800</minPoints><weight>4</weight></li>
+          <li><kindDefName>Mech_Tunneler</kindDefName><minPoints>1100</minPoints><weight>2.5</weight></li>
+          <li><kindDefName>Mech_Centurion</kindDefName><minPoints>1200</minPoints><weight>2.5</weight></li>
+          <li><kindDefName>Mech_CentipedeGunner</kindDefName><minPoints>1600</minPoints><weight>1.5</weight></li>
+          <li><kindDefName>Mech_CentipedeBlaster</kindDefName><minPoints>1600</minPoints><weight>1.5</weight></li>
+          <li><kindDefName>Mech_CentipedeBurner</kindDefName><minPoints>1800</minPoints><weight>1.0</weight></li>
+        </mechanoidOptions>
+        <personaCohortOptions>
+          <li><kindDefName>PP_Persona_TiroSkirmisher</kindDefName><minPoints>0</minPoints><weight>10</weight></li>
+          <li><kindDefName>PP_Persona_TiroEnforcer</kindDefName><minPoints>0</minPoints><weight>6</weight></li>
+          <li><kindDefName>PP_Persona_TiroGrenadier</kindDefName><minPoints>250</minPoints><weight>2.5</weight></li>
+          <li><kindDefName>PP_Persona_OptioRifleman</kindDefName><minPoints>250</minPoints><weight>10</weight></li>
+          <li><kindDefName>PP_Persona_OptioSlasher</kindDefName><minPoints>350</minPoints><weight>4.5</weight></li>
+          <li><kindDefName>PP_Persona_OptioMarksman</kindDefName><minPoints>400</minPoints><weight>3.5</weight></li>
+          <li><kindDefName>PP_Persona_OptioSuppressor</kindDefName><minPoints>450</minPoints><weight>3</weight></li>
+          <li><kindDefName>PP_Persona_CenturioVanguard</kindDefName><minPoints>700</minPoints><weight>3.5</weight></li>
+          <li><kindDefName>PP_Persona_CenturioLancer</kindDefName><minPoints>700</minPoints><weight>3</weight></li>
+          <li><kindDefName>PP_Persona_CenturioChampion</kindDefName><minPoints>750</minPoints><weight>2</weight></li>
+        </personaCohortOptions>
+      </li>
+    </modExtensions>
   </FactionDef>
 
 </Defs>

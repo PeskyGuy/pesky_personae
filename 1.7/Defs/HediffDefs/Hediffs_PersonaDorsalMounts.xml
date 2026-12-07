@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Back-mounted extra limbs -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ExtraLimb</defName>
+    <label>manipulator arm</label>
+    <labelNoun>a manipulator arm</labelNoun>
+    <description>An installed dorsal manipulator arm.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ExtraLimb</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ExtraLimb</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaDorsalMount</li>
+    </tags>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.12</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <CarryingCapacity>25</CarryingCapacity>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.08</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>servo pincer</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>10</power>
+            <cooldownTime>1.9</cooldownTime>
+            <soundMeleeHit>MeleeHit_BionicPunch</soundMeleeHit>
+            <soundMeleeMiss>MeleeMiss_BionicPunch</soundMeleeMiss>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Extra manipulator arm</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaDorsalMount</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaDorsalMount</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimb/ExtraLimb</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+          <dataEast>
+            <layer>80</layer>
+          </dataEast>
+          <dataSouth>
+            <layer>-2</layer>
+          </dataSouth>
+          <dataWest>
+            <layer>80</layer>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ExtraLimb</defName>
+    <label>manipulator arm</label>
+    <description>A back-mounted utility arm with grasping pincers for Persona frames. Fits a left or right back mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ExtraLimb</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>4</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ExtraLimb</defName>
+    <label>install manipulator arm</label>
+    <description>Bolt a manipulator arm onto a Persona's left or right back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimb</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimb</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing manipulator arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ExtraLimb</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ExtraLimb</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_DorsalMount</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ExtraLimb</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaDorsalMount</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ExtraLimb</defName>
+    <label>remove manipulator arm</label>
+    <description>Remove a manipulator arm from a Persona's back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimb</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimb</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing manipulator arm.</jobString>
+    <removesHediff>PP_Implant_ExtraLimb</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ExtraLimbBlade</defName>
+    <label>blade arm</label>
+    <labelNoun>a blade arm</labelNoun>
+    <description>An installed dorsal blade arm.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ExtraLimbBlade</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ExtraLimbBlade</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaDorsalMount</li>
+    </tags>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>1</MeleeHitChance>
+          <MeleeDodgeChance>1</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.05</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>servo-blade</label>
+            <capacities>
+              <li>Cut</li>
+            </capacities>
+            <power>16</power>
+            <armorPenetration>0.32</armorPenetration>
+            <cooldownTime>1.8</cooldownTime>
+            <soundMeleeHit>MeleeHit_Metal_Sharp</soundMeleeHit>
+            <chanceFactor>1.5</chanceFactor>
+          </li>
+          <li>
+            <label>blade point</label>
+            <capacities>
+              <li>Stab</li>
+            </capacities>
+            <power>15</power>
+            <armorPenetration>0.40</armorPenetration>
+            <cooldownTime>1.8</cooldownTime>
+            <soundMeleeHit>MeleeHit_Metal_Sharp</soundMeleeHit>
+            <chanceFactor>1.0</chanceFactor>
+          </li>
+        </tools>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Servo-blade arm</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaDorsalMount</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaDorsalMount</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbBlade/ExtraLimbBlade</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+          <dataEast>
+            <layer>80</layer>
+          </dataEast>
+          <dataSouth>
+            <layer>-2</layer>
+          </dataSouth>
+          <dataWest>
+            <layer>80</layer>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ExtraLimbBlade</defName>
+    <label>blade arm</label>
+    <description>A back-mounted curved plasteel blade for Persona frames. Fits a left or right back mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ExtraLimbBlade</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>4.5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ExtraLimbBlade</defName>
+    <label>install blade arm</label>
+    <description>Bolt a blade arm onto a Persona's left or right back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbBlade</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing blade arm.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ExtraLimbBlade</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ExtraLimbBlade</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_DorsalMount</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ExtraLimbBlade</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaDorsalMount</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ExtraLimbBlade</defName>
+    <label>remove blade arm</label>
+    <description>Remove a blade arm from a Persona's back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbBlade</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbBlade</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing blade arm.</jobString>
+    <removesHediff>PP_Implant_ExtraLimbBlade</removesHediff>
+  </RecipeDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>PP_Bullet_DorsalTurret</defName>
+    <label>auto-turret round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.18</armorPenetrationBase>
+      <speed>75</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>PP_Gun_DorsalTurret</defName>
+    <label>auto-turret gun</label>
+    <description>A compact automatic gun mounted on a Persona's back.</description>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbTurret/TurretBarrel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>2.5</Mass>
+      <AccuracyTouch>0.75</AccuracyTouch>
+      <AccuracyShort>0.72</AccuracyShort>
+      <AccuracyMedium>0.55</AccuracyMedium>
+      <AccuracyLong>0.32</AccuracyLong>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>PP_Bullet_DorsalTurret</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>22.9</range>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+        <burstShotCount>2</burstShotCount>
+        <soundCast>Shot_HeavySMG</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+        <defaultCooldownTime>3.8</defaultCooldownTime>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ExtraLimbTurret</defName>
+    <label>auto-turret</label>
+    <labelNoun>an auto-turret</labelNoun>
+    <description>An installed dorsal auto-turret.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ExtraLimbTurret</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ExtraLimbTurret</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaDorsalMount</li>
+    </tags>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_PersonaTurret">
+        <turretDef>PP_Gun_DorsalTurret</turretDef>
+        <angleOffset>0</angleOffset>
+        <autoAttack>true</autoAttack>
+        <powerDrainPerBurst>0.018</powerDrainPerBurst>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Shoulder auto-turret mount</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaDorsalMount</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaDorsalMount</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbTurret/ExtraLimbTurret</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>-2</layer>
+          </defaultData>
+          <dataNorth>
+            <layer>80</layer>
+          </dataNorth>
+          <dataEast>
+            <layer>80</layer>
+          </dataEast>
+          <dataSouth>
+            <layer>-2</layer>
+          </dataSouth>
+          <dataWest>
+            <layer>80</layer>
+          </dataWest>
+        </drawData>
+      </li>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Shoulder auto-turret barrel</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaTurretBarrel</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaTurretBarrel</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ExtraLimbTurret/TurretBarrel</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <scaleBaseOffsetByAdjustment>true</scaleBaseOffsetByAdjustment>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(0.95, 0.95)</scale>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.92, 0.92)</scale>
+            <offset>(0.05, 0, 0.02)</offset>
+            <offsetNorth>(-0.05, 0, 0.02)</offsetNorth>
+            <offsetEast>(0.02, 0, 0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.85, 0.85)</scale>
+            <offset>(0.08, 0, 0)</offset>
+            <offsetNorth>(-0.08, 0, 0)</offsetNorth>
+            <offsetEast>(0.03, 0, 0)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.12, 1.12)</scale>
+            <offset>(-0.08, 0, 0.04)</offset>
+            <offsetNorth>(0.08, 0, 0.04)</offsetNorth>
+            <offsetEast>(-0.07, 0, 0.04)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.10, 1.10)</scale>
+            <offset>(-0.12, 0, 0.03)</offset>
+            <offsetNorth>(0.12, 0, 0.03)</offsetNorth>
+            <offsetEast>(-0.11, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <pivot>(0.5, 0.5463)</pivot>
+            <layer>-1</layer>
+          </defaultData>
+          <dataNorth>
+            <offset>(0.3425, 0, 0.3970)</offset>
+            <layer>81</layer>
+          </dataNorth>
+          <dataEast>
+            <offset>(-0.2525, 0, 0.4017)</offset>
+            <layer>81</layer>
+          </dataEast>
+          <dataSouth>
+            <offset>(-0.3328, 0, 0.3970)</offset>
+            <layer>-1</layer>
+          </dataSouth>
+          <dataWest>
+            <offset>(0.2525, 0, 0.4017)</offset>
+            <layer>81</layer>
+          </dataWest>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ExtraLimbTurret</defName>
+    <label>auto-turret</label>
+    <description>A shoulder-mounted gun turret that fires short bursts at nearby enemies on its own. Fits a left or right back mount.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ExtraLimbTurret</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <Steel>25</Steel>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>6</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ExtraLimbTurret</defName>
+    <label>install auto-turret</label>
+    <description>Bolt an auto-turret onto a Persona's left or right back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbTurret</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbTurret</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing auto-turret.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ExtraLimbTurret</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ExtraLimbTurret</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>PP_DorsalMount</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ExtraLimbTurret</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaDorsalMount</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ExtraLimbTurret</defName>
+    <label>remove auto-turret</label>
+    <description>Remove an auto-turret from a Persona's back mount.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ExtraLimbTurret</ThingDef>
+      <HediffDef>PP_Implant_ExtraLimbTurret</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing auto-turret.</jobString>
+    <removesHediff>PP_Implant_ExtraLimbTurret</removesHediff>
+  </RecipeDef>
+
+</Defs>

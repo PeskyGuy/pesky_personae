@@ -37,11 +37,11 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_ChassisBase">
-    <defName>PP_Chassis_T1_Sensus</defName>
+    <defName>PP_Chassis_T1_Classifier</defName>
     <label>tiro chassis kit</label>
-    <description>Plasteel-braced steel limbs and light torso plating packed in a shipping crate. Built for early colony labor and guard duty without a mechanitor.\n\nCombine it with a Sensus disk at a persona assembly bay to bring a Tiro unit online.</description>
+    <description>Stamped steel limbs and light torso plating packed in a crate for assembling a Tiro labor frame.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chassis/SensusChassis</texPath>
+      <texPath>Things/Item/Resource/Chassis/ClassifierChassis</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.95</drawSize>
     </graphicData>
@@ -51,11 +51,11 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_ChassisBase">
-    <defName>PP_Chassis_T2_Imago</defName>
+    <defName>PP_Chassis_T2_Emulator</defName>
     <label>optio chassis kit</label>
-    <description>A scale-plated alloy body kit with a shock-mounted head socket. Its heavier plating holds up far better under fire than a stamped Tiro shell.\n\nAccepts an Imago protocore or Sensus disk at a persona assembly bay, and can re-shell an existing Tiro colonist through the Operations tab.</description>
+    <description>Scale-plated alloy limbs and a shock-mounted head socket for assembling or re-shelling into an Optio frame.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chassis/ImagoChassis</texPath>
+      <texPath>Things/Item/Resource/Chassis/EmulatorChassis</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.95</drawSize>
     </graphicData>
@@ -66,11 +66,11 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_ChassisBase">
-    <defName>PP_Chassis_T3_Animus</defName>
+    <defName>PP_Chassis_T3_Subpersona</defName>
     <label>centurio chassis kit</label>
-    <description>Banded plasteel armor and fine hand servos packed in a transit case, with braided shielding along its power lines to shrug off EMP hits. Sensitive enough for surgery and bench work while armored for frontline fighting.\n\nFit it with an Animus subcore, Imago protocore, or Sensus disk at a persona assembly bay, or re-shell a lower-tier Persona through Operations.</description>
+    <description>Banded plasteel armor, fine hand servos, and shielded power lines packed for assembling or re-shelling into a Centurio frame.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Chassis/AnimusChassis</texPath>
+      <texPath>Things/Item/Resource/Chassis/SubpersonaChassis</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.95</drawSize>
     </graphicData>
@@ -83,7 +83,7 @@
   <ThingDef ParentName="PP_ChassisBase">
     <defName>PP_Chassis_T4_Persona</defName>
     <label>legatus chassis kit</label>
-    <description>A sculpted plasteel-and-gold commander cuirass lined with superconducting Faraday mesh. The armored cranial bay carries a built-in mechlink bus.\n\nAccepts an AI persona core or any lower-tier core at a persona assembly bay, and can re-shell a lower-tier colonist through the Operations tab.</description>
+    <description>A sculpted plasteel-and-gold commander cuirass lined with Faraday mesh and a cranial mechlink bus for assembling a Legatus frame.</description>
     <graphicData>
       <texPath>Things/Item/Resource/Chassis/PersonaChassis</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -96,11 +96,11 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_CoreBase">
-    <defName>PP_Core_T1_Sensus</defName>
-    <label>sensus disk</label>
-    <description>A solid-state logic drive with plasteel-shielded circuit blocks and a ribbon connector. It runs basic work and combat routines on its own without a mechanitor.\n\nThe memory boards shatter if the frame is destroyed, wiping the unit for good.</description>
+    <defName>PP_Core_T1_Classifier</defName>
+    <label>classifier disk</label>
+    <description>A solid-state Classifier logic drive that handles structured labor and combat routines without speech or broad reasoning. Shatters if its frame is destroyed.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Cores/SensusDisk</texPath>
+      <texPath>Things/Item/Resource/Cores/ClassifierDisk</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.85</drawSize>
     </graphicData>
@@ -110,11 +110,11 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_CoreBase">
-    <defName>PP_Core_T2_Imago</defName>
-    <label>imago protocore</label>
-    <description>A spherical ceramic neural pod with a status visor and braided interface leads. Runs a partial synthetic mind that develops passions and basic operational mood.\n\nAs long as the head survives, colonists can pull this protocore from a wreck or remove it in surgery with the Persona's name, skills, and traits preserved.</description>
+    <defName>PP_Core_T2_Emulator</defName>
+    <label>emulator protocore</label>
+    <description>A ceramic neural pod running a behavioral Emulator mind with scripted speech, passions, and operational mood. Keeps its stored identity when extracted or salvaged intact.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Cores/ImagoProtocore</texPath>
+      <texPath>Things/Item/Resource/Cores/EmulatorProtocore</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.85</drawSize>
     </graphicData>
@@ -129,13 +129,13 @@
         <analysisRequiredRange>1~1</analysisRequiredRange>
         <analysisDurationHours>1.5</analysisDurationHours>
         <destroyedOnAnalyzed>false</destroyedOnAnalyzed>
-        <completedLetterLabel>Imago protocore studied: Tier 2 Personae unlocked</completedLetterLabel>
-        <completedLetter>{PAWN_labelShort} mapped the architecture of the salvaged Imago protocore without harming it, unlocking Optio frames and Imago core research.\n\nThe protocore remains intact to wipe at a bench or install in a frame.</completedLetter>
+        <completedLetterLabel>Emulator protocore studied: Tier 2 Personae unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} mapped the architecture of the salvaged Emulator protocore without harming it, unlocking Optio frames and Emulator core research.\n\nThe protocore remains intact to wipe at a bench or install in a frame.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <activateTexPath>UI/Icons/Study</activateTexPath>
         <activateLabelString>Analyze...</activateLabelString>
-        <activateDescString>Study this Imago protocore without consuming it to unlock Optio frames and Imago core research.</activateDescString>
-        <jobString>Analyze imago protocore</jobString>
+        <activateDescString>Study this Emulator protocore without consuming it to unlock Optio frames and Emulator core research.</activateDescString>
+        <jobString>Analyze emulator protocore</jobString>
         <guiLabelString>Choose who should analyze this</guiLabelString>
         <inspectString>Can be analyzed by a researcher without consuming the core.</inspectString>
         <targetingParameters>
@@ -149,11 +149,11 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_CoreBase">
-    <defName>PP_Core_T3_Animus</defName>
-    <label>animus subcore</label>
-    <description>A faceted subcore housed in curved white armor plates with an etched diagnostic faceplate. Supports a complete synthetic mind capable of every humanlike job and normal social ties.\n\nRecovering it from a downed frame or removing it in surgery keeps the colonist's mind intact for a new body or an AI core merge.</description>
+    <defName>PP_Core_T3_Subpersona</defName>
+    <label>sub-persona core</label>
+    <description>A faceted core running a broad Sub-persona intelligence capable of unstructured work and real social ties. Keeps its stored identity when extracted or salvaged intact.</description>
     <graphicData>
-      <texPath>Things/Item/Resource/Cores/AnimusSubcore</texPath>
+      <texPath>Things/Item/Resource/Cores/SubpersonaCore</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>0.85</drawSize>
     </graphicData>
@@ -168,13 +168,13 @@
         <analysisRequiredRange>1~1</analysisRequiredRange>
         <analysisDurationHours>2.0</analysisDurationHours>
         <destroyedOnAnalyzed>false</destroyedOnAnalyzed>
-        <completedLetterLabel>Animus subcore studied: Spacer Personae unlocked</completedLetterLabel>
-        <completedLetter>{PAWN_labelShort} mapped the salvaged Animus subcore without harming it, unlocking Spacer-tier Personae projects.\n\nThe subcore remains intact to wipe at a bench or install in a frame.</completedLetter>
+        <completedLetterLabel>Sub-persona core studied: Spacer Personae unlocked</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} mapped the salvaged Sub-persona core without harming it, unlocking Spacer-tier Personae projects.\n\nThe core remains intact to wipe at a bench or install in a frame.</completedLetter>
         <completedLetterDef>PositiveEvent</completedLetterDef>
         <activateTexPath>UI/Icons/Study</activateTexPath>
         <activateLabelString>Analyze...</activateLabelString>
-        <activateDescString>Study this Animus subcore without consuming it to unlock Spacer-tier Personae research.</activateDescString>
-        <jobString>Analyze animus subcore</jobString>
+        <activateDescString>Study this Sub-persona core without consuming it to unlock Spacer-tier Personae research.</activateDescString>
+        <jobString>Analyze sub-persona core</jobString>
         <guiLabelString>Choose who should analyze this</guiLabelString>
         <inspectString>Can be analyzed by a researcher without consuming the core.</inspectString>
         <targetingParameters>
@@ -210,7 +210,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>PP_RepairKit</defName>
     <label>frame repair kit</label>
-    <description>A steel maintenance case packed with welding rods, armor patches, and spare actuators. One kit mends 60 HP of hull wounds on a Persona frame and draws a small charge from the unit's battery. Destroyed limbs or internal parts need replacement prostheses instead.</description>
+    <description>A steel maintenance case packed with welding rods, armor patches, and spare actuators for mending Persona hull wounds. Missing limbs or internal parts still require replacement prostheses.</description>
     <graphicData>
       <texPath>Things/Item/Resource/RepairKit</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -230,12 +230,26 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaRepairKitExtension">
+        <hpBudget>60</hpBudget>
+        <baseRepairPerTick>0.018</baseRepairPerTick>
+        <skillSlopePerLevel>0.08</skillSlopePerLevel>
+        <repairKitSpeedMultiplier>1.35</repairKitSpeedMultiplier>
+        <selfRepairSpeedMultiplier>0.65</selfRepairSpeedMultiplier>
+        <batteryDrainPerHp>0.005</batteryDrainPerHp>
+        <missingPartBatteryDrain>0.12</missingPartBatteryDrain>
+        <urgentHealthThreshold>0.85</urgentHealthThreshold>
+        <urgentInjuryDamageThreshold>15</urgentInjuryDamageThreshold>
+        <craftingXpPerTick>0.05</craftingXpPerTick>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ResourceBase">
     <defName>PP_PowerCell</defName>
-    <label>portable power cell</label>
-    <description>A steel-banded battery brick with a four-bar charge meter. Any mechanical colonist can discharge it on caravans or during blackouts to restore 50% battery at once. Each cell burns out after one discharge.</description>
+    <label>power cell</label>
+    <description>A single-use battery brick that any mechanical colonist can discharge on caravans or during blackouts.</description>
     <thingClass>ThingWithComps</thingClass>
     <graphicData>
       <texPath>Things/Item/Resource/PowerCell</texPath>
@@ -265,6 +279,7 @@
       </li>
       <li Class="PeskyPersonae.Needs.CompProperties_UseEffectRechargePersonaPower">
         <restoreAmount>0.50</restoreAmount>
+        <maxPowerToUse>0.98</maxPowerToUse>
       </li>
       <li Class="CompProperties_UseEffectDestroySelf" />
     </comps>

@@ -4,7 +4,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_Amalgamator</defName>
     <label>amalgamator</label>
-    <description>A permanent terraforming spire that draws sub-crust heat to supply 1800 W of power. Over 26 days it converts natural ground within a 32.9-tile radius into sterile mechanoid substrate. Tune the spire to synthesize steel, plasteel, uranium, gold, or silver as the ring spreads.\n\nThe process pushes up substrate chunks across the dead crust and creates no toxic wastepacks. EMP blasts temporarily shut the reactor down, and the foundation cannot be uninstalled. Once all usable ground in range is converted, the reactor keeps generating 1800 W while switched on.</description>
+    <description>A permanent sub-crust reactor that supplies grid power while converting surrounding soil and stone into sterile mechanoid substrate, substrate chunks, and a chosen metal. It keeps generating power after all ground in range is converted.</description>
     <thingClass>Building</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <tickerType>Normal</tickerType>
@@ -88,10 +88,13 @@
         <radius>32.9</radius>
         <daysToRadius>26</daysToRadius>
         <substrateTerrainDef>PP_MechanoidSubstrate</substrateTerrainDef>
+        <substrateRockDef>PP_MechanoidSubstrateRock</substrateRockDef>
         <wasteChunkDef>PP_Chunk_MechanoidSubstrate</wasteChunkDef>
         <cellsPerWasteChunk>10</cellsPerWasteChunk>
         <wastepacksPerBatch>0</wastepacksPerBatch>
         <exhaustedReactorWastepackIntervalTicks>0</exhaustedReactorWastepackIntervalTicks>
+        <rareTickInterval>250</rareTickInterval>
+        <exhaustedOverlayOpacity>0.42</exhaustedOverlayOpacity>
         <targets>
           <li>
             <thingDef>Steel</thingDef>

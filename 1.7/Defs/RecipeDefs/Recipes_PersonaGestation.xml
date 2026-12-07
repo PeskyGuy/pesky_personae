@@ -13,14 +13,14 @@
 
   <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
     <defName>PP_Gestate_T1</defName>
-    <label>gestate sensus</label>
-    <description>Load a Sensus disk and frame materials into the auto-gestator to form one Sensus in a Tiro frame across four 12-hour cycles without manual assembly.</description>
-    <jobString>Loading sensus gestation.</jobString>
-    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <label>gestate classifier</label>
+    <description>Load a Classifier disk and frame materials into the auto-gestator to form one Classifier in a Tiro frame across four 12-hour cycles without manual assembly.</description>
+    <jobString>Loading classifier gestation.</jobString>
+    <researchPrerequisite>PP_Research_Classifier</researchPrerequisite>
     <displayPriority>100</displayPriority>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T1_Sensus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T1_Classifier</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
@@ -38,14 +38,14 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T1_Sensus</li>
+        <li>PP_Core_T1_Classifier</li>
         <li>Steel</li>
         <li>Plasteel</li>
         <li>ComponentIndustrial</li>
       </thingDefs>
     </fixedIngredientFilter>
     <descriptionHyperlinks>
-      <ThingDef>PP_Frame_T1_Sensus</ThingDef>
+      <ThingDef>PP_Frame_T1_Classifier</ThingDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaGestationExtension">
@@ -60,15 +60,15 @@
 
   <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
     <defName>PP_Gestate_T1_Batch</defName>
-    <label>gestate sensus x3</label>
-    <description>Load three Sensus disks and frame materials into the auto-gestator to form three Sensus units in Tiro frames in a single automated batch.</description>
-    <jobString>Loading bulk sensus gestation.</jobString>
-    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <label>gestate classifier x3</label>
+    <description>Load three Classifier disks and frame materials into the auto-gestator to form three Classifier units in Tiro frames in a single automated batch.</description>
+    <jobString>Loading bulk classifier gestation.</jobString>
+    <researchPrerequisite>PP_Research_Classifier</researchPrerequisite>
     <displayPriority>110</displayPriority>
     <formingTicks>45000</formingTicks>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T1_Sensus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T1_Classifier</li></thingDefs></filter>
         <count>3</count>
       </li>
       <li>
@@ -86,14 +86,14 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T1_Sensus</li>
+        <li>PP_Core_T1_Classifier</li>
         <li>Steel</li>
         <li>Plasteel</li>
         <li>ComponentIndustrial</li>
       </thingDefs>
     </fixedIngredientFilter>
     <descriptionHyperlinks>
-      <ThingDef>PP_Frame_T1_Sensus</ThingDef>
+      <ThingDef>PP_Frame_T1_Classifier</ThingDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaGestationExtension">
@@ -108,14 +108,14 @@
 
   <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
     <defName>PP_Gestate_T2</defName>
-    <label>gestate imago</label>
-    <description>Load an Imago protocore and frame materials into the auto-gestator to form one Imago in an Optio frame across four 12-hour cycles. Any saved identity on the protocore carries over.</description>
-    <jobString>Loading imago gestation.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <label>gestate emulator</label>
+    <description>Load an Emulator protocore and frame materials into the auto-gestator to form one Emulator in an Optio frame across four 12-hour cycles. Any saved identity on the protocore carries over.</description>
+    <jobString>Loading emulator gestation.</jobString>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <displayPriority>200</displayPriority>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T2_Emulator</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
@@ -133,14 +133,14 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T2_Emulator</li>
         <li>Steel</li>
         <li>Plasteel</li>
         <li>ComponentIndustrial</li>
       </thingDefs>
     </fixedIngredientFilter>
     <descriptionHyperlinks>
-      <ThingDef>PP_Frame_T2_Imago</ThingDef>
+      <ThingDef>PP_Frame_T2_Emulator</ThingDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaGestationExtension">
@@ -155,15 +155,15 @@
 
   <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
     <defName>PP_Gestate_T2_Batch</defName>
-    <label>gestate imago x3</label>
-    <description>Load three Imago protocores and frame materials into the auto-gestator to form three Imago units in Optio frames in one batch. Any saved identities on the protocores carry over.</description>
-    <jobString>Loading bulk imago gestation.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <label>gestate emulator x3</label>
+    <description>Load three Emulator protocores and frame materials into the auto-gestator to form three Emulator units in Optio frames in one batch. Any saved identities on the protocores carry over.</description>
+    <jobString>Loading bulk emulator gestation.</jobString>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <displayPriority>210</displayPriority>
     <formingTicks>45000</formingTicks>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T2_Emulator</li></thingDefs></filter>
         <count>3</count>
       </li>
       <li>
@@ -181,14 +181,14 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T2_Emulator</li>
         <li>Steel</li>
         <li>Plasteel</li>
         <li>ComponentIndustrial</li>
       </thingDefs>
     </fixedIngredientFilter>
     <descriptionHyperlinks>
-      <ThingDef>PP_Frame_T2_Imago</ThingDef>
+      <ThingDef>PP_Frame_T2_Emulator</ThingDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaGestationExtension">
@@ -203,14 +203,14 @@
 
   <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
     <defName>PP_Gestate_T3</defName>
-    <label>gestate animus</label>
-    <description>Load an Animus subcore and frame materials into the auto-gestator to form one Animus in a Centurio frame across four 12-hour cycles. Any saved identity on the subcore carries over.</description>
-    <jobString>Loading animus gestation.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <label>gestate sub-persona</label>
+    <description>Load a Sub-persona core and frame materials into the auto-gestator to form one Sub-persona in a Centurio frame across four 12-hour cycles. Any saved identity on the core carries over.</description>
+    <jobString>Loading sub-persona gestation.</jobString>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <displayPriority>300</displayPriority>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T3_Subpersona</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
@@ -232,7 +232,7 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T3_Animus</li>
+        <li>PP_Core_T3_Subpersona</li>
         <li>Steel</li>
         <li>Plasteel</li>
         <li>ComponentIndustrial</li>
@@ -240,7 +240,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <descriptionHyperlinks>
-      <ThingDef>PP_Frame_T3_Animus</ThingDef>
+      <ThingDef>PP_Frame_T3_Subpersona</ThingDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaGestationExtension">
@@ -255,15 +255,15 @@
 
   <RecipeDef ParentName="PP_AutoGestatorRecipeBase">
     <defName>PP_Gestate_T3_Batch</defName>
-    <label>gestate animus x3</label>
-    <description>Load three Animus subcores and frame materials into the auto-gestator to form three Animus units in Centurio frames in one batch. Any saved identities on the subcores carry over.</description>
-    <jobString>Loading bulk animus gestation.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <label>gestate sub-persona x3</label>
+    <description>Load three Sub-persona cores and frame materials into the auto-gestator to form three Sub-persona units in Centurio frames in one batch. Any saved identities on the cores carry over.</description>
+    <jobString>Loading bulk sub-persona gestation.</jobString>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <displayPriority>310</displayPriority>
     <formingTicks>45000</formingTicks>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T3_Subpersona</li></thingDefs></filter>
         <count>3</count>
       </li>
       <li>
@@ -285,7 +285,7 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T3_Animus</li>
+        <li>PP_Core_T3_Subpersona</li>
         <li>Steel</li>
         <li>Plasteel</li>
         <li>ComponentIndustrial</li>
@@ -293,7 +293,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <descriptionHyperlinks>
-      <ThingDef>PP_Frame_T3_Animus</ThingDef>
+      <ThingDef>PP_Frame_T3_Subpersona</ThingDef>
     </descriptionHyperlinks>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaGestationExtension">

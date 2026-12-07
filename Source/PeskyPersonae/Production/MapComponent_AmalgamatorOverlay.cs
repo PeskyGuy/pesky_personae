@@ -23,7 +23,13 @@ namespace PeskyPersonae.Production
         {
         }
 
-        public Color Color => ExhaustedOverlayColor;
+        private static CompProperties_Amalgamator ResolveAmalgamatorProps()
+        {
+            ThingDef amalgamatorDef = PersonaDefOf.PP_Amalgamator ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Amalgamator");
+            return amalgamatorDef?.GetCompProperties<CompProperties_Amalgamator>();
+        }
+
+        public Color Color => ResolveAmalgamatorProps()?.exhaustedOverlayColor ?? ExhaustedOverlayColor;
 
         private CellBoolDrawer Drawer
         {
@@ -31,7 +37,8 @@ namespace PeskyPersonae.Production
             {
                 if (drawer == null && map != null)
                 {
-                    drawer = new CellBoolDrawer(this, map.Size.x, map.Size.z, OverlayOpacity);
+                    float opacity = ResolveAmalgamatorProps()?.exhaustedOverlayOpacity ?? OverlayOpacity;
+                    drawer = new CellBoolDrawer(this, map.Size.x, map.Size.z, opacity);
                 }
 
                 return drawer;
@@ -91,7 +98,8 @@ namespace PeskyPersonae.Production
 
         public bool GetCellBool(int index)
         {
-            TerrainDef substrateDef = PersonaDefOf.PP_MechanoidSubstrate
+            TerrainDef substrateDef = ResolveAmalgamatorProps()?.substrateTerrainDef
+                ?? PersonaDefOf.PP_MechanoidSubstrate
                 ?? DefDatabase<TerrainDef>.GetNamedSilentFail("PP_MechanoidSubstrate");
             return IsExhaustedSubstrateCell(map, index, substrateDef);
         }

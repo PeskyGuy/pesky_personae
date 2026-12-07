@@ -108,9 +108,9 @@
   </ThingDef>
 
   <ThingDef ParentName="PP_FrameBase">
-    <defName>PP_Frame_T1_Sensus</defName>
+    <defName>PP_Frame_T1_Classifier</defName>
     <label>tiro frame</label>
-    <description>A stamped steel Tiro frame built for cheap colony labor. Its thin shell gives light armor and draws little battery power, though exposed buses leave it open to EMP blasts.\n\nIt accepts a Sensus logic disk.</description>
+    <description>A stamped steel labor frame with light plating and exposed power buses. Accepts a Classifier disk.</description>
     <statBases>
       <MarketValue>1050</MarketValue>
       <WorkSpeedGlobal>0.75</WorkSpeedGlobal>
@@ -135,6 +135,7 @@
     <modExtensions>
       <li Class="PeskyPersonae.Core.PersonaTierExtension">
         <tier>1</tier>
+        <chassisArmorLabel>Tiro</chassisArmorLabel>
         <disabledWorkTags>
           <li>Caring</li>
           <li>Social</li>
@@ -158,14 +159,18 @@
         <apparelScanCooldownTicks>2000</apparelScanCooldownTicks>
         <skipWorldPawnRetention>true</skipWorldPawnRetention>
         <useSimpleRenderNodes>true</useSimpleRenderNodes>
+        <reshellSalvageProducts>
+          <Steel>30</Steel>
+          <ComponentIndustrial>1</ComponentIndustrial>
+        </reshellSalvageProducts>
       </li>
     </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PP_FrameBase">
-    <defName>PP_Frame_T2_Imago</defName>
+    <defName>PP_Frame_T2_Emulator</defName>
     <label>optio frame</label>
-    <description>An alloy Optio frame with overlapping scale plates and grounded power lines. Stronger servos and thicker armor hold up well in workshops or skirmishes.\n\nIts socket accepts an Imago protocore or a Sensus disk.</description>
+    <description>A scale-plated alloy frame with grounded power lines built for workshop shifts and skirmishes. Accepts an Emulator protocore or Classifier disk.</description>
     <statBases>
       <MarketValue>1650</MarketValue>
       <WorkSpeedGlobal>0.95</WorkSpeedGlobal>
@@ -190,6 +195,7 @@
     <modExtensions>
       <li Class="PeskyPersonae.Core.PersonaTierExtension">
         <tier>2</tier>
+        <chassisArmorLabel>Optio</chassisArmorLabel>
         <disabledWorkTags>
           <li>Artistic</li>
         </disabledWorkTags>
@@ -210,14 +216,25 @@
         <apparelScanCooldownTicks>600</apparelScanCooldownTicks>
         <skipWorldPawnRetention>false</skipWorldPawnRetention>
         <useSimpleRenderNodes>false</useSimpleRenderNodes>
+        <baseCorpseCoreSalvageChance>0.15</baseCorpseCoreSalvageChance>
+        <burnedCoreTelemetryChance>0.20</burnedCoreTelemetryChance>
+        <burnedCoreSalvageProducts>
+          <Gold>5</Gold>
+          <ComponentIndustrial>1</ComponentIndustrial>
+        </burnedCoreSalvageProducts>
+        <reshellSalvageProducts>
+          <Steel>35</Steel>
+          <Plasteel>12</Plasteel>
+          <ComponentIndustrial>2</ComponentIndustrial>
+        </reshellSalvageProducts>
       </li>
     </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PP_FrameBase">
-    <defName>PP_Frame_T3_Animus</defName>
+    <defName>PP_Frame_T3_Subpersona</defName>
     <label>centurio frame</label>
-    <description>A banded plasteel Centurio frame with fine hand actuators and braided EMP shielding. Heavy layered plating stops small-arms fire before it reaches internal servos.\n\nIts socket accepts an Animus subcore, an Imago protocore, or a Sensus disk.</description>
+    <description>A banded plasteel frame with precision hand actuators and braided EMP shielding. Accepts a Sub-persona core, Emulator protocore, or Classifier disk.</description>
     <statBases>
       <MarketValue>2900</MarketValue>
       <WorkSpeedGlobal>1.08</WorkSpeedGlobal>
@@ -243,6 +260,7 @@
     <modExtensions>
       <li Class="PeskyPersonae.Core.PersonaTierExtension">
         <tier>3</tier>
+        <chassisArmorLabel>Centurio</chassisArmorLabel>
         <disabledWorkTags>None</disabledWorkTags>
         <maxSkillLevel>20</maxSkillLevel>
         <baselineSkillLevel>8</baselineSkillLevel>
@@ -261,6 +279,18 @@
         <apparelScanCooldownTicks>600</apparelScanCooldownTicks>
         <skipWorldPawnRetention>false</skipWorldPawnRetention>
         <useSimpleRenderNodes>false</useSimpleRenderNodes>
+        <baseCorpseCoreSalvageChance>0.08</baseCorpseCoreSalvageChance>
+        <burnedCoreTelemetryChance>0.25</burnedCoreTelemetryChance>
+        <burnedCoreSalvageProducts>
+          <Gold>10</Gold>
+          <ComponentSpacer>1</ComponentSpacer>
+        </burnedCoreSalvageProducts>
+        <reshellSalvageProducts>
+          <Steel>30</Steel>
+          <Plasteel>30</Plasteel>
+          <ComponentIndustrial>2</ComponentIndustrial>
+          <ComponentSpacer>1</ComponentSpacer>
+        </reshellSalvageProducts>
       </li>
     </modExtensions>
   </ThingDef>
@@ -268,7 +298,7 @@
   <ThingDef ParentName="PP_FrameBase">
     <defName>PP_Frame_T4_Persona</defName>
     <label>legatus frame</label>
-    <description>A sculpted plasteel-and-gold Legatus cuirass lined with superconducting Faraday mesh. It has heavy armor, fast actuators, and a high-bandwidth cranial bus.\n\nIt accepts any Persona core. When fitted with an AI persona core, it can also take a mechlink.</description>
+    <description>A sculpted plasteel-and-gold commander cuirass lined with Faraday mesh and a cranial mechlink bus. Accepts any Persona core.</description>
     <statBases>
       <MarketValue>6300</MarketValue>
       <WorkSpeedGlobal>1.18</WorkSpeedGlobal>
@@ -293,6 +323,7 @@
     <modExtensions>
       <li Class="PeskyPersonae.Core.PersonaTierExtension">
         <tier>4</tier>
+        <chassisArmorLabel>Legatus</chassisArmorLabel>
         <disabledWorkTags>None</disabledWorkTags>
         <maxSkillLevel>20</maxSkillLevel>
         <baselineSkillLevel>10</baselineSkillLevel>
@@ -311,6 +342,12 @@
         <apparelScanCooldownTicks>600</apparelScanCooldownTicks>
         <skipWorldPawnRetention>false</skipWorldPawnRetention>
         <useSimpleRenderNodes>false</useSimpleRenderNodes>
+        <baseCorpseCoreSalvageChance>0.04</baseCorpseCoreSalvageChance>
+        <burnedCoreTelemetryChance>0.30</burnedCoreTelemetryChance>
+        <burnedCoreSalvageProducts>
+          <Gold>20</Gold>
+          <ComponentSpacer>2</ComponentSpacer>
+        </burnedCoreSalvageProducts>
       </li>
     </modExtensions>
   </ThingDef>

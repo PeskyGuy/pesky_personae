@@ -7,7 +7,7 @@
     <effectWorking>Smith</effectWorking>
     <soundWorking>Recipe_Machining</soundWorking>
     <workSkill>Crafting</workSkill>
-    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Classifier</researchPrerequisite>
     <recipeUsers>
       <li>PP_AssemblyBay</li>
     </recipeUsers>
@@ -16,7 +16,7 @@
   <RecipeDef ParentName="PP_AssemblyRecipeBase">
     <defName>PP_Assemble_T1</defName>
     <label>assemble tiro frame</label>
-    <description>Mount a Sensus disk inside a Tiro chassis kit to bring one labor unit online.</description>
+    <description>Mount a Classifier disk inside a Tiro chassis kit to bring one labor unit online.</description>
     <jobString>Assembling tiro frame.</jobString>
     <workAmount>5000</workAmount>
     <skillRequirements>
@@ -24,18 +24,18 @@
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Chassis_T1_Sensus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Chassis_T1_Classifier</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
-        <filter><thingDefs><li>PP_Core_T1_Sensus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T1_Classifier</li></thingDefs></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Chassis_T1_Sensus</li>
-        <li>PP_Core_T1_Sensus</li>
+        <li>PP_Chassis_T1_Classifier</li>
+        <li>PP_Core_T1_Classifier</li>
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
@@ -50,23 +50,23 @@
   <RecipeDef ParentName="PP_AssemblyRecipeBase">
     <defName>PP_Assemble_T2</defName>
     <label>assemble optio frame</label>
-    <description>Mount an Imago protocore or Sensus disk inside an Optio chassis kit. Use the bill filter to pick which core to install; any saved identity on a protocore carries over.</description>
+    <description>Mount an Emulator protocore or Classifier disk inside an Optio chassis kit. Use the bill filter to pick which core to install; any saved identity on a protocore carries over.</description>
     <jobString>Assembling optio frame.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <workAmount>8500</workAmount>
     <skillRequirements>
       <Crafting>6</Crafting>
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Chassis_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Chassis_T2_Emulator</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
         <filter>
           <thingDefs>
-            <li>PP_Core_T2_Imago</li>
-            <li>PP_Core_T1_Sensus</li>
+            <li>PP_Core_T2_Emulator</li>
+            <li>PP_Core_T1_Classifier</li>
           </thingDefs>
         </filter>
         <count>1</count>
@@ -74,9 +74,9 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Chassis_T2_Imago</li>
-        <li>PP_Core_T2_Imago</li>
-        <li>PP_Core_T1_Sensus</li>
+        <li>PP_Chassis_T2_Emulator</li>
+        <li>PP_Core_T2_Emulator</li>
+        <li>PP_Core_T1_Classifier</li>
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
@@ -91,24 +91,24 @@
   <RecipeDef ParentName="PP_AssemblyRecipeBase">
     <defName>PP_Assemble_T3</defName>
     <label>assemble centurio frame</label>
-    <description>Mount an Animus subcore, Imago protocore, or Sensus disk inside a Centurio chassis kit. Use the bill filter to pick the core; any saved identity transfers with it.</description>
+    <description>Mount a Sub-persona core, Emulator protocore, or Classifier disk inside a Centurio chassis kit. Use the bill filter to pick the core; any saved identity transfers with it.</description>
     <jobString>Assembling centurio frame.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <workAmount>13500</workAmount>
     <skillRequirements>
       <Crafting>8</Crafting>
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Chassis_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Chassis_T3_Subpersona</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
         <filter>
           <thingDefs>
-            <li>PP_Core_T3_Animus</li>
-            <li>PP_Core_T2_Imago</li>
-            <li>PP_Core_T1_Sensus</li>
+            <li>PP_Core_T3_Subpersona</li>
+            <li>PP_Core_T2_Emulator</li>
+            <li>PP_Core_T1_Classifier</li>
           </thingDefs>
         </filter>
         <count>1</count>
@@ -116,10 +116,10 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Chassis_T3_Animus</li>
-        <li>PP_Core_T3_Animus</li>
-        <li>PP_Core_T2_Imago</li>
-        <li>PP_Core_T1_Sensus</li>
+        <li>PP_Chassis_T3_Subpersona</li>
+        <li>PP_Core_T3_Subpersona</li>
+        <li>PP_Core_T2_Emulator</li>
+        <li>PP_Core_T1_Classifier</li>
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
@@ -137,13 +137,12 @@
     <soundWorking>Recipe_Machining</soundWorking>
     <workSkill>Crafting</workSkill>
     <workAmount>2400</workAmount>
-    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Classifier</researchPrerequisite>
     <skillRequirements>
       <Crafting>4</Crafting>
     </skillRequirements>
     <recipeUsers>
       <li>PP_AssemblyBay</li>
-      <li>PP_ChassisGantry</li>
     </recipeUsers>
     <defaultIngredientFilter>
       <disallowedSpecialFilters>
@@ -153,44 +152,44 @@
   </RecipeDef>
 
   <RecipeDef ParentName="PP_WipeCoreRecipeBase">
-    <defName>PP_Wipe_Core_Imago</defName>
-    <label>wipe imago protocore memory</label>
-    <description>Format an imprinted or encrypted Imago protocore back into a factory-blank core. Clears residual Collective encryption along with all saved skills and traits.</description>
-    <jobString>Wiping imago protocore memory.</jobString>
+    <defName>PP_Wipe_Core_Emulator</defName>
+    <label>wipe emulator protocore memory</label>
+    <description>Format an imprinted or encrypted Emulator protocore back into a factory-blank core. Clears residual Collective encryption along with all saved skills and traits.</description>
+    <jobString>Wiping emulator protocore memory.</jobString>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T2_Emulator</li></thingDefs></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T2_Imago</li>
+        <li>PP_Core_T2_Emulator</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Core_T2_Imago>1</PP_Core_T2_Imago>
+      <PP_Core_T2_Emulator>1</PP_Core_T2_Emulator>
     </products>
   </RecipeDef>
 
   <RecipeDef ParentName="PP_WipeCoreRecipeBase">
-    <defName>PP_Wipe_Core_Animus</defName>
-    <label>wipe animus subcore memory</label>
-    <description>Format an imprinted or encrypted Animus subcore back into a factory-blank subcore. Clears residual Collective encryption along with all saved skills and traits.</description>
-    <jobString>Wiping animus subcore memory.</jobString>
+    <defName>PP_Wipe_Core_Subpersona</defName>
+    <label>wipe sub-persona core memory</label>
+    <description>Format an imprinted or encrypted Sub-persona core back into a factory-blank core. Clears residual Collective encryption along with all saved skills and traits.</description>
+    <jobString>Wiping sub-persona core memory.</jobString>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T3_Subpersona</li></thingDefs></filter>
         <count>1</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Core_T3_Animus</li>
+        <li>PP_Core_T3_Subpersona</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Core_T3_Animus>1</PP_Core_T3_Animus>
+      <PP_Core_T3_Subpersona>1</PP_Core_T3_Subpersona>
     </products>
   </RecipeDef>
 
@@ -217,10 +216,10 @@
 
   <RecipeDef ParentName="PP_AssemblyRecipeBase">
     <defName>PP_Upgrade_T2_To_T3</defName>
-    <label>upgrade imago protocore to animus subcore</label>
-    <description>Rebuild an Imago protocore into a full Animus subcore inside a Centurio chassis kit using advanced components and gold. The colonist keeps its saved name, skills, and traits while gaining full Animus capabilities.</description>
-    <jobString>Upgrading imago protocore to animus subcore.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <label>upgrade emulator protocore to sub-persona core</label>
+    <description>Rebuild an Emulator protocore into a full Sub-persona core inside a Centurio chassis kit using advanced components and gold. The colonist keeps its saved name, skills, and traits while gaining full Sub-persona capabilities.</description>
+    <jobString>Upgrading emulator protocore to sub-persona core.</jobString>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <workAmount>15000</workAmount>
     <skillRequirements>
       <Crafting>8</Crafting>
@@ -228,11 +227,11 @@
     </skillRequirements>
     <ingredients>
       <li>
-        <filter><thingDefs><li>PP_Chassis_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Chassis_T3_Subpersona</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
-        <filter><thingDefs><li>PP_Core_T2_Imago</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T2_Emulator</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
@@ -246,8 +245,8 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>PP_Chassis_T3_Animus</li>
-        <li>PP_Core_T2_Imago</li>
+        <li>PP_Chassis_T3_Subpersona</li>
+        <li>PP_Core_T2_Emulator</li>
         <li>ComponentSpacer</li>
         <li>Gold</li>
       </thingDefs>
@@ -282,9 +281,9 @@
         <filter>
           <thingDefs>
             <li>AIPersonaCore</li>
-            <li>PP_Core_T3_Animus</li>
-            <li>PP_Core_T2_Imago</li>
-            <li>PP_Core_T1_Sensus</li>
+            <li>PP_Core_T3_Subpersona</li>
+            <li>PP_Core_T2_Emulator</li>
+            <li>PP_Core_T1_Classifier</li>
           </thingDefs>
         </filter>
         <count>1</count>
@@ -294,9 +293,9 @@
       <thingDefs>
         <li>PP_Chassis_T4_Persona</li>
         <li>AIPersonaCore</li>
-        <li>PP_Core_T3_Animus</li>
-        <li>PP_Core_T2_Imago</li>
-        <li>PP_Core_T1_Sensus</li>
+        <li>PP_Core_T3_Subpersona</li>
+        <li>PP_Core_T2_Emulator</li>
+        <li>PP_Core_T1_Classifier</li>
       </thingDefs>
     </fixedIngredientFilter>
     <modExtensions>
@@ -310,9 +309,9 @@
 
   <RecipeDef ParentName="PP_AssemblyRecipeBase">
     <defName>PP_Upgrade_T3_To_T4</defName>
-    <label>ascend animus subcore into persona</label>
-    <description>Merge a saved Animus subcore with an AI persona core inside a Legatus chassis kit, moving the colonist's identity into a full AI persona core.</description>
-    <jobString>Ascending animus subcore into persona.</jobString>
+    <label>ascend sub-persona core into persona</label>
+    <description>Merge a saved Sub-persona core with an AI persona core inside a Legatus chassis kit, moving the colonist's identity into a full AI persona core.</description>
+    <jobString>Ascending sub-persona core into persona.</jobString>
     <researchPrerequisite>PP_Research_Persona</researchPrerequisite>
     <workAmount>22000</workAmount>
     <skillRequirements>
@@ -325,7 +324,7 @@
         <count>1</count>
       </li>
       <li>
-        <filter><thingDefs><li>PP_Core_T3_Animus</li></thingDefs></filter>
+        <filter><thingDefs><li>PP_Core_T3_Subpersona</li></thingDefs></filter>
         <count>1</count>
       </li>
       <li>
@@ -336,7 +335,7 @@
     <fixedIngredientFilter>
       <thingDefs>
         <li>PP_Chassis_T4_Persona</li>
-        <li>PP_Core_T3_Animus</li>
+        <li>PP_Core_T3_Subpersona</li>
         <li>AIPersonaCore</li>
       </thingDefs>
     </fixedIngredientFilter>
@@ -370,9 +369,9 @@
       <li>
         <filter>
           <thingDefs>
-            <li>Corpse_PP_Frame_T1_Sensus</li>
-            <li>Corpse_PP_Frame_T2_Imago</li>
-            <li>Corpse_PP_Frame_T3_Animus</li>
+            <li>Corpse_PP_Frame_T1_Classifier</li>
+            <li>Corpse_PP_Frame_T2_Emulator</li>
+            <li>Corpse_PP_Frame_T3_Subpersona</li>
             <li>Corpse_PP_Frame_T4_Persona</li>
           </thingDefs>
           <specialFiltersToAllow>
@@ -388,9 +387,9 @@
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
-        <li>Corpse_PP_Frame_T1_Sensus</li>
-        <li>Corpse_PP_Frame_T2_Imago</li>
-        <li>Corpse_PP_Frame_T3_Animus</li>
+        <li>Corpse_PP_Frame_T1_Classifier</li>
+        <li>Corpse_PP_Frame_T2_Emulator</li>
+        <li>Corpse_PP_Frame_T3_Subpersona</li>
         <li>Corpse_PP_Frame_T4_Persona</li>
       </thingDefs>
       <specialFiltersToAllow>
@@ -403,9 +402,9 @@
     </fixedIngredientFilter>
     <defaultIngredientFilter>
       <thingDefs>
-        <li>Corpse_PP_Frame_T1_Sensus</li>
-        <li>Corpse_PP_Frame_T2_Imago</li>
-        <li>Corpse_PP_Frame_T3_Animus</li>
+        <li>Corpse_PP_Frame_T1_Classifier</li>
+        <li>Corpse_PP_Frame_T2_Emulator</li>
+        <li>Corpse_PP_Frame_T3_Subpersona</li>
         <li>Corpse_PP_Frame_T4_Persona</li>
       </thingDefs>
       <specialFiltersToAllow>
@@ -416,6 +415,16 @@
         <li MayRequire="Ludeon.RimWorld.Biotech">AllowCorpsesMechEnemy</li>
       </specialFiltersToAllow>
     </defaultIngredientFilter>
+    <modExtensions>
+      <li Class="PeskyPersonae.Production.PersonaCoreSalvageExtension">
+        <liveSurgeryMultiplier>2.0</liveSurgeryMultiplier>
+        <unresearchedBreakthroughFactor>0.45</unresearchedBreakthroughFactor>
+        <maxEffectiveChance>0.65</maxEffectiveChance>
+        <minCraftingSkillFactor>0.75</minCraftingSkillFactor>
+        <maxCraftingSkillFactor>1.35</maxCraftingSkillFactor>
+        <fallbackWorkerCraftingLevel>8</fallbackWorkerCraftingLevel>
+      </li>
+    </modExtensions>
   </RecipeDef>
 
 </Defs>

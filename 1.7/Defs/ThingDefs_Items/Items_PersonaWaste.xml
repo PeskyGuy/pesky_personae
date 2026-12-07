@@ -30,7 +30,8 @@
       <texPath>Things/Item/Resource/SubstrateBlocks</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
-    <tradeability>None</tradeability>
+    <tradeability>Buyable</tradeability>
+    <preventSpawningInResourcePod>true</preventSpawningInResourcePod>
     <statBases>
       <Mass>1.15</Mass>
       <MarketValue>1.1</MarketValue>
@@ -45,6 +46,7 @@
       <stuffAdjective>sintered substrate</stuffAdjective>
       <commonality>0</commonality>
       <canSuggestUseDefaultStuff>false</canSuggestUseDefaultStuff>
+      <allowedInStuffGeneration>false</allowedInStuffGeneration>
       <statOffsets>
         <WorkToBuild>110</WorkToBuild>
         <Beauty>0</Beauty>

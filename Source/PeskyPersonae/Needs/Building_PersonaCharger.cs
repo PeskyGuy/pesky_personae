@@ -15,6 +15,7 @@ namespace PeskyPersonae.Needs
         public float idlePowerDraw = 25f;
         public float activePowerDrawPerPawn = 175f;
         public float wastePerFullCharge = 1.0f;
+        public float distanceScoreFactor = 1.0f;
         public int maxConcurrentPawns = 4;
         public int minTier = 1;
 

@@ -71,7 +71,7 @@ namespace PeskyPersonae.Production
     {
         private bool hasIdentity;
         private bool isEncryptedForeign;
-        private PersonaTierKind sourceTier = PersonaTierKind.Imago;
+        private PersonaTierKind sourceTier = PersonaTierKind.Emulator;
         private bool isTripleName;
         private string nameFirst;
         private string nameNick;
@@ -150,7 +150,7 @@ namespace PeskyPersonae.Production
             hasIdentity = true;
             sourceTier = PersonaUtility.TryGetCoreTierExtension(pawn, out PersonaTierExtension ext)
                 ? ext.TierKind
-                : PersonaTierKind.Imago;
+                : PersonaTierKind.Emulator;
             gender = pawn.gender;
 
             if (pawn.Name is NameTriple triple)
@@ -433,7 +433,7 @@ namespace PeskyPersonae.Production
             base.PostExposeData();
             Scribe_Values.Look(ref hasIdentity, "hasIdentity", false);
             Scribe_Values.Look(ref isEncryptedForeign, "isEncryptedForeign", false);
-            Scribe_Values.Look(ref sourceTier, "sourceTier", PersonaTierKind.Imago);
+            Scribe_Values.Look(ref sourceTier, "sourceTier", PersonaTierKind.Emulator);
             Scribe_Values.Look(ref isTripleName, "isTripleName", false);
             Scribe_Values.Look(ref nameFirst, "nameFirst");
             Scribe_Values.Look(ref nameNick, "nameNick");

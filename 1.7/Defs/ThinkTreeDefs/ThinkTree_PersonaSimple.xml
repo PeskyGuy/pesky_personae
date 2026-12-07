@@ -9,9 +9,14 @@
       <subNodes>
         <li Class="PeskyPersonae.Needs.JobGiver_RechargePersonaPower">
           <urgentOnly>true</urgentOnly>
+          <urgentPriority>9.7</urgentPriority>
+          <normalPriority>9.5</normalPriority>
+          <lowPowerStandbyTicks>240</lowPowerStandbyTicks>
         </li>
         <li Class="PeskyPersonae.Health.JobGiver_PersonaSelfRepair">
           <urgentOnly>true</urgentOnly>
+          <urgentPriority>9.55</urgentPriority>
+          <normalPriority>9.2</normalPriority>
         </li>
       </subNodes>
     </thinkRoot>
@@ -23,10 +28,25 @@
     <insertPriority>50</insertPriority>
     <thinkRoot Class="ThinkNode_ConditionalColonist">
       <subNodes>
-        <li Class="PeskyPersonae.Needs.JobGiver_RechargePersonaPower" />
-        <li Class="PeskyPersonae.Health.JobGiver_PersonaSelfRepair" />
-        <li Class="PeskyPersonae.Performance.JobGiver_PersonaManualStandby" />
-        <li Class="PeskyPersonae.Needs.JobGiver_PackPowerCell" />
+        <li Class="PeskyPersonae.Needs.JobGiver_RechargePersonaPower">
+          <urgentPriority>9.7</urgentPriority>
+          <normalPriority>9.5</normalPriority>
+          <lowPowerStandbyTicks>240</lowPowerStandbyTicks>
+        </li>
+        <li Class="PeskyPersonae.Health.JobGiver_PersonaSelfRepair">
+          <urgentPriority>9.55</urgentPriority>
+          <normalPriority>9.2</normalPriority>
+        </li>
+        <li Class="PeskyPersonae.Performance.JobGiver_PersonaManualStandby">
+          <priority>9.4</priority>
+          <expiryTicks>600</expiryTicks>
+        </li>
+        <li Class="PeskyPersonae.Needs.JobGiver_PackPowerCell">
+          <maxAutoPackedCells>1</maxAutoPackedCells>
+          <minPowerToPack>0.50</minPowerToPack>
+          <checkCooldownTicks>2500</checkCooldownTicks>
+          <maxSearchDistance>40</maxSearchDistance>
+        </li>
       </subNodes>
     </thinkRoot>
   </ThinkTreeDef>
@@ -40,7 +60,11 @@
         <li Class="ThinkNode_Tagger">
           <tagToGive>Idle</tagToGive>
           <subNodes>
-            <li Class="PeskyPersonae.Performance.JobGiver_PersonaStandby" />
+            <li Class="PeskyPersonae.Performance.JobGiver_PersonaStandby">
+              <idleTopOffThreshold>0.95</idleTopOffThreshold>
+              <idleJoyThreshold>0.90</idleJoyThreshold>
+              <standbyTicks>240</standbyTicks>
+            </li>
           </subNodes>
         </li>
       </subNodes>

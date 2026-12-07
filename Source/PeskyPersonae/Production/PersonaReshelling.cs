@@ -279,6 +279,22 @@ namespace PeskyPersonae.Production
         public static List<ThingDefCountClass> GetSalvageForOldFrameTier(int oldFrameTier)
         {
             var result = new List<ThingDefCountClass>();
+            ThingDef raceDef = PersonaUtility.GetFrameRaceForTier(oldFrameTier);
+            PersonaTierExtension ext = raceDef?.GetModExtension<PersonaTierExtension>();
+            if (ext?.reshellSalvageProducts != null && ext.reshellSalvageProducts.Count > 0)
+            {
+                for (int i = 0; i < ext.reshellSalvageProducts.Count; i++)
+                {
+                    ThingDefCountClass entry = ext.reshellSalvageProducts[i];
+                    if (entry?.thingDef != null && entry.count > 0)
+                    {
+                        result.Add(new ThingDefCountClass(entry.thingDef, entry.count));
+                    }
+                }
+
+                return result;
+            }
+
             switch (oldFrameTier)
             {
                 case 1:

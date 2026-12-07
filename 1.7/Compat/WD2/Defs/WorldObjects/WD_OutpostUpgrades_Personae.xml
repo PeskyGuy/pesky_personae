@@ -124,7 +124,7 @@
   <TSA_WorldDomination.OutpostUpgradeDef>
     <defName>PP_WD_Upgrade_PersonaFactory_T2</defName>
     <label>Optio Assembly Line (T2)</label>
-    <description>Retools this Personae Factory to stamp scale-plated Optio frames and Imago protocores, unlocking periodic Tier 2 Imago colonist production.</description>
+    <description>Retools this Personae Factory to stamp scale-plated Optio frames and Emulator protocores, unlocking periodic Tier 2 Emulator colonist production.</description>
     <imagePath>UI/OutpostUpgrades/PP_Upgrade_PersonaFactory_T2</imagePath>
     <category>Production</category>
     <upgradeLineId>Line_PP_PersonaFactoryTier</upgradeLineId>
@@ -135,7 +135,7 @@
     </allowedOutpostDefNames>
     <defensiveStrengthBonus>30</defensiveStrengthBonus>
     <powerDemandWatts>150</powerDemandWatts>
-    <requiredResearch>PP_Research_Imago</requiredResearch>
+    <requiredResearch>PP_Research_Emulator</requiredResearch>
     <cost>
       <li><thingDef>Steel</thingDef><count>300</count></li>
       <li><thingDef>Plasteel</thingDef><count>100</count></li>
@@ -151,7 +151,7 @@
   <TSA_WorldDomination.OutpostUpgradeDef>
     <defName>PP_WD_Upgrade_PersonaFactory_T3</defName>
     <label>Centurio Fabrication Line (T3)</label>
-    <description>Installs precision plasteel forging bays and Animus subcore fabrication racks, unlocking periodic Tier 3 Animus colonist production.</description>
+    <description>Installs precision plasteel forging bays and Sub-persona core fabrication racks, unlocking periodic Tier 3 Sub-persona colonist production.</description>
     <imagePath>UI/OutpostUpgrades/PP_Upgrade_PersonaFactory_T3</imagePath>
     <category>Production</category>
     <upgradeLineId>Line_PP_PersonaFactoryTier</upgradeLineId>
@@ -163,7 +163,7 @@
     </allowedOutpostDefNames>
     <defensiveStrengthBonus>60</defensiveStrengthBonus>
     <powerDemandWatts>250</powerDemandWatts>
-    <requiredResearch>PP_Research_Animus</requiredResearch>
+    <requiredResearch>PP_Research_Subpersona</requiredResearch>
     <cost>
       <li><thingDef>Plasteel</thingDef><count>250</count></li>
       <li><thingDef>Gold</thingDef><count>40</count></li>

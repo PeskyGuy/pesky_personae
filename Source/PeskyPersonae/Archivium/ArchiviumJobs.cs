@@ -25,9 +25,9 @@ namespace PeskyPersonae.Archivium
 
             ThingDef[] preferredDefs =
             {
-                PersonaDefOf.PP_Telemetry_Animus ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Animus"),
-                PersonaDefOf.PP_Telemetry_Imago ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Imago"),
-                PersonaDefOf.PP_Telemetry_Sensus ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Sensus"),
+                PersonaDefOf.PP_Telemetry_Subpersona ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Subpersona"),
+                PersonaDefOf.PP_Telemetry_Emulator ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Emulator"),
+                PersonaDefOf.PP_Telemetry_Classifier ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Classifier"),
                 ThingDefOf.ComponentIndustrial
             };
 
@@ -221,9 +221,10 @@ namespace PeskyPersonae.Archivium
         {
             return new[]
             {
-                PersonaDefOf.PP_Telemetry_Animus ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Animus"),
-                PersonaDefOf.PP_Telemetry_Imago ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Imago"),
-                PersonaDefOf.PP_Telemetry_Sensus ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Sensus")
+                PersonaDefOf.PP_Telemetry_Persona ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Persona"),
+                PersonaDefOf.PP_Telemetry_Subpersona ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Subpersona"),
+                PersonaDefOf.PP_Telemetry_Emulator ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Emulator"),
+                PersonaDefOf.PP_Telemetry_Classifier ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_Telemetry_Classifier")
             };
         }
 

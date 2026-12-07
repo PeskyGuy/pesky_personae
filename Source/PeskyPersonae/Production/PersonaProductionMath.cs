@@ -5,6 +5,20 @@ using Verse;
 
 namespace PeskyPersonae.Production
 {
+    public class PersonaRepairKitExtension : DefModExtension
+    {
+        public float hpBudget = PersonaProductionMath.RepairKitHpBudget;
+        public float baseRepairPerTick = PersonaProductionMath.BaseRepairPerTick;
+        public float skillSlopePerLevel = 0.08f;
+        public float repairKitSpeedMultiplier = PersonaProductionMath.RepairKitSpeedMultiplier;
+        public float selfRepairSpeedMultiplier = PersonaProductionMath.SelfRepairSpeedMultiplier;
+        public float batteryDrainPerHp = PersonaProductionMath.RepairBatteryDrainPerHp;
+        public float missingPartBatteryDrain = PersonaProductionMath.MissingPartBatteryDrain;
+        public float urgentHealthThreshold = 0.85f;
+        public float urgentInjuryDamageThreshold = 15f;
+        public float craftingXpPerTick = 0.05f;
+    }
+
     public static class PersonaProductionMath
     {
         public const float TicksPerDay = 60000f;
@@ -15,6 +29,14 @@ namespace PeskyPersonae.Production
         public const float RepairBatteryDrainPerHp = 0.005f;
         public const float MissingPartBatteryDrain = 0.12f;
         public const float PowerCellRestoreAmount = 0.50f;
+
+        private static readonly PersonaRepairKitExtension FallbackRepairConfig = new PersonaRepairKitExtension();
+
+        public static PersonaRepairKitExtension GetRepairConfig(ThingDef repairKitDef = null)
+        {
+            ThingDef resolved = repairKitDef ?? PersonaDefOf.PP_RepairKit ?? DefDatabase<ThingDef>.GetNamedSilentFail("PP_RepairKit");
+            return resolved?.GetModExtension<PersonaRepairKitExtension>() ?? FallbackRepairConfig;
+        }
 
         public static float ComputeChargeDeltaPerTick(float chargePerDay)
         {
@@ -48,16 +70,17 @@ namespace PeskyPersonae.Production
 
         public static float ComputeRepairAmountPerTick(float craftingSkillLevel, bool usingRepairKit, bool selfRepair = false)
         {
+            PersonaRepairKitExtension cfg = GetRepairConfig();
             float skill = craftingSkillLevel < 0f ? 0f : craftingSkillLevel;
-            float skillFactor = 1f + (skill * 0.08f);
-            float kitFactor = usingRepairKit ? RepairKitSpeedMultiplier : 1f;
-            float selfFactor = selfRepair ? SelfRepairSpeedMultiplier : 1f;
-            return BaseRepairPerTick * skillFactor * kitFactor * selfFactor;
+            float skillFactor = 1f + (skill * cfg.skillSlopePerLevel);
+            float kitFactor = usingRepairKit ? cfg.repairKitSpeedMultiplier : 1f;
+            float selfFactor = selfRepair ? cfg.selfRepairSpeedMultiplier : 1f;
+            return cfg.baseRepairPerTick * skillFactor * kitFactor * selfFactor;
         }
 
         public static float ComputeRepairBatteryDrain(float hpRepaired)
         {
-            return hpRepaired > 0f ? hpRepaired * RepairBatteryDrainPerHp : 0f;
+            return hpRepaired > 0f ? hpRepaired * GetRepairConfig().batteryDrainPerHp : 0f;
         }
     }
 

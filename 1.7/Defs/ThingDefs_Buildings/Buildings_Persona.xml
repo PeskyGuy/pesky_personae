@@ -4,7 +4,7 @@
   <ThingDef ParentName="BenchBase">
     <defName>PP_ChassisGantry</defName>
     <label>chassis gantry</label>
-    <description>A mechanical workbench for making Persona chassis kits, cores, implants, repair kits, and portable power cells.\n\nMost recipes produce toxic wastepacks that must be hauled away.</description>
+    <description>A mechanical workbench for fabricating Persona chassis kits, cores, implants, repair kits, and power cells. Most recipes generate toxic wastepacks.</description>
     <thingClass>PeskyPersonae.Production.Building_ChassisGantry</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <graphicData>
@@ -37,7 +37,7 @@
       <ComponentIndustrial>6</ComponentIndustrial>
     </costList>
     <researchPrerequisites>
-      <li>PP_Research_Sensus</li>
+      <li>PP_Research_Classifier</li>
     </researchPrerequisites>
     <statBases>
       <WorkToBuild>3500</WorkToBuild>
@@ -92,8 +92,8 @@
 
   <ThingDef ParentName="BenchBase">
     <defName>PP_AssemblyBay</defName>
-    <label>persona assembly bay</label>
-    <description>An assembly station where colonists combine a chassis kit and a core to build a Persona, restore a recovered core, or refit a frame's appearance.\n\nProduces toxic wastepacks during assembly.</description>
+    <label>assembly bay</label>
+    <description>An assembly station where colonists combine a chassis kit and a core to build a Persona, restore a recovered core, or refit frame appearance.</description>
     <thingClass>Building_WorkTable</thingClass>
     <graphicData>
       <texPath>Things/Buildings/Production/AssemblyBay/AssemblyBay</texPath>
@@ -135,7 +135,7 @@
       <ComponentIndustrial>8</ComponentIndustrial>
     </costList>
     <researchPrerequisites>
-      <li>PP_Research_Sensus</li>
+      <li>PP_Research_Classifier</li>
     </researchPrerequisites>
     <statBases>
       <WorkToBuild>5500</WorkToBuild>
@@ -172,7 +172,9 @@
         <drawContainedThing>false</drawContainedThing>
         <dropEffecterDef>MechChargerWasteRemoved</dropEffecterDef>
       </li>
-      <li Class="PeskyPersonae.Core.CompProperties_PersonaRefitStation" />
+      <li Class="PeskyPersonae.Core.CompProperties_PersonaRefitStation">
+        <refitDurationTicks>180</refitDurationTicks>
+      </li>
     </comps>
     <placeWorkers>
       <li>PlaceWorker_ShowFacilitiesConnections</li>
@@ -182,8 +184,8 @@
 
   <ThingDef ParentName="BenchBase">
     <defName>PP_PersonaAutoGestator</defName>
-    <label>personae auto-gestator</label>
-    <description>An automated vat that builds 1 or 3 mechanical colonists at once from loaded cores and raw materials. Once loaded, it runs through four cycles on its own and releases charged Personae when finished.\n\nEach cycle produces toxic wastepacks that must be hauled away.</description>
+    <label>auto-gestator</label>
+    <description>An automated vat that forms mechanical colonists from loaded cores and raw materials across timed cycles.</description>
     <thingClass>PeskyPersonae.Production.Building_PersonaGestator</thingClass>
     <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -314,8 +316,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PP_ChargingPad</defName>
-    <label>induction charging pad</label>
-    <description>A flat floor pad that recharges up to four mechanical colonists at once without blocking movement.\n\nPower draw scales with each user, and charging produces toxic wastepacks.</description>
+    <label>charging pad</label>
+    <description>A flat induction floor pad that recharges multiple mechanical colonists without blocking movement.</description>
     <thingClass>PeskyPersonae.Needs.Building_PersonaCharger</thingClass>
     <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -342,7 +344,7 @@
       <ComponentIndustrial>3</ComponentIndustrial>
     </costList>
     <researchPrerequisites>
-      <li>PP_Research_Sensus</li>
+      <li>PP_Research_Classifier</li>
     </researchPrerequisites>
     <building>
       <ai_chillDestination>false</ai_chillDestination>
@@ -391,6 +393,7 @@
         <idlePowerDraw>25</idlePowerDraw>
         <activePowerDrawPerPawn>220</activePowerDrawPerPawn>
         <wastePerFullCharge>1.0</wastePerFullCharge>
+        <distanceScoreFactor>1.0</distanceScoreFactor>
         <maxConcurrentPawns>4</maxConcurrentPawns>
         <minTier>1</minTier>
       </li>
@@ -399,8 +402,8 @@
 
   <ThingDef ParentName="BuildingBase">
     <defName>PP_RechargeDock</defName>
-    <label>rapid recharge dock</label>
-    <description>A fast single-user charging dock for Optio, Centurio, and Legatus frames. Recharges much faster than a floor pad, but uses more power and produces more wastepacks.</description>
+    <label>recharge dock</label>
+    <description>A high-output single-bay charging dock wired for Optio, Centurio, and Legatus frames.</description>
     <thingClass>PeskyPersonae.Needs.Building_PersonaCharger</thingClass>
     <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -434,7 +437,7 @@
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
     <researchPrerequisites>
-      <li>PP_Research_Imago</li>
+      <li>PP_Research_Emulator</li>
     </researchPrerequisites>
     <building>
       <ai_chillDestination>false</ai_chillDestination>
@@ -483,6 +486,7 @@
         <idlePowerDraw>40</idlePowerDraw>
         <activePowerDrawPerPawn>560</activePowerDrawPerPawn>
         <wastePerFullCharge>1.5</wastePerFullCharge>
+        <distanceScoreFactor>0.75</distanceScoreFactor>
         <maxConcurrentPawns>1</maxConcurrentPawns>
         <minTier>2</minTier>
       </li>

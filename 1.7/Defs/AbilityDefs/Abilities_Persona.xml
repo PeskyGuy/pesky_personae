@@ -102,8 +102,8 @@
 
   <AbilityDef>
     <defName>PP_Ability_TransferMechEnergy</defName>
-    <label>transfer mech charge</label>
-    <description>Beam energy from this Persona's battery directly into a nearby friendly mechanoid, restoring 40% of its charge.</description>
+    <label>transfer charge</label>
+    <description>Beam internal battery energy into a nearby friendly mechanoid.</description>
     <iconPath>UI/Gizmos/RemoteRepair</iconPath>
     <cooldownTicksRange>300</cooldownTicksRange>
     <showPsycastEffects>false</showPsycastEffects>
@@ -139,8 +139,8 @@
 
   <AbilityDef>
     <defName>PP_Ability_MechOverclock</defName>
-    <label>mech overclock pulse</label>
-    <description>Spend battery power to overclock all nearby friendly mechanoids for one hour, increasing movement speed, work speed, and firing cadence.</description>
+    <label>mech overclock</label>
+    <description>Spend internal battery charge to briefly overclock nearby friendly mechanoids.</description>
     <iconPath>UI/Abilities/MechResurrection</iconPath>
     <cooldownTicksRange>15000</cooldownTicksRange>
     <targetRequired>false</targetRequired>
@@ -175,7 +175,7 @@
   <AbilityDef>
     <defName>PP_Ability_Redline</defName>
     <label>redline overdrive</label>
-    <description>Dump 25% internal battery charge into actuators and fire-control circuits to boost work speed, movement speed, aiming speed, and melee cadence for 12 hours.</description>
+    <description>Dump internal battery charge into actuators and fire-control buses for a temporary surge in combat and labor speed.</description>
     <iconPath>UI/Icons/Gizmos/RedlineOverdrive</iconPath>
     <cooldownTicksRange>30000</cooldownTicksRange>
     <targetRequired>false</targetRequired>
@@ -215,8 +215,8 @@
 
   <AbilityDef>
     <defName>PP_Ability_ArcDischarge</defName>
-    <label>arc discharge pulse</label>
-    <description>Vent 20% internal battery charge through the sternum induction coil to unleash a close-range EMP burst around this Persona, stunning hostile mechanoids, popping shield belts, and disabling nearby turrets without stunning friendly units.</description>
+    <label>arc discharge</label>
+    <description>Vent internal battery charge through the sternum coil as a close-range EMP burst that spares friendly units.</description>
     <iconPath>UI/Icons/Gizmos/ArcDischarge</iconPath>
     <cooldownTicksRange>3600</cooldownTicksRange>
     <targetRequired>false</targetRequired>

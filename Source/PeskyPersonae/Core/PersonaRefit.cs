@@ -10,6 +10,8 @@ namespace PeskyPersonae.Core
 {
     public class CompProperties_PersonaRefitStation : CompProperties
     {
+        public int refitDurationTicks = 180;
+
         public CompProperties_PersonaRefitStation()
         {
             compClass = typeof(CompPersonaRefitStation);
@@ -273,7 +275,14 @@ namespace PeskyPersonae.Core
     public class JobDriver_RefitPersonaFrame : JobDriver
     {
         private const TargetIndex BayInd = TargetIndex.A;
-        private const int RefitDurationTicks = 180;
+        private const int DefaultRefitDurationTicks = 180;
+
+        private int ResolveRefitDurationTicks()
+        {
+            Thing bay = job?.GetTarget(BayInd).Thing;
+            CompProperties_PersonaRefitStation props = bay?.def?.GetCompProperties<CompProperties_PersonaRefitStation>();
+            return props != null && props.refitDurationTicks > 0 ? props.refitDurationTicks : DefaultRefitDurationTicks;
+        }
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
@@ -292,7 +301,7 @@ namespace PeskyPersonae.Core
 
             yield return Toils_Goto.GotoThing(BayInd, PathEndMode.InteractionCell);
 
-            Toil refit = Toils_General.Wait(RefitDurationTicks, BayInd)
+            Toil refit = Toils_General.Wait(ResolveRefitDurationTicks(), BayInd)
                 .FailOnCannotTouch(BayInd, PathEndMode.InteractionCell)
                 .WithProgressBarToilDelay(BayInd)
                 .WithEffect(EffecterDefOf.MechRepairing, BayInd);

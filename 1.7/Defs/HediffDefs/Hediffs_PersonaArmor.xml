@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- External armor augments -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArmorChest</defName>
+    <label>reactor chestplate</label>
+    <labelNoun>a reactor chestplate</labelNoun>
+    <description>An installed reactor chestplate with a built-in graser emitter.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArmorChest</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArmorChest</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaArmorChest</li>
+    </tags>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaBlockedApparelExtension">
+        <blockedLayers>
+          <li>Middle</li>
+        </blockedLayers>
+        <requiredBodyPartGroups>
+          <li>Torso</li>
+        </requiredBodyPartGroups>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.24</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.20</ArmorRating_Heat>
+          <MoveSpeed>-0.12</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_DropBlockedApparel" />
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_ChestBeam</abilityDef>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Reactor chestplate</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaArmorAttachment</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaArmorAttachment</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ArmorChest/ArmorChest</texPath>
+        <shaderTypeDef>CutoutComplex</shaderTypeDef>
+        <parentTagDef>Body</parentTagDef>
+        <baseLayer>21</baseLayer>
+        <alignWithApparelLayer>Middle</alignWithApparelLayer>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(1.04, 1.02)</scale>
+            <scaleEast>(0.96, 1.02)</scaleEast>
+            <offset>(0, 0, -0.01)</offset>
+            <offsetEast>(-0.02, 0, -0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.84, 0.98)</scale>
+            <scaleEast>(0.82, 0.98)</scaleEast>
+            <offset>(0, 0, 0.01)</offset>
+            <offsetEast>(-0.02, 0, 0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.68, 0.95)</scale>
+            <scaleEast>(0.68, 0.98)</scaleEast>
+            <offset>(-0.005, 0, 0)</offset>
+            <offsetEast>(-0.04, 0, -0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.54, 1.36)</scale>
+            <scaleEast>(1.36, 1.34)</scaleEast>
+            <offset>(0, 0, 0)</offset>
+            <offsetEast>(-0.03, 0, -0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.56, 1.18)</scale>
+            <scaleEast>(1.56, 1.16)</scaleEast>
+            <offset>(-0.01, 0, 0.01)</offset>
+            <offsetEast>(-0.05, 0, 0)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>21</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArmorChest</defName>
+    <label>reactor chestplate</label>
+    <description>Heavy torso plating with a built-in graser emitter for Persona frames.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_ArmorChest</RecipeDef>
+      <AbilityDef>PP_Ability_ChestBeam</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>55</Plasteel>
+      <Uranium>15</Uranium>
+      <ComponentSpacer>4</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>7</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArmorChest</defName>
+    <label>install reactor chestplate</label>
+    <description>Bolt a reactor chestplate onto a Persona's thoracic frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorChest</ThingDef>
+      <HediffDef>PP_Implant_ArmorChest</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing reactor chestplate.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArmorChest</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArmorChest</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArmorChest</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaArmorChest</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArmorChest</defName>
+    <label>remove reactor chestplate</label>
+    <description>Unbolt a reactor chestplate from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorChest</ThingDef>
+      <HediffDef>PP_Implant_ArmorChest</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing reactor chestplate.</jobString>
+    <removesHediff>PP_Implant_ArmorChest</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArmorHip</defName>
+    <label>thruster hip plates</label>
+    <labelNoun>thruster hip plates</labelNoun>
+    <description>Installed hip guards with side-mounted jump thrusters.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArmorHip</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArmorHip</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaArmorHip</li>
+    </tags>
+    <modExtensions>
+      <li Class="PeskyPersonae.Health.PersonaBlockedApparelExtension">
+        <blockedLayers>
+          <li>Belt</li>
+        </blockedLayers>
+      </li>
+    </modExtensions>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.06</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.04</ArmorRating_Blunt>
+          <MoveSpeed>0.20</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor MayRequire="Ludeon.RimWorld.Biotech">1.10</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="PeskyPersonae.Health.HediffCompProperties_DropBlockedApparel" />
+      <li Class="HediffCompProperties_GiveAbility">
+        <abilityDef>PP_Ability_HipJump</abilityDef>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Thruster hip plates</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaArmorAttachment</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaArmorAttachment</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ArmorHip/ArmorHip</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(1.00, 1.00)</scale>
+            <scaleEast>(0.96, 1.00)</scaleEast>
+            <offset>(0, 0, -0.01)</offset>
+            <offsetEast>(-0.02, 0, -0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(1.24, 1.05)</scale>
+            <scaleEast>(1.15, 1.05)</scaleEast>
+            <offset>(0, 0, -0.05)</offset>
+            <offsetEast>(-0.07, 0, -0.05)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.70, 0.96)</scale>
+            <scaleEast>(0.78, 0.96)</scaleEast>
+            <offset>(-0.005, 0, -0.03)</offset>
+            <offsetEast>(-0.06, 0, -0.03)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.30, 1.20)</scale>
+            <scaleEast>(1.38, 1.20)</scaleEast>
+            <offset>(0, 0, -0.17)</offset>
+            <offsetEast>(-0.09, 0, -0.17)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.68, 1.06)</scale>
+            <scaleEast>(1.78, 1.06)</scaleEast>
+            <offset>(-0.01, 0, -0.05)</offset>
+            <offsetEast>(-0.04, 0, -0.07)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <offset>(0, 0, -0.32)</offset>
+            <layer>31</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArmorHip</defName>
+    <label>thruster hip plates</label>
+    <description>Armored hip guards with side-mounted jump thrusters for Persona frames.</description>
+    <descriptionHyperlinks>
+      <RecipeDef>PP_Install_ArmorHip</RecipeDef>
+      <AbilityDef>PP_Ability_HipJump</AbilityDef>
+    </descriptionHyperlinks>
+    <costList>
+      <Plasteel>35</Plasteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>6</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArmorHip</defName>
+    <label>install thruster hip plates</label>
+    <description>Mount thruster hip plates onto a Persona's pelvic chassis.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorHip</ThingDef>
+      <HediffDef>PP_Implant_ArmorHip</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing thruster hip plates.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArmorHip</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArmorHip</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Pelvis</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArmorHip</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaArmorHip</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArmorHip</defName>
+    <label>remove thruster hip plates</label>
+    <description>Remove thruster hip plates from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorHip</ThingDef>
+      <HediffDef>PP_Implant_ArmorHip</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing thruster hip plates.</jobString>
+    <removesHediff>PP_Implant_ArmorHip</removesHediff>
+  </RecipeDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>PP_Implant_ArmorShoulder</defName>
+    <label>reinforced pauldrons</label>
+    <labelNoun>reinforced pauldrons</labelNoun>
+    <description>Installed reinforced pauldrons that add upper-body armor.</description>
+    <descriptionHyperlinks><ThingDef>PP_Implant_ArmorShoulder</ThingDef></descriptionHyperlinks>
+    <spawnThingOnRemoved>PP_Implant_ArmorShoulder</spawnThingOnRemoved>
+    <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <tags>
+      <li>PersonaArmorShoulder</li>
+    </tags>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.06</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.06</ArmorRating_Heat>
+          <MoveSpeed>-0.08</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <renderNodeProperties>
+      <li Class="PeskyPersonae.Health.PawnRenderNodeProperties_PersonaBodyAttachment">
+        <debugLabel>Reinforced pauldrons</debugLabel>
+        <nodeClass>PeskyPersonae.Health.PawnRenderNode_PersonaArmorAttachment</nodeClass>
+        <workerClass>PeskyPersonae.Health.PawnRenderNodeWorker_PersonaArmorAttachment</workerClass>
+        <texPath>Things/Pawn/Humanlike/Attachments/ArmorShoulder/ArmorShoulder</texPath>
+        <parentTagDef>Body</parentTagDef>
+        <rotDrawMode>Fresh, Rotting</rotDrawMode>
+        <bodyTypeAdjustments>
+          <li>
+            <bodyType>Male</bodyType>
+            <scale>(1.00, 1.00)</scale>
+            <scaleEast>(1.05, 1.00)</scaleEast>
+            <offset>(0, 0, -0.02)</offset>
+            <offsetEast>(-0.01, 0, -0.02)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Female</bodyType>
+            <scale>(0.80, 0.94)</scale>
+            <scaleEast>(0.88, 0.94)</scaleEast>
+            <offset>(0, 0, 0.03)</offset>
+            <offsetEast>(-0.02, 0, 0.03)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Thin</bodyType>
+            <scale>(0.66, 0.92)</scale>
+            <scaleEast>(0.80, 0.92)</scaleEast>
+            <offset>(-0.005, 0, -0.01)</offset>
+            <offsetEast>(-0.02, 0, -0.03)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Hulk</bodyType>
+            <scale>(1.38, 1.24)</scale>
+            <scaleEast>(1.35, 1.22)</scaleEast>
+            <offset>(0, 0, 0.05)</offset>
+            <offsetEast>(-0.01, 0, 0.01)</offsetEast>
+          </li>
+          <li>
+            <bodyType>Fat</bodyType>
+            <scale>(1.42, 1.10)</scale>
+            <scaleEast>(1.32, 1.10)</scaleEast>
+            <offset>(-0.01, 0, 0.02)</offset>
+            <offsetEast>(-0.04, 0, 0.02)</offsetEast>
+          </li>
+        </bodyTypeAdjustments>
+        <drawData>
+          <scaleOffsetByBodySize>false</scaleOffsetByBodySize>
+          <defaultData>
+            <layer>35</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <ThingDef ParentName="PP_PersonaImplantItemBase">
+    <defName>PP_Implant_ArmorShoulder</defName>
+    <label>reinforced pauldrons</label>
+    <description>Thick plasteel shoulder guards bolted onto a Persona's upper frame without occupying clothing layers.</description>
+    <descriptionHyperlinks><RecipeDef>PP_Install_ArmorShoulder</RecipeDef></descriptionHyperlinks>
+    <costList>
+      <Plasteel>40</Plasteel>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <Mass>5</Mass>
+    </statBases>
+  </ThingDef>
+
+  <RecipeDef ParentName="PP_SurgeryInstallImplantBase">
+    <defName>PP_Install_ArmorShoulder</defName>
+    <label>install reinforced pauldrons</label>
+    <description>Bolt reinforced pauldrons onto a Persona's upper frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorShoulder</ThingDef>
+      <HediffDef>PP_Implant_ArmorShoulder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Installing reinforced pauldrons.</jobString>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>PP_Implant_ArmorShoulder</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>PP_Implant_ArmorShoulder</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Torso</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>PP_Implant_ArmorShoulder</addsHediff>
+    <incompatibleWithHediffTags>
+      <li>PersonaArmorShoulder</li>
+    </incompatibleWithHediffTags>
+  </RecipeDef>
+
+  <RecipeDef ParentName="PP_SurgeryRemoveImplantBase">
+    <defName>PP_Remove_ArmorShoulder</defName>
+    <label>remove reinforced pauldrons</label>
+    <description>Unbolt reinforced pauldrons from a Persona frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>PP_Implant_ArmorShoulder</ThingDef>
+      <HediffDef>PP_Implant_ArmorShoulder</HediffDef>
+    </descriptionHyperlinks>
+    <jobString>Removing reinforced pauldrons.</jobString>
+    <removesHediff>PP_Implant_ArmorShoulder</removesHediff>
+  </RecipeDef>
+
+</Defs>

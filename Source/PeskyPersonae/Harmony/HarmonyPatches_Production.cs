@@ -5,6 +5,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using PeskyPersonae.Archivium;
 using PeskyPersonae.Core;
+using PeskyPersonae.Needs;
 using PeskyPersonae.Production;
 using RimWorld;
 using Verse;
@@ -107,11 +108,11 @@ namespace PeskyPersonae.HarmonyPatches
             string defName = corpse.def?.defName;
             switch (defName)
             {
-                case "Corpse_PP_Frame_T1_Sensus":
+                case "Corpse_PP_Frame_T1_Classifier":
                     return 1;
-                case "Corpse_PP_Frame_T2_Imago":
+                case "Corpse_PP_Frame_T2_Emulator":
                     return 2;
-                case "Corpse_PP_Frame_T3_Animus":
+                case "Corpse_PP_Frame_T3_Subpersona":
                     return 3;
                 case "Corpse_PP_Frame_T4_Persona":
                     return 4;
@@ -282,6 +283,46 @@ namespace PeskyPersonae.HarmonyPatches
             public static void Postfix(Pawn pawn, ref bool __result)
             {
                 if (__result && PersonaUtility.IsPersonaPawn(pawn) && !HealthAIUtility.ShouldHaveSurgeryDoneNow(pawn))
+                {
+                    __result = false;
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(HealthAIUtility), nameof(HealthAIUtility.WantsToBeRescued))]
+        public static class Patch_HealthAI_WantsToBeRescued
+        {
+            public static void Postfix(Pawn pawn, ref bool __result)
+            {
+                if (!__result || pawn == null || !PersonaUtility.IsPersonaPawn(pawn))
+                {
+                    return;
+                }
+
+                if (PersonaChargerUtility.IsStandingOnCharger(pawn, requirePowered: false)
+                    || WorkGiver_CarryDormantPersonaToCharger.IsPowerDormant(pawn))
+                {
+                    __result = false;
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(RestUtility), nameof(RestUtility.CanUseBedNow))]
+        public static class Patch_RestUtility_CanUseBedNow
+        {
+            public static void Postfix(Thing bedThing, Pawn sleeper, ref bool __result)
+            {
+                if (!__result
+                    || sleeper == null
+                    || !(bedThing is Building_Bed bed)
+                    || bed.Medical
+                    || !PersonaUtility.IsPersonaPawn(sleeper))
+                {
+                    return;
+                }
+
+                if (PersonaChargerUtility.IsStandingOnCharger(sleeper, requirePowered: false)
+                    || WorkGiver_CarryDormantPersonaToCharger.IsPowerDormant(sleeper))
                 {
                     __result = false;
                 }

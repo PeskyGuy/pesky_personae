@@ -7,7 +7,7 @@
     <soundWorking>Recipe_Machining</soundWorking>
     <workSkill>Crafting</workSkill>
     <unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
-    <researchPrerequisite>PP_Research_Sensus</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Classifier</researchPrerequisite>
     <recipeUsers>
       <li>PP_ChassisGantry</li>
     </recipeUsers>
@@ -44,7 +44,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Chassis_T1_Sensus>1</PP_Chassis_T1_Sensus>
+      <PP_Chassis_T1_Classifier>1</PP_Chassis_T1_Classifier>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -84,7 +84,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Chassis_T1_Sensus>3</PP_Chassis_T1_Sensus>
+      <PP_Chassis_T1_Classifier>3</PP_Chassis_T1_Classifier>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -98,7 +98,7 @@
     <label>fabricate optio chassis kit</label>
     <description>Build one scale-plated alloy Optio chassis kit.</description>
     <jobString>Fabricating optio chassis kit.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <workAmount>9000</workAmount>
     <skillRequirements>
       <Crafting>6</Crafting>
@@ -125,7 +125,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Chassis_T2_Imago>1</PP_Chassis_T2_Imago>
+      <PP_Chassis_T2_Emulator>1</PP_Chassis_T2_Emulator>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -139,7 +139,7 @@
     <label>fabricate centurio chassis kit</label>
     <description>Build one banded plasteel Centurio chassis kit with braided EMP shielding.</description>
     <jobString>Fabricating centurio chassis kit.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <workAmount>13000</workAmount>
     <skillRequirements>
       <Crafting>8</Crafting>
@@ -171,7 +171,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Chassis_T3_Animus>1</PP_Chassis_T3_Animus>
+      <PP_Chassis_T3_Subpersona>1</PP_Chassis_T3_Subpersona>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -223,9 +223,9 @@
 
   <RecipeDef ParentName="PP_GantryRecipeBase">
     <defName>PP_Make_Core_T1</defName>
-    <label>compile sensus disk</label>
-    <description>Compile one Sensus solid-state logic disk.</description>
-    <jobString>Compiling sensus disk.</jobString>
+    <label>compile classifier disk</label>
+    <description>Compile one Classifier solid-state logic disk.</description>
+    <jobString>Compiling classifier disk.</jobString>
     <workAmount>5500</workAmount>
     <skillRequirements>
       <Crafting>4</Crafting>
@@ -253,7 +253,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Core_T1_Sensus>1</PP_Core_T1_Sensus>
+      <PP_Core_T1_Classifier>1</PP_Core_T1_Classifier>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -264,9 +264,9 @@
 
   <RecipeDef ParentName="PP_GantryRecipeBase">
     <defName>PP_Make_Core_T1_Batch</defName>
-    <label>compile sensus disk x3</label>
-    <description>Compile three Sensus solid-state logic disks at once.</description>
-    <jobString>Batch-compiling sensus disks.</jobString>
+    <label>compile classifier disk x3</label>
+    <description>Compile three Classifier solid-state logic disks at once.</description>
+    <jobString>Batch-compiling classifier disks.</jobString>
     <workAmount>15500</workAmount>
     <skillRequirements>
       <Crafting>5</Crafting>
@@ -294,7 +294,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Core_T1_Sensus>3</PP_Core_T1_Sensus>
+      <PP_Core_T1_Classifier>3</PP_Core_T1_Classifier>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -305,10 +305,10 @@
 
   <RecipeDef ParentName="PP_GantryRecipeBase">
     <defName>PP_Make_Core_T2</defName>
-    <label>compile imago protocore</label>
-    <description>Compile one spherical Imago protocore.</description>
-    <jobString>Compiling imago protocore.</jobString>
-    <researchPrerequisite>PP_Research_Imago</researchPrerequisite>
+    <label>compile emulator protocore</label>
+    <description>Compile one spherical Emulator protocore.</description>
+    <jobString>Compiling emulator protocore.</jobString>
+    <researchPrerequisite>PP_Research_Emulator</researchPrerequisite>
     <workAmount>9000</workAmount>
     <skillRequirements>
       <Crafting>6</Crafting>
@@ -346,7 +346,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Core_T2_Imago>1</PP_Core_T2_Imago>
+      <PP_Core_T2_Emulator>1</PP_Core_T2_Emulator>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -357,10 +357,10 @@
 
   <RecipeDef ParentName="PP_GantryRecipeBase">
     <defName>PP_Make_Core_T3</defName>
-    <label>compile animus subcore</label>
-    <description>Compile one Animus cognitive subcore.</description>
-    <jobString>Compiling animus subcore.</jobString>
-    <researchPrerequisite>PP_Research_Animus</researchPrerequisite>
+    <label>compile sub-persona core</label>
+    <description>Compile one Sub-persona cognitive core.</description>
+    <jobString>Compiling sub-persona core.</jobString>
+    <researchPrerequisite>PP_Research_Subpersona</researchPrerequisite>
     <workAmount>15000</workAmount>
     <skillRequirements>
       <Crafting>8</Crafting>
@@ -393,7 +393,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <PP_Core_T3_Animus>1</PP_Core_T3_Animus>
+      <PP_Core_T3_Subpersona>1</PP_Core_T3_Subpersona>
     </products>
     <modExtensions>
       <li Class="PeskyPersonae.Production.PersonaWasteExtension">
@@ -504,9 +504,9 @@
 
   <RecipeDef ParentName="PP_GantryRecipeBase">
     <defName>PP_Make_PowerCell</defName>
-    <label>make portable power cell</label>
-    <description>Charge and seal one single-use emergency power cell (+50% Persona charge).</description>
-    <jobString>Making portable power cell.</jobString>
+    <label>make power cell</label>
+    <description>Charge and seal one single-use power cell.</description>
+    <jobString>Making power cell.</jobString>
     <workAmount>1000</workAmount>
     <skillRequirements>
       <Crafting>3</Crafting>
@@ -544,9 +544,9 @@
 
   <RecipeDef ParentName="PP_GantryRecipeBase">
     <defName>PP_Make_PowerCell_Batch</defName>
-    <label>make portable power cell x4</label>
-    <description>Batch-produce four single-use emergency portable power cells.</description>
-    <jobString>Making portable power cells.</jobString>
+    <label>make power cell x4</label>
+    <description>Batch-produce four single-use power cells.</description>
+    <jobString>Making power cells.</jobString>
     <workAmount>3600</workAmount>
     <skillRequirements>
       <Crafting>4</Crafting>
