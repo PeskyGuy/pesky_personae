@@ -6,7 +6,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Build synthetic colonists across four RimWorld AI classes: basic Classifiers, behavioral Emulators, near-human Sub-personae, and sovereign Personae. Inspired by Android Tiers.</description>
+  <description>Build synthetic colonists across four classes: basic Classifiers, behavioral Emulators, near-human Sub-personae, and sovereign Personae. Inspired by Android Tiers.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

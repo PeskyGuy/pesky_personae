@@ -122,9 +122,7 @@ namespace PeskyPersonae.Archivium
             {
                 defaultLabel = "PP_ArchiviumDirectiveGizmo".Translate(curModeLabel),
                 defaultDesc = (hasCoreTier ? "PP_ArchiviumDirectiveGizmoCoreDesc" : "PP_ArchiviumDirectiveGizmoProtoDesc").Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/Link", reportFailure: false)
-                    ?? ContentFinder<Texture2D>.Get("UI/Icons/Study", reportFailure: false)
-                    ?? BaseContent.WhiteTex,
+                icon = LoadGizmoIcon("ArchiviumDirective", "UI/Commands/Link", "UI/Icons/Study"),
                 action = () => OpenDirectiveMenu(arch, hasCoreTier)
             };
             if (!isPowered)
@@ -138,9 +136,7 @@ namespace PeskyPersonae.Archivium
             {
                 defaultLabel = "PP_CounterPulseGizmo".Translate(counterCost.ToString("0")),
                 defaultDesc = (isCore ? "PP_CounterPulseCoreDesc" : "PP_CounterPulseProtoDesc").Translate(counterCost.ToString("0")),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/ReleaseAnimals", reportFailure: false)
-                    ?? ContentFinder<Texture2D>.Get("UI/Commands/Halt", reportFailure: false)
-                    ?? BaseContent.WhiteTex,
+                icon = LoadGizmoIcon("CounterEmpPulse", "UI/Commands/ReleaseAnimals", "UI/Commands/Halt"),
                 action = () => arch.TryFireCounterPulse(hub, isCore)
             };
             int counterRem = arch.GetCounterPulseRemainingTicks();
@@ -164,7 +160,7 @@ namespace PeskyPersonae.Archivium
                 {
                     defaultLabel = "PP_AegisSurgeGizmo".Translate(ArchiviumMath.AegisSurgeCost.ToString("0")),
                     defaultDesc = "PP_AegisSurgeDesc".Translate(ArchiviumMath.AegisSurgeCost.ToString("0")),
-                    icon = ContentFinder<Texture2D>.Get("UI/Commands/Draft", reportFailure: false) ?? BaseContent.WhiteTex,
+                    icon = LoadGizmoIcon("BarrierSurge", "UI/Icons/Gizmos/AegisBarrierSurge", "UI/Commands/Draft"),
                     action = () => arch.TryFireAegisSurge(coreHub)
                 };
                 int surgeRem = arch.GetAegisSurgeRemainingTicks();
@@ -187,7 +183,7 @@ namespace PeskyPersonae.Archivium
             {
                 defaultLabel = "PP_AssimilateTelemetryGizmo".Translate(),
                 defaultDesc = "PP_AssimilateTelemetryGizmoDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Icons/Study", reportFailure: false) ?? BaseContent.WhiteTex,
+                icon = LoadGizmoIcon("AssimilateTelemetry", "UI/Icons/Study"),
                 action = () => OpenAssimilatePawnMenu(hub)
             };
             if (!isPowered)
@@ -221,6 +217,30 @@ namespace PeskyPersonae.Archivium
                     }
                 };
             }
+        }
+
+        private static Texture2D LoadGizmoIcon(string customName, params string[] fallbacks)
+        {
+            Texture2D tex = ContentFinder<Texture2D>.Get($"UI/Icons/Gizmos/{customName}", reportFailure: false)
+                ?? ContentFinder<Texture2D>.Get($"UI/Icons/Gizmos/{customName}/{customName}", reportFailure: false);
+            if (tex != null)
+            {
+                return tex;
+            }
+
+            if (fallbacks != null)
+            {
+                for (int i = 0; i < fallbacks.Length; i++)
+                {
+                    tex = ContentFinder<Texture2D>.Get(fallbacks[i], reportFailure: false);
+                    if (tex != null)
+                    {
+                        return tex;
+                    }
+                }
+            }
+
+            return BaseContent.WhiteTex;
         }
 
         private static void OpenDirectiveMenu(GameComponent_Archivium arch, bool hasCore)

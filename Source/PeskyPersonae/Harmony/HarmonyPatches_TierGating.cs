@@ -76,8 +76,17 @@ namespace PeskyPersonae.HarmonyPatches
                     return;
                 }
 
+                if (def != RecordDefOf.KillsHumanlikes
+                    && def != RecordDefOf.KillsMechanoids
+                    && def != RecordDefOf.ShotsFired
+                    && def != RecordDefOf.OperationsPerformed)
+                {
+                    return;
+                }
+
+                Faction playerFaction = Faction.OfPlayerSilentFail;
                 Pawn pawn = RecordsPawn(__instance);
-                if (pawn == null || pawn.Dead || pawn.Faction != Faction.OfPlayer)
+                if (pawn == null || pawn.Dead || playerFaction == null || pawn.Faction != playerFaction)
                 {
                     return;
                 }

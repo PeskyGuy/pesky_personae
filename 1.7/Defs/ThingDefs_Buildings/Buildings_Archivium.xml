@@ -152,7 +152,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>PP_ArchiviumCore</defName>
     <label>archivium core</label>
-    <description>The central monument of a colony's Archivium network, built around an AI persona core. Links with conduit spires and cogitator racks to run high-bandwidth directives, faster skill uploads, wide counter-EMP pulses, and Aegis barrier surges. Refunds all materials on deconstruction.</description>
+    <description>The central monument of a colony's Archivium network, built around an AI persona core. Links with conduit spires and cogitator racks to run high-bandwidth directives, faster skill uploads, wide counter-EMP pulses, and barrier surges. Refunds all materials on deconstruction.</description>
     <thingClass>PeskyPersonae.Archivium.Building_ArchiviumCore</thingClass>
     <tickerType>Normal</tickerType>
     <drawerType>MapMeshAndRealTime</drawerType>
@@ -314,7 +314,7 @@
     <graphicData>
       <texPath>Things/Buildings/Archivium/UplinkBooster/UplinkBooster</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1, 1.5)</drawSize>
+      <drawSize>(1.4, 1.5)</drawSize>
       <drawOffset>(0, 0, 0.25)</drawOffset>
       <shadowData>
         <volume>(0.9, 0.5, 0.9)</volume>

@@ -198,7 +198,7 @@
       <li>PP_Telemetry_Subpersona</li>
     </requiredAnalyzed>
     <discoveredLetterTitle>About: The Archivium</discoveredLetterTitle>
-    <discoveredLetterText>Your colony can now build the 9x9 Archivium core and cogitator racks.\n\n  -Deconstruct any old proto-archivium for a full material refund, then erect an Archivium core around an AI persona core. Up to 12 conduit spires anywhere on the map add uplink slots, Engram storage, and defensive pulse range.\n  -Connect up to 6 cogitator racks within range (through walls) for passive Engram generation. Racks run hot, lose half their output above 45 C, and take a telemetry log (for bonus Engrams) or an industrial component when serviced.\n  -An active Archivium core doubles upload pod training speed and unlocks high-bandwidth directives and Aegis barrier surges.</discoveredLetterText>
+    <discoveredLetterText>Your colony can now build the 9x9 Archivium core and cogitator racks.\n\n  -Deconstruct any old proto-archivium for a full material refund, then erect an Archivium core around an AI persona core. Up to 12 conduit spires anywhere on the map add uplink slots, Engram storage, and defensive pulse range.\n  -Connect up to 6 cogitator racks within range (through walls) for passive Engram generation. Racks run hot, lose half their output above 45 C, and take a telemetry log (for bonus Engrams) or an industrial component when serviced.\n  -An active Archivium core doubles upload pod training speed and unlocks high-bandwidth directives and barrier surges.</discoveredLetterText>
   </ResearchProjectDef>
 
   <ResearchProjectDef ParentName="PP_ResearchBase">

@@ -105,12 +105,12 @@
   <PP_CounterPulseGizmo>Counter-EMP pulse ({0} Engrams)</PP_CounterPulseGizmo>
   <PP_CounterPulseProtoDesc>Spend {0} Engrams to purge EMP shock and stun, restore +15% battery on linked Personae, and emit an EMP stun wave around this proto-archivium (22 tiles) and up to 4 active conduit spires (10 tiles). 12h cooldown.</PP_CounterPulseProtoDesc>
   <PP_CounterPulseCoreDesc>Spend {0} Engrams to purge EMP shock and stun, restore +30% battery on linked Personae, and emit a heavy EMP stun wave around this Archivium core (30 tiles) and up to 12 active conduit spires (14 tiles). 12h cooldown.</PP_CounterPulseCoreDesc>
-  <PP_AegisSurgeGizmo>Aegis barrier surge ({0} Engrams)</PP_AegisSurgeGizmo>
-  <PP_AegisSurgeDesc>Spend {0} Engrams to restore +50% battery and grant linked Personae an Aegis barrier for 6 hours (0.65x incoming damage, +0.60 move speed, stagger immunity) while discharging EMP and thermal arcs at hostiles within 14 tiles of the core and active conduit spires. 24h cooldown.</PP_AegisSurgeDesc>
+  <PP_AegisSurgeGizmo>Barrier surge ({0} Engrams)</PP_AegisSurgeGizmo>
+  <PP_AegisSurgeDesc>Spend {0} Engrams to restore +50% battery and grant linked Personae a barrier surge for 6 hours (0.65x incoming damage, +0.60 move speed, stagger immunity) while discharging EMP and thermal arcs at hostiles within 14 tiles of the core and active conduit spires. 24h cooldown.</PP_AegisSurgeDesc>
   <PP_PulseCooldownReason>Recharging ({0})</PP_PulseCooldownReason>
   <PP_NotEnoughEngramsReason>Requires {0} Engrams</PP_NotEnoughEngramsReason>
   <PP_CounterPulseFiredMsg>{0} discharged a counter-EMP pulse: {1} Personae cleansed, {2} hostiles struck.</PP_CounterPulseFiredMsg>
-  <PP_AegisSurgeFiredMsg>Archivium core surged Aegis barriers onto {0} Personae and struck {1} hostiles.</PP_AegisSurgeFiredMsg>
+  <PP_AegisSurgeFiredMsg>Archivium core surged barriers onto {0} Personae and struck {1} hostiles.</PP_AegisSurgeFiredMsg>
   <PP_AssimilateTelemetryGizmo>Assimilate telemetry</PP_AssimilateTelemetryGizmo>
   <PP_AssimilateTelemetryGizmoDesc>Order a colonist to feed a recorded Classifier (+4), Emulator (+8), Sub-persona (+14), or Persona command (+22) log into the Archivium network's Engram pool.</PP_AssimilateTelemetryGizmoDesc>
   <PP_AssimilateMenuWorkerEntry>{0}: assimilate {1} (+{2} Engrams)</PP_AssimilateMenuWorkerEntry>
