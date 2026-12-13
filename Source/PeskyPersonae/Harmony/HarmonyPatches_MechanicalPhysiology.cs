@@ -344,6 +344,21 @@ namespace PeskyPersonae.HarmonyPatches
                     return;
                 }
 
+                bool hasPersonaPartner = false;
+                for (int i = 0; i < partners.Count; i++)
+                {
+                    if (PersonaUtility.HasMechanicalPhysiology(partners[i]?.otherPawn))
+                    {
+                        hasPersonaPartner = true;
+                        break;
+                    }
+                }
+
+                if (!hasPersonaPartner)
+                {
+                    return;
+                }
+
                 bool isSlave = p.IsSlaveOfColony;
                 for (int i = 0; i < partners.Count; i++)
                 {
@@ -358,9 +373,7 @@ namespace PeskyPersonae.HarmonyPatches
                         continue;
                     }
 
-                    if (PersonaUtility.HasMechanicalPhysiology(other)
-                        || other.RaceProps?.needsRest == false
-                        || other.needs?.rest == null)
+                    if (PersonaUtility.HasMechanicalPhysiology(other))
                     {
                         continue;
                     }

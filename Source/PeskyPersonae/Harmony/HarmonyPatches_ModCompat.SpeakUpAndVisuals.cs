@@ -303,7 +303,7 @@ namespace PeskyPersonae.HarmonyPatches
             EnsureSocialTrackersForPawn(pawn);
             EnsureSocialTrackersForPawn(other);
 
-            if (pawn == null)
+            if (pawn == null || !PersonaUtility.IsPersonaPawn(pawn))
             {
                 return;
             }

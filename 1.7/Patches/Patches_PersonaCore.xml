@@ -44,19 +44,23 @@
   </Operation>
 
   <Operation Class="PatchOperationConditional">
-    <xpath>Defs/ThingDef[defName="AIPersonaCore"]/thingClass</xpath>
+    <xpath>Defs/ThingDef[defName="AIPersonaCore" and thingClass="Thing"]/thingClass</xpath>
     <match Class="PatchOperationReplace">
-      <xpath>Defs/ThingDef[defName="AIPersonaCore"]/thingClass</xpath>
+      <xpath>Defs/ThingDef[defName="AIPersonaCore" and thingClass="Thing"]/thingClass</xpath>
       <value>
         <thingClass>ThingWithComps</thingClass>
       </value>
     </match>
-    <nomatch Class="PatchOperationAdd">
-      <xpath>Defs/ThingDef[defName="AIPersonaCore"]</xpath>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="AIPersonaCore" and not(thingClass)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="AIPersonaCore" and not(thingClass)]</xpath>
       <value>
         <thingClass>ThingWithComps</thingClass>
       </value>
-    </nomatch>
+    </match>
   </Operation>
 
   <Operation Class="PatchOperationConditional">

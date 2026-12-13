@@ -63,7 +63,7 @@ namespace PeskyPersonae.HarmonyPatches
         {
             public static bool Prefix(Pawn pawn, LifeStageDef previousLifeStage)
             {
-                return pawn?.story != null && previousLifeStage != null && !PersonaUtility.IsPersonaPawn(pawn);
+                return !PersonaUtility.IsPersonaPawn(pawn);
             }
         }
 
@@ -309,8 +309,24 @@ namespace PeskyPersonae.HarmonyPatches
             {
                 if (PersonaUtility.IsNonPersonaMechanoidKind(request.KindDef))
                 {
-                    request.ForcedXenotype = null;
-                    request.ForcedCustomXenotype = null;
+                    if (PersonaUtility.TryParseFrameTierFromDefName(request.ForcedXenotype?.defName, out _))
+                    {
+                        request.ForcedXenotype = null;
+                    }
+
+                    List<GeneDef> customGenes = request.ForcedCustomXenotype?.genes;
+                    if (customGenes != null)
+                    {
+                        for (int i = 0; i < customGenes.Count; i++)
+                        {
+                            if (PersonaUtility.TryParseFrameTierFromDefName(customGenes[i]?.defName, out _))
+                            {
+                                request.ForcedCustomXenotype = null;
+                                break;
+                            }
+                        }
+                    }
+
                     return;
                 }
 
@@ -362,7 +378,9 @@ namespace PeskyPersonae.HarmonyPatches
                     && __result.RaceProps.IsMechanoid
                     && __result.needs?.energy != null
                     && __result.Faction != null
-                    && __result.Faction != playerFaction)
+                    && __result.Faction != playerFaction
+                    && __result.Faction.def?.defName != null
+                    && __result.Faction.def.defName.StartsWith("PP_", StringComparison.Ordinal))
                 {
                     __result.needs.energy.CurLevelPercentage = 1f;
                 }

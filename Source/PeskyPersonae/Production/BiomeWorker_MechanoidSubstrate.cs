@@ -9,9 +9,14 @@ namespace PeskyPersonae.Production
     /// </summary>
     public class BiomeWorker_MechanoidSubstrate : BiomeWorker
     {
+        public override bool CanPlaceOnLayer(BiomeDef biome, PlanetLayer layer)
+        {
+            return false;
+        }
+
         public override float GetScore(BiomeDef biome, Tile tile, PlanetTile planetTile)
         {
-            return -100f;
+            return float.NegativeInfinity;
         }
     }
 }

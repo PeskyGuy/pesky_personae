@@ -5,8 +5,11 @@
     <defName>PP_Biome_MechanoidSubstrate</defName>
     <label>mechanoid substrate</label>
     <description>An expanse of ground and rock completely fused into lifeless mechanoid substrate by outpost amalgamators. No wild plants or animals survive on the metallic crust, and every ridge has turned to fused alloy cliff.</description>
-    <workerClass>PeskyPersonae.Production.BiomeWorker_MechanoidSubstrate</workerClass>
     <generatesNaturally>false</generatesNaturally>
+    <layerBlacklist>
+      <li>Surface</li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">Orbit</li>
+    </layerBlacklist>
     <canBuildBase>true</canBuildBase>
     <canAutoChoose>false</canAutoChoose>
     <implemented>true</implemented>

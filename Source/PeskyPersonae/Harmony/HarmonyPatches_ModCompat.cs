@@ -23,47 +23,80 @@ namespace PeskyPersonae.HarmonyPatches
                 return;
             }
 
-            Assembly muAssembly = FindLoadedAssembly("MechanoidUpgrades", "MU.Building_MechUpgrader");
-            if (muAssembly != null)
+            RunCompatBlock("MechanoidUpgrades", () =>
             {
-                ApplyMechanoidUpgradesPatches(harmony, muAssembly);
-            }
+                Assembly muAssembly = FindLoadedAssembly("MechanoidUpgrades", "MU.Building_MechUpgrader");
+                if (muAssembly != null)
+                {
+                    ApplyMechanoidUpgradesPatches(harmony, muAssembly);
+                }
+            });
 
-            Assembly wqAssembly = FindLoadedAssembly("WantsAndQuirks", "WantsAndQuirks.WantsAndQuirksUtility");
-            if (wqAssembly != null)
+            RunCompatBlock("WantsAndQuirks", () =>
             {
-                ApplyCharacterDevelopmentPatches(harmony, wqAssembly);
-            }
+                Assembly wqAssembly = FindLoadedAssembly("WantsAndQuirks", "WantsAndQuirks.WantsAndQuirksUtility");
+                if (wqAssembly != null)
+                {
+                    ApplyCharacterDevelopmentPatches(harmony, wqAssembly);
+                }
+            });
 
-            Assembly tiAssembly = FindLoadedAssembly("TraumaAndIntegrity", "TraumaAndIntegrity.Pawn_ExposeData_Patch");
-            if (tiAssembly != null)
+            RunCompatBlock("TraumaAndIntegrity", () =>
             {
-                ApplyTraumaAndIntegrityPatches(harmony, tiAssembly);
-            }
+                Assembly tiAssembly = FindLoadedAssembly("TraumaAndIntegrity", "TraumaAndIntegrity.Pawn_ExposeData_Patch");
+                if (tiAssembly != null)
+                {
+                    ApplyTraumaAndIntegrityPatches(harmony, tiAssembly);
+                }
+            });
 
-            Assembly speakUpAssembly = FindLoadedAssembly("SpeakUp", "SpeakUp.ExtraGrammarUtility");
-            if (speakUpAssembly != null)
+            RunCompatBlock("SpeakUp", () =>
             {
-                ApplySpeakUpPatches(harmony, speakUpAssembly);
-            }
+                Assembly speakUpAssembly = FindLoadedAssembly("SpeakUp", "SpeakUp.ExtraGrammarUtility");
+                if (speakUpAssembly != null)
+                {
+                    ApplySpeakUpPatches(harmony, speakUpAssembly);
+                }
+            });
 
-            StripFacialAnimationCompsFromPersonaRaces();
-            Assembly facialAnimAssembly = FindLoadedAssembly("FacialAnimation", "FacialAnimation.DrawFaceGraphicsComp");
-            if (facialAnimAssembly != null)
+            RunCompatBlock("FacialAnimation", () =>
             {
-                ApplyFacialAnimationPatches(harmony, facialAnimAssembly);
-            }
+                StripFacialAnimationCompsFromPersonaRaces();
+                Assembly facialAnimAssembly = FindLoadedAssembly("FacialAnimation", "FacialAnimation.DrawFaceGraphicsComp");
+                if (facialAnimAssembly != null)
+                {
+                    ApplyFacialAnimationPatches(harmony, facialAnimAssembly);
+                }
+            });
 
-            Assembly freeWillAssembly = FindLoadedAssembly("FreeWill", "FreeWill.Priority");
-            if (freeWillAssembly != null)
+            RunCompatBlock("FreeWill", () =>
             {
-                ApplyFreeWillPatches(harmony, freeWillAssembly);
-            }
+                Assembly freeWillAssembly = FindLoadedAssembly("FreeWill", "FreeWill.Priority");
+                if (freeWillAssembly != null)
+                {
+                    ApplyFreeWillPatches(harmony, freeWillAssembly);
+                }
+            });
 
-            Assembly fraAssembly = FindLoadedAssembly("FamilyRelationsAdoption", "FamilyRelationsAdoption.FRA_PawnRelationUtility");
-            if (fraAssembly != null)
+            RunCompatBlock("FamilyRelationsAdoption", () =>
             {
-                ApplyFamilyRelationsAdoptionPatches(harmony, fraAssembly);
+                Assembly fraAssembly = FindLoadedAssembly("FamilyRelationsAdoption", "FamilyRelationsAdoption.FRA_PawnRelationUtility");
+                if (fraAssembly != null)
+                {
+                    ApplyFamilyRelationsAdoptionPatches(harmony, fraAssembly);
+                }
+            });
+        }
+
+        private static void RunCompatBlock(string modName, Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[PeskyPersonae] Failed to apply {modName} compatibility patches: {ex}");
             }
         }
 

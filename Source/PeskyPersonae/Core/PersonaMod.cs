@@ -1,3 +1,4 @@
+using System;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -51,9 +52,42 @@ namespace PeskyPersonae.Core
         static HarmonyBootstrap()
         {
             var harmony = new Harmony("pesky.personae");
-            harmony.PatchAll(Assembly.GetExecutingAssembly());
-            HarmonyPatches.HarmonyPatches_GeneUI.ApplyOptionalCustomGeneIcons();
-            HarmonyPatches.HarmonyPatches_ModCompat.ApplyModCompatibilityPatches(harmony);
+            Type[] types = Assembly.GetExecutingAssembly().GetTypes();
+            for (int i = 0; i < types.Length; i++)
+            {
+                Type type = types[i];
+                if (type.GetCustomAttributes(typeof(HarmonyPatch), inherit: false).Length == 0)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[PeskyPersonae] Failed to apply Harmony patch {type.FullName}: {ex}");
+                }
+            }
+
+            try
+            {
+                HarmonyPatches.HarmonyPatches_GeneUI.ApplyOptionalCustomGeneIcons();
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[PeskyPersonae] Failed to apply custom gene icons: {ex}");
+            }
+
+            try
+            {
+                HarmonyPatches.HarmonyPatches_ModCompat.ApplyModCompatibilityPatches(harmony);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[PeskyPersonae] Failed to apply mod compatibility patches: {ex}");
+            }
         }
     }
 }

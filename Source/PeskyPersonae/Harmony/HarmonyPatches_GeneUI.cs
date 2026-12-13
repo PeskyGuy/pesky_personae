@@ -17,11 +17,11 @@ namespace PeskyPersonae.HarmonyPatches
         [ThreadStatic]
         private static bool currentTargetIsPersona;
 
+        [ThreadStatic]
+        private static Rect lastDrawnGeneIconRect;
+
         private static readonly AccessTools.FieldRef<GeneDef, Texture2D> GeneCachedIcon =
             AccessTools.FieldRefAccess<GeneDef, Texture2D>("cachedIcon");
-
-        private static readonly MethodInfo CachedTextureGetTexture =
-            AccessTools.PropertyGetter(typeof(CachedTexture), nameof(CachedTexture.Texture));
 
         private static readonly MethodInfo GuiDrawTexture =
             AccessTools.Method(typeof(GUI), nameof(GUI.DrawTexture), new[] { typeof(Rect), typeof(Texture) });
@@ -52,6 +52,9 @@ namespace PeskyPersonae.HarmonyPatches
 
         private static readonly MethodInfo ResolveSectionKeyHelper =
             AccessTools.Method(typeof(HarmonyPatches_GeneUI), nameof(ResolveSectionKey));
+
+        private static readonly MethodInfo GetLastGeneIconRectHelper =
+            AccessTools.Method(typeof(HarmonyPatches_GeneUI), nameof(GetLastGeneIconRect));
 
         private static readonly Func<PawnRenderNode, Pawn, Shader> RenderNodeShaderFor =
             CreateRenderNodeShaderDelegate();
@@ -125,8 +128,11 @@ namespace PeskyPersonae.HarmonyPatches
             currentTargetIsPersona = isPersona;
         }
 
+        public static Rect GetLastGeneIconRect() => lastDrawnGeneIconRect;
+
         public static void DrawGeneBackground(Rect position, Texture defaultImage, GeneDef gene, bool overridden)
         {
+            lastDrawnGeneIconRect = position;
             PersonaGeneStyleExtension style = gene?.GetModExtension<PersonaGeneStyleExtension>();
             if (style == null)
             {
@@ -218,22 +224,16 @@ namespace PeskyPersonae.HarmonyPatches
                 bool patchedBg = false;
                 bool patchedScale = false;
                 bool patchedOverlay = false;
-                CodeInstruction iconRectLoad = null;
 
                 for (int i = 0; i < codes.Count; i++)
                 {
                     if (!patchedBg
-                        && i > 0
-                        && codes[i - 1].Calls(CachedTextureGetTexture)
+                        && !patchedOverlay
                         && codes[i].Calls(GuiDrawTexture))
                     {
-                        if (i >= 3)
-                        {
-                            iconRectLoad = new CodeInstruction(codes[i - 3].opcode, codes[i - 3].operand);
-                        }
-
                         var loadGene = new CodeInstruction(OpCodes.Ldarg_0);
                         loadGene.MoveLabelsFrom(codes[i]);
+                        loadGene.MoveBlocksFrom(codes[i]);
                         yield return loadGene;
                         yield return new CodeInstruction(OpCodes.Ldarg_S, (byte)5);
                         yield return new CodeInstruction(OpCodes.Call, DrawGeneBackgroundHelper);
@@ -260,11 +260,9 @@ namespace PeskyPersonae.HarmonyPatches
 
                     yield return codes[i];
 
-                    if (!patchedOverlay && codes[i].Calls(WidgetsDefIcon))
+                    if (patchedBg && !patchedOverlay && codes[i].Calls(WidgetsDefIcon))
                     {
-                        yield return iconRectLoad != null
-                            ? new CodeInstruction(iconRectLoad.opcode, iconRectLoad.operand)
-                            : new CodeInstruction(OpCodes.Ldloc_2);
+                        yield return new CodeInstruction(OpCodes.Call, GetLastGeneIconRectHelper);
                         yield return new CodeInstruction(OpCodes.Ldarg_0);
                         yield return new CodeInstruction(OpCodes.Ldarg_S, (byte)5);
                         yield return new CodeInstruction(OpCodes.Call, DrawGeneOverlayBadgeHelper);
