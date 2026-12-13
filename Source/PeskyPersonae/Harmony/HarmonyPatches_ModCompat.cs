@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using PeskyPersonae.Core;
+using RimWorld;
 using Verse;
 
 namespace PeskyPersonae.HarmonyPatches
@@ -84,6 +85,15 @@ namespace PeskyPersonae.HarmonyPatches
                 if (fraAssembly != null)
                 {
                     ApplyFamilyRelationsAdoptionPatches(harmony, fraAssembly);
+                }
+            });
+
+            RunCompatBlock("GeneDrift", () =>
+            {
+                Assembly geneDriftAssembly = FindLoadedAssembly("GeneDrift", "GeneDrift.GeneDriftGenerator");
+                if (geneDriftAssembly != null)
+                {
+                    ApplyGeneDriftPatches(harmony, geneDriftAssembly);
                 }
             });
         }
@@ -405,6 +415,155 @@ namespace PeskyPersonae.HarmonyPatches
             if (__result == null)
             {
                 __result = new List<Pawn>();
+            }
+        }
+
+        public static bool IsPersonaGene(GeneDef gene)
+        {
+            if (gene == null)
+            {
+                return false;
+            }
+
+            if (gene.GetModExtension<PersonaGeneStyleExtension>() != null)
+            {
+                return true;
+            }
+
+            if (string.Equals(gene.displayCategory?.defName, "PP_PersonaArchitecture", StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            return gene.defName != null && gene.defName.StartsWith("PP_", StringComparison.Ordinal);
+        }
+
+        public static bool IsPersonaXenotype(XenotypeDef xenotype)
+        {
+            if (xenotype == null)
+            {
+                return false;
+            }
+
+            if (PersonaUtility.TryParseFrameTierFromDefName(xenotype.defName, out _))
+            {
+                return true;
+            }
+
+            if (xenotype.defName != null && xenotype.defName.StartsWith("PP_", StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            List<GeneDef> genes = xenotype.genes;
+            if (genes != null)
+            {
+                for (int i = 0; i < genes.Count; i++)
+                {
+                    if (IsPersonaGene(genes[i]))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        public static int ApplyGeneDriftPatches(Harmony harmony, Assembly geneDriftAssembly)
+        {
+            if (harmony == null || geneDriftAssembly == null)
+            {
+                return 0;
+            }
+
+            Type generatorType = geneDriftAssembly.GetType("GeneDrift.GeneDriftGenerator", throwOnError: false);
+            return ApplyGeneDriftGeneratorPatches(harmony, generatorType);
+        }
+
+        public static int ApplyGeneDriftGeneratorPatches(Harmony harmony, Type generatorType)
+        {
+            if (harmony == null || generatorType == null)
+            {
+                return 0;
+            }
+
+            int patchedCount = 0;
+            var canVaryPrefix = new HarmonyMethod(typeof(HarmonyPatches_ModCompat), nameof(GeneDriftCanVaryPawnPrefix));
+            var xenoPostfix = new HarmonyMethod(typeof(HarmonyPatches_ModCompat), nameof(GeneDriftExcludePersonaXenotypePostfix));
+            var genePostfix = new HarmonyMethod(typeof(HarmonyPatches_ModCompat), nameof(GeneDriftExcludePersonaGenePostfix));
+
+            MethodInfo[] methods = generatorType.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+            for (int i = 0; i < methods.Length; i++)
+            {
+                MethodInfo m = methods[i];
+                if (m.ReturnType != typeof(bool))
+                {
+                    continue;
+                }
+
+                ParameterInfo[] ps = m.GetParameters();
+                if (m.Name == "CanVaryPawn"
+                    && ps.Length >= 4
+                    && ps[0].ParameterType == typeof(Pawn)
+                    && ps[1].ParameterType == typeof(PawnGenerationRequest))
+                {
+                    harmony.Patch(m, prefix: canVaryPrefix);
+                    patchedCount++;
+                }
+                else if ((m.Name == "IsEngineeredXenotype"
+                        || m.Name == "IsUsableInheritableLineage"
+                        || m.Name == "IsValidHybridDonor")
+                    && ps.Length >= 1
+                    && ps[0].ParameterType == typeof(XenotypeDef))
+                {
+                    harmony.Patch(m, postfix: xenoPostfix);
+                    patchedCount++;
+                }
+                else if ((m.Name == "IsDriftGeneAllowed"
+                        || m.Name == "IsModificationGeneAllowed"
+                        || m.Name == "IsFullPackageGeneAllowed"
+                        || m.Name == "IsHybridLineageGeneAllowed")
+                    && ps.Length >= 1
+                    && ps[0].ParameterType == typeof(GeneDef))
+                {
+                    harmony.Patch(m, postfix: genePostfix);
+                    patchedCount++;
+                }
+            }
+
+            return patchedCount;
+        }
+
+        public static bool GeneDriftCanVaryPawnPrefix(
+            [HarmonyArgument(0)] Pawn pawn,
+            [HarmonyArgument(1)] PawnGenerationRequest request,
+            [HarmonyArgument(3)] ref string reason,
+            ref bool __result)
+        {
+            if (PersonaUtility.HasMechanicalPhysiology(pawn) || PersonaUtility.TryGetRequestedPersonaTier(request, out _))
+            {
+                reason = "assembled mechanical Persona";
+                __result = false;
+                return false;
+            }
+
+            return true;
+        }
+
+        public static void GeneDriftExcludePersonaXenotypePostfix([HarmonyArgument(0)] XenotypeDef xenotype, ref bool __result)
+        {
+            if (__result && IsPersonaXenotype(xenotype))
+            {
+                __result = false;
+            }
+        }
+
+        public static void GeneDriftExcludePersonaGenePostfix([HarmonyArgument(0)] GeneDef gene, ref bool __result)
+        {
+            if (__result && IsPersonaGene(gene))
+            {
+                __result = false;
             }
         }
     }
