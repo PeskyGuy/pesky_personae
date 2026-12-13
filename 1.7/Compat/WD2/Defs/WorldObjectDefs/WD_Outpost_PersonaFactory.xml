@@ -6,8 +6,8 @@
     <label>Personae Factory Outpost</label>
     <description>An automated mechanical assembly outpost that periodically produces Tier 1 Classifier colonists. Install outpost upgrades to unlock Tier 2 Emulator and Tier 3 Sub-persona fabrication, and use redirection to dispatch new units to your colony or other outposts.</description>
     <worldObjectClass>PeskyPersonae.WD2Compat.WorldObject_WD_PersonaFactory, PeskyPersonae.WD2Compat</worldObjectClass>
-    <texture>WorldObjects/Outposts/PP_Outpost_PersonaFactory</texture>
-    <expandingIconTexture>WorldObjects/Outposts/PP_Outpost_PersonaFactory</expandingIconTexture>
+    <texture>World/WorldObjects/PP_Outpost_PersonaFactory</texture>
+    <expandingIconTexture>World/WorldObjects/PP_Outpost_PersonaFactory</expandingIconTexture>
     <modExtensions>
       <li Class="TSA_WorldDomination.OutpostDefExtension, TSA_WorldDomination">
         <outpostTier>2</outpostTier>

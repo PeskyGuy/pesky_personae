@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <WorldObjectDef ParentName="OutpostBase">
+    <defName>PP_VOE_Outpost_Amalgamator</defName>
+    <label>amalgamator outpost</label>
+    <description>Establishes an autonomous amalgamator spire staffed by your colonists. Every cycle it ships steel, plasteel, uranium, and industrial components back to your colony while slowly converting surrounding land tiles and mountains into lifeless mechanoid substrate.</description>
+    <worldObjectClass>PeskyPersonae.VOECompat.Outpost_Amalgamator, PeskyPersonae.VOECompat</worldObjectClass>
+    <texture>World/WorldObjects/AmalgamatorOutpost</texture>
+    <expandingIconTexture>World/WorldObjects/AmalgamatorOutpost</expandingIconTexture>
+    <modExtensions>
+      <li Class="Outposts.OutpostExtension">
+        <TicksPerProduction>900000</TicksPerProduction>
+        <MinPawns>2</MinPawns>
+        <RequiredSkills>
+          <Crafting>10</Crafting>
+        </RequiredSkills>
+        <DisplaySkills>
+          <li>Crafting</li>
+          <li>Mining</li>
+        </DisplaySkills>
+        <CostToMake>
+          <Steel>250</Steel>
+          <Plasteel>80</Plasteel>
+          <ComponentIndustrial>10</ComponentIndustrial>
+          <ComponentSpacer>2</ComponentSpacer>
+        </CostToMake>
+        <ResultOptions>
+          <li>
+            <Thing>Steel</Thing>
+            <BaseAmount>200</BaseAmount>
+            <AmountsPerSkills>
+              <Mining>12</Mining>
+              <Crafting>8</Crafting>
+            </AmountsPerSkills>
+          </li>
+          <li>
+            <Thing>Plasteel</Thing>
+            <BaseAmount>35</BaseAmount>
+            <AmountsPerSkills>
+              <Mining>3</Mining>
+              <Crafting>2</Crafting>
+            </AmountsPerSkills>
+          </li>
+          <li>
+            <Thing>Uranium</Thing>
+            <BaseAmount>15</BaseAmount>
+            <AmountsPerSkills>
+              <Mining>2</Mining>
+            </AmountsPerSkills>
+          </li>
+          <li>
+            <Thing>ComponentIndustrial</Thing>
+            <BaseAmount>3</BaseAmount>
+            <AmountPerPawn>1</AmountPerPawn>
+          </li>
+        </ResultOptions>
+      </li>
+      <li Class="PeskyPersonae.VOECompat.VoeAmalgamatorExtension, PeskyPersonae.VOECompat">
+        <requiredResearch>PP_Research_Amalgamation</requiredResearch>
+        <spreadRadiusTiles>8</spreadRadiusTiles>
+        <daysPerTileConversion>3.0</daysPerTileConversion>
+      </li>
+    </modExtensions>
+  </WorldObjectDef>
+
+</Defs>

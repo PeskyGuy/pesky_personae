@@ -27,6 +27,8 @@
     <li>Ludeon.RimWorld.Odyssey</li>
     <li>ferny.BetterArchitect</li>
     <li>TSA.WorldDominationExperimental</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>vanillaexpanded.outposts</li>
     <li>aoba.framework</li>
     <li>jpt.speakup</li>
   </loadAfter>

@@ -6,5 +6,6 @@
     <li IfModActive="ferny.BetterArchitect">1.7/Compat/BetterArchitect</li>
     <li IfModActive="Ludeon.RimWorld.Ideology">1.7/Compat/Ideology</li>
     <li IfModActive="TSA.WorldDominationExperimental">1.7/Compat/WD2</li>
+    <li IfModActive="vanillaexpanded.outposts">1.7/Compat/VOE</li>
   </v1.7>
 </LoadFolders>

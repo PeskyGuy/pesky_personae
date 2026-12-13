@@ -1,0 +1,9 @@
+F:\Coding\Mods\pesky_personae_source\1.7\Compat\VOE\Assemblies\PeskyPersonae.VOECompat.dll
+F:\Coding\Mods\pesky_personae_source\1.7\Compat\VOE\Assemblies\PeskyPersonae.VOECompat.pdb
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\PeskyPersonae.VOECompat.csproj.AssemblyReference.cache
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\PeskyPersonae.VOECompat.GeneratedMSBuildEditorConfig.editorconfig
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\PeskyPersonae.VOECompat.csproj.CoreCompileInputs.cache
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\PeskyPersonae.VOECompat.dll
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\refint\PeskyPersonae.VOECompat.dll
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\PeskyPersonae.VOECompat.pdb
+F:\Coding\Mods\pesky_personae_source\Source\PeskyPersonae.VOECompat\obj\Debug\ref\PeskyPersonae.VOECompat.dll

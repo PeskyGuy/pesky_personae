@@ -249,7 +249,7 @@ namespace PeskyPersonae.WD2Compat
             }
 
             Texture2D icon = cachedFactoryIcon ??=
-                ContentFinder<Texture2D>.Get("WorldObjects/Outposts/PP_Outpost_PersonaFactory", reportFailure: false)
+                ContentFinder<Texture2D>.Get(def?.expandingIconTexture ?? "World/WorldObjects/PP_Outpost_PersonaFactory", reportFailure: false)
                 ?? TexCommand.Replant;
 
             yield return new Command_Action

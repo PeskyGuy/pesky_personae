@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <PP_VOE_RequiresResearch>Requires research: {0}</PP_VOE_RequiresResearch>
+  <PP_VOE_AmalgamatorSpreadInspect>Mechanoid substrate spread: {0} / {1} tiles converted (radius {2}, next in {3}d)</PP_VOE_AmalgamatorSpreadInspect>
+  <PP_VOE_AmalgamatorSpreadComplete>Mechanoid substrate spread: {0} / {1} tiles converted (radius {2} complete)</PP_VOE_AmalgamatorSpreadComplete>
+</LanguageData>
